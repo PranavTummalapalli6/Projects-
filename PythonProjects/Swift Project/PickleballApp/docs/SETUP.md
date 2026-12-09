@@ -63,6 +63,47 @@ TestFlight, App Store distribution, or WeatherKit.
    This makes simulated GPS locations count for less. Leave `live_gating_enabled = false` until the community
    is big enough that gating live detail to contributors makes sense.
 
+## 2b. Keep-alive and weekly backups (free tier)
+
+Two GitHub Actions workflows live at the root of the GitHub repo (`.github/workflows/pickleball-keepalive.yml`
+and `pickleball-backup.yml`). Until their secrets exist they skip without failing.
+
+1. **Make a backup passphrase:** a long random phrase. Store it in your password manager. **Without it the
+   backups can't be decrypted**, and it can't be recovered.
+2. **Get the database connection string:** Supabase dashboard → **Connect** → **Session pooler**, the URI form.
+   Use the pooler, not "Direct connection": the direct one is IPv6-only and GitHub's runners can't reach it.
+   Replace `[YOUR-PASSWORD]` with your database password.
+3. **Add four repository secrets** in GitHub → repo **Settings → Secrets and variables → Actions → New repository secret**:
+
+   | Name | Value |
+   |---|---|
+   | `PICKLEBALL_SUPABASE_URL` | Project URL, e.g. `https://abcd.supabase.co` |
+   | `PICKLEBALL_SUPABASE_ANON_KEY` | the public anon key |
+   | `PICKLEBALL_SUPABASE_DB_URL` | the Session pooler connection string from step 2 |
+   | `PICKLEBALL_BACKUP_PASSPHRASE` | the passphrase from step 1 |
+
+4. **Test both:** repo **Actions** tab → each workflow → **Run workflow**. The backup run ends with an artifact
+   named `pickleball-db-backup-N`.
+
+**What the backup contains:** all app data (schemas `public` and `private`) plus `auth.users`, AES-256
+encrypted. The repository is public and anyone can download its artifacts, so the encryption is what keeps
+the data private. Artifacts are kept 90 days; download any you want to keep longer. Photo files in Storage
+are **not** included; their database rows are.
+
+**Restoring** into a new, empty Supabase project:
+1. Run `supabase db push`. Don't load `seed.sql`.
+2. Download and unzip the artifact.
+3. Run (it needs `psql`, `pg_restore` and `openssl`):
+
+```bash
+TARGET_DB_URL='postgresql://...session-pooler...' BACKUP_PASSPHRASE='...' scripts/restore_backup.sh pickleball-db-YYYYMMDDTHHMMZ.tgz.enc
+```
+
+**Two GitHub quirks:**
+- GitHub **disables scheduled workflows in a public repo after 60 days with no repository activity**, and
+  emails you first. Re-enable them with one click in the Actions tab, or push any commit.
+- A failed keep-alive run also emails you, which works as a free "backend is down or paused" alert.
+
 ## 3. Importing real facilities
 
 - **City / county datasets, or your own verified list** (CSV or JSON). Columns: `name, latitude, longitude`

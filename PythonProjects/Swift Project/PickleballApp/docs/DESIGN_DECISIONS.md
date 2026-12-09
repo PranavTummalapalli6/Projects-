@@ -715,6 +715,15 @@ confirmation of the existing facility.
 | `archive_raw_observations` | Sundays 03:41 | Moves raw occupancy, paddle and surface reports older than 120 days into `private.observation_archive` as compact JSON with the user id removed. Unlinks users from old visits. Deletes overrides that expired more than 30 days ago and weather snapshots older than 2 days. |
 | `corroborate_closures` | every 30 min | §15.3 |
 
+**Free-tier operations** (GitHub Actions at the repo root):
+- **Keep-alive:** one small real RPC (`nearby_facilities`) daily, so a free project never pauses for inactivity.
+- **Weekly backup:** a *data-only* `pg_dump` (pg_dump 17, which handles Postgres 15 and 17 servers) of `public`,
+  `private` and `auth.users`, AES-256/PBKDF2 encrypted because the repo is public, kept 90 days.
+- **Restore:** re-apply the migrations, then load the data. The schema always comes from migrations, so a backup
+  never fights the current schema. Restores drop `SET transaction_timeout`, which Postgres 15 rejects.
+- **The round-trip test found a real bug:** the facilities trigger didn't pin `search_path` and broke under
+  pg_restore. Fixed in migration `20261209000005`.
+
 Raw data is **archived, not blindly deleted**. The archive can be exported to Storage and pruned by an operator if
 size ever matters. Aggregates are recomputable from the hot window plus the archive.
 

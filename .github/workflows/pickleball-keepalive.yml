@@ -1,0 +1,39 @@
+# Keeps the Pickleball Now Supabase project from pausing on the free tier (it pauses after ~7 days
+# without traffic) by making one small, real database query each day.
+# Needs repository secrets PICKLEBALL_SUPABASE_URL and PICKLEBALL_SUPABASE_ANON_KEY; skips until both exist.
+# A failed run emails you — that doubles as a simple "backend is down" alert.
+name: Pickleball keep-alive
+
+on:
+  schedule:
+    - cron: "17 15 * * *" # daily, 15:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: ${{ secrets.PICKLEBALL_SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.PICKLEBALL_SUPABASE_ANON_KEY }}
+    steps:
+      - name: Query the database
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::notice::Supabase secrets not set yet — skipping keep-alive."
+            exit 0
+          fi
+          body='{"p_min_lat":38.84,"p_min_lng":-77.31,"p_max_lat":38.85,"p_max_lng":-77.30,"p_limit":1}'
+          for attempt in 1 2 3; do
+            status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+              -X POST "${SUPABASE_URL%/}/rest/v1/rpc/nearby_facilities" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              -H "Content-Type: application/json" -d "$body" || echo "000")
+            echo "Attempt $attempt: HTTP $status"
+            [ "$status" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::Supabase did not answer with HTTP 200. If the project is paused, restore it from the Supabase dashboard."
+          exit 1
