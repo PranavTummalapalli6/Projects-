@@ -25,12 +25,18 @@ jobs:
             echo "::notice::Supabase secrets not set yet — skipping keep-alive."
             exit 0
           fi
-          # Format checks with readable errors (secret values are never printed).
-          url="${SUPABASE_URL%/}"
-          if ! printf '%s' "$url" | grep -Eq '^https://[a-z]{20}\.supabase\.co$'; then
+          # Trim stray whitespace/line breaks picked up when pasting secrets, then check the format
+          # with readable errors (secret values are never printed).
+          trim() { printf '%s' "$1" | tr -d '\r\n' | sed -E 's/^[[:space:]"'"'"']+//; s/[[:space:]"'"'"']+$//'; }
+          url=$(trim "$SUPABASE_URL"); url="${url%/}"
+          SUPABASE_ANON_KEY=$(trim "$SUPABASE_ANON_KEY")
+          if [[ ! "$url" =~ ^https://[a-z]{20}\.supabase\.co$ ]]; then
             host=$(printf '%s' "$url" | sed -E 's#^[a-z]+://##; s#/.*##')
             echo "::error::PICKLEBALL_SUPABASE_URL must be exactly https://<project-ref>.supabase.co with nothing after it (check for spaces, quotes or a path like /rest/v1). Host seen: '$host'."
             exit 1
+          fi
+          if [[ "$SUPABASE_ANON_KEY" =~ [[:space:]] ]]; then
+            echo "::error::PICKLEBALL_SUPABASE_ANON_KEY contains spaces in the middle. Re-copy the key in one piece."; exit 1
           fi
           case "$SUPABASE_ANON_KEY" in
             eyJ*|sb_publishable_*) ;;
@@ -41,11 +47,13 @@ jobs:
             status=$(curl -sS -o response.txt -w '%{http_code}' --max-time 30 \
               -X POST "$url/rest/v1/rpc/nearby_facilities" \
               -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-              -H "Content-Type: application/json" -d "$body" || echo "000")
+              -H "Content-Type: application/json" -d "$body" 2>curl_error.txt) || true
+            [ -z "$status" ] && status=000
             echo "Attempt $attempt: HTTP $status"
             [ "$status" = "200" ] && exit 0
             sleep 20
           done
           reply=$(head -c 300 response.txt 2>/dev/null | tr '\n' ' ')
+          [ "$status" = "000" ] && reply="no answer — $(head -c 200 curl_error.txt | tr '\n' ' ')"
           echo "::error::Supabase answered HTTP $status (expected 200). Reply: $reply — 401 usually means the key belongs to a different project than the URL; 404 means the database migrations aren't applied; a paused project must be restored from the Supabase dashboard."
           exit 1
