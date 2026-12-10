@@ -6,9 +6,14 @@ Rewrites facilities.json in place. Picks the smallest containing place (a school
 school's name); if none contains the court, the nearest place boundary within NEAR_METERS. Residential
 communities and schools also set an access hint, used only when access is otherwise unknown.
 """
-import json, math, sys
+import json, math, re, sys
 
 GENERIC = "Pickleball courts"
+# Names that only describe courts ("Tennis & Basketball Courts") say nothing about where the courts are.
+GENERIC_RE = re.compile(r"^\s*((tennis|basketball|pickleball|sports?|courts?|multi[- ]?use|athletic|&|and|the|/|,)\s*)+$", re.I)
+
+def is_generic(name):
+    return not name or bool(GENERIC_RE.match(name))
 NEAR_METERS = 100
 CELL = 0.02  # ~2 km grid for the spatial index
 
@@ -66,7 +71,7 @@ def load_places(path):
             tags = feat.get("properties") or {}
             name, kind = (tags.get("name") or "").strip(), kind_of(tags)
             polys = rings_of(feat["geometry"])
-            if not name or not kind or not polys: continue
+            if is_generic(name) or not kind or not polys: continue
             for poly in polys:
                 xs = [p[0] for p in poly[0]]; ys = [p[1] for p in poly[0]]
                 idx = len(places)
@@ -103,7 +108,8 @@ def main(fac_path, places_path):
     places, grid = load_places(places_path)
     named = hints = 0
     for c in facilities:
-        if c["name"] != GENERIC: continue
+        if not is_generic(c["name"]): continue
+        c["name"] = GENERIC
         p = best_place(c["lat"], c["lng"], places, grid)
         if not p: continue
         c["name"] = display_name(p)[:160]; named += 1
