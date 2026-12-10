@@ -20,7 +20,22 @@ async function fetchOverpass(b: { s: number; w: number; n: number; e: number }):
     signal: AbortSignal.timeout(30_000),
   });
   if (!res.ok) throw new Error(`overpass ${res.status}`);
-  return (await res.json()).elements ?? [];
+  const text = await res.text();
+  let body: { elements?: unknown; remark?: unknown };
+  try {
+    body = JSON.parse(text);
+  } catch {
+    throw new Error(`overpass: non-JSON reply (${res.status}): ${text.slice(0, 160).replace(/\s+/g, " ")}`);
+  }
+  // When overloaded or timed out, Overpass can answer HTTP 200 with no elements and an error "remark".
+  // Treat that as a failure (retried after the backoff) rather than caching an empty region for 30 days.
+  if (typeof body.remark === "string" && /error|timed out|timeout|rate_limited|out of memory/i.test(body.remark)) {
+    throw new Error(`overpass remark: ${body.remark.slice(0, 200)}`);
+  }
+  if (!Array.isArray(body.elements)) {
+    throw new Error(`overpass: no elements array (keys: ${Object.keys(body).join(",")}; ${JSON.stringify(body).slice(0, 160)})`);
+  }
+  return body.elements;
 }
 
 async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {

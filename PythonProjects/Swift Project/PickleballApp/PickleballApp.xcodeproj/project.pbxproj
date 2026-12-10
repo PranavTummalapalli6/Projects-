@@ -33,6 +33,7 @@
 		C0DE00000000000000000603 /* PickleballAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PickleballAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0DE00000000000000000604 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		C0DE00000000000000000605 /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
+		C0DE00000000000000000607 /* Dinksy.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Dinksy.entitlements; sourceTree = "<group>"; };
 		C0DE00000000000000000606 /* PickleCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = PickleCore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -120,6 +121,7 @@
 			children = (
 				C0DE00000000000000000604 /* Base.xcconfig */,
 				C0DE00000000000000000605 /* Secrets.example.xcconfig */,
+				C0DE00000000000000000607 /* Dinksy.entitlements */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -366,13 +368,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Dinksy.entitlements;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PickleballApp/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Pickleball Now";
+				INFOPLIST_KEY_CFBundleDisplayName = Dinksy;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location finds nearby courts, estimates travel time, and verifies live court reports. We never store a location history.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -397,13 +400,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Dinksy.entitlements;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PickleballApp/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Pickleball Now";
+				INFOPLIST_KEY_CFBundleDisplayName = Dinksy;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location finds nearby courts, estimates travel time, and verifies live court reports. We never store a location history.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
