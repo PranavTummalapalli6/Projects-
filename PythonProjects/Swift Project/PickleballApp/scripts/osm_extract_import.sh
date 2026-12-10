@@ -29,6 +29,12 @@ for region in "$@"; do
   python3 -I "$here/osm_extract_elements.py" "$work/$name.geojsonseq" "$work/$name.elements.json"
   deno run --allow-read="$work,$app" --allow-write="$work" "$here/osm_normalize_run.ts" \
     "$work/$name.elements.json" "$work/$name.facilities.json"
+  # Name unnamed courts after the park/school/community they sit in.
+  osmium tags-filter --overwrite -o "$work/$name.places.pbf" "$work/$name.osm.pbf" \
+    nwr/leisure=park,nature_reserve,recreation_ground,sports_centre,sports_hall \
+    nwr/amenity=school,college,university,community_centre nwr/landuse=residential,recreation_ground nwr/club
+  osmium export --overwrite -f geojsonseq -o "$work/$name.places.geojsonseq" "$work/$name.places.pbf"
+  python3 -I "$here/osm_name_from_places.py" "$work/$name.facilities.json" "$work/$name.places.geojsonseq"
   python3 -I "$here/osm_import_sql.py" "$work/$name.facilities.json" "$work/$name.import.sql" "${TIME_ZONE:-America/New_York}"
   if [ "$DRY_RUN" = "1" ]; then
     echo "DRY_RUN: generated $work/$name.import.sql"
@@ -36,5 +42,5 @@ for region in "$@"; do
     "$PSQL" "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -q -At -f "$work/$name.import.sql" \
       | sort | uniq -c | awk '{print "   " $2 ": " $1}'
   fi
-  rm -f "$work/$name.osm.pbf" "$work/$name.sport.pbf"
+  rm -f "$work/$name.osm.pbf" "$work/$name.sport.pbf" "$work/$name.places.pbf" "$work/$name.places.geojsonseq"
 done

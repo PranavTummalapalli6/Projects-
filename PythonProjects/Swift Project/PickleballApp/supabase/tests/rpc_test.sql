@@ -231,4 +231,19 @@ begin
   end;
 end $$;
 
+-- 16. Re-import renames generic 'Pickleball courts' and fills unknown access, but never overwrites real values.
+do $$
+declare fid uuid;
+begin
+  perform public.import_facility('osm', 'way/990001', 'Pickleball courts', 38.7000, -77.6000, '{}');
+  select facility_id into fid from public.facility_sources where source = 'osm' and external_id = 'way/990001';
+  assert (select access_type from public.facility_access where facility_id = fid) = 'unknown';
+  perform public.import_facility('osm', 'way/990001', 'Oak Ridge community courts', 38.7000, -77.6000, '{"access_type":"hoa"}');
+  assert (select name from public.facilities where id = fid) = 'Oak Ridge community courts', 'generic name should be replaced';
+  assert (select access_type from public.facility_access where facility_id = fid) = 'hoa', 'unknown access should be filled';
+  perform public.import_facility('osm', 'way/990001', 'Something Else', 38.7000, -77.6000, '{"access_type":"private"}');
+  assert (select name from public.facilities where id = fid) = 'Oak Ridge community courts', 'real names are never overwritten';
+  assert (select access_type from public.facility_access where facility_id = fid) = 'hoa', 'known access is never overwritten';
+end $$;
+
 select 'rpc tests passed';
