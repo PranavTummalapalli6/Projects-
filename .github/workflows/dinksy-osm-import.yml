@@ -1,0 +1,78 @@
+# Monthly court import for Dinksy from Geofabrik OpenStreetMap extracts. Replaces live Overpass queries,
+# which ban cloud servers (overpass-api.de permanently bans Supabase's). Re-runs are safe: known courts are
+# matched by OSM id and only gaps are filled; community edits are never overwritten.
+# Uses the existing PICKLEBALL_SUPABASE_DB_URL secret; skips until it exists.
+# Add a state: append its Geofabrik path (see download.geofabrik.de) to DEFAULT_REGIONS.
+name: Dinksy OSM court import
+
+on:
+  schedule:
+    - cron: "41 6 3 * *" # 3rd of each month, 06:41 UTC
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: "Geofabrik regions, space-separated (blank = default list)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  DEFAULT_REGIONS: "north-america/us/virginia north-america/us/maryland north-america/us/district-of-columbia"
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUPABASE_DB_URL: ${{ secrets.PICKLEBALL_SUPABASE_DB_URL }}
+      REGIONS_INPUT: ${{ inputs.regions }}
+    steps:
+      - name: Check configuration
+        id: cfg
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::notice::PICKLEBALL_SUPABASE_DB_URL not set — skipping."; echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          regions="${REGIONS_INPUT:-$DEFAULT_REGIONS}"
+          for r in $regions; do
+            [[ "$r" =~ ^[a-z0-9-]+(/[a-z0-9-]+)*$ ]] || { echo "::error::Invalid region '$r'"; exit 1; }
+          done
+          echo "regions=$regions" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        if: steps.cfg.outputs.ready == 'true'
+        with:
+          sparse-checkout: |
+            PythonProjects/Swift Project/PickleballApp/scripts
+            PythonProjects/Swift Project/PickleballApp/supabase/functions/region-discovery
+
+      - name: Install osmium and PostgreSQL 17 client
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+
+      - uses: denoland/setup-deno@v2
+        if: steps.cfg.outputs.ready == 'true'
+        with:
+          deno-version: v2.x
+
+      - name: Import courts
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          PSQL: /usr/lib/postgresql/17/bin/psql
+          REGIONS: ${{ steps.cfg.outputs.regions }}
+        run: |
+          # shellcheck disable=SC2086
+          bash "PythonProjects/Swift Project/PickleballApp/scripts/osm_extract_import.sh" $REGIONS 2> import_errors.txt || {
+            code=$?
+            cat import_errors.txt >&2
+            echo "::error::Import failed: $(head -c 400 import_errors.txt | tr '\n' ' ')"
+            exit $code
+          }
+          cat import_errors.txt >&2
