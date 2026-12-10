@@ -229,7 +229,18 @@ struct FacilityDetailView: View {
                     value: f.totalPhysicalCourts.map { "\($0) courts" })
             InfoRow(symbol: f.indoorOutdoor == .indoor ? "building.2.fill" : "tree.fill", title: f.indoorOutdoor.rawValue.capitalized)
             InfoRow(symbol: "arrow.triangle.2.circlepath", title: "How play rotates", value: playSystemLabel)
-            amenityRow("lightbulb.fill", "Lights", f.hasLights)
+            if let hours = Format.daylightHours(f) {
+                InfoRow(symbol: "sun.horizon", title: "Park hours", value: hours.title,
+                        caption: [hours.today, f.hoursRule == .dawnToDuskExceptLit ? "Lighted courts may be used after dusk" : nil, f.hoursNote]
+                            .compactMap { $0 }.joined(separator: " · "))
+            }
+            if f.indoorOutdoor == .indoor {
+                amenityRow("lightbulb.fill", "Lights", f.hasLights)
+            } else {
+                InfoRow(symbol: f.hasLights == false ? "lightbulb.slash" : "lightbulb.fill", title: "Lights",
+                        value: f.hasLights.map { $0 ? "Yes" : "No" } ?? "Not confirmed",
+                        caption: f.hasLights == nil ? "Know? Suggest an edit below" : nil)
+            }
             amenityRow("toilet", "Restrooms", f.hasRestrooms)
             amenityRow("drop.fill", "Water", f.hasWater)
             amenityRow("car.fill", "Parking", f.hasParking)

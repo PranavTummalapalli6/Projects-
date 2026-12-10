@@ -31,6 +31,10 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
     public var access: FacilityAccess
     public var cost: FacilityCost
     public var hours: [FacilityHours]
+    /// Daylight-based park hours (e.g. county ordinance "dawn to dusk"); fixed `hours` take precedence.
+    public var hoursRule: HoursRule?
+    /// Human-readable hours source/caveat, e.g. "Loudoun County Ordinance 1092.03".
+    public var hoursNote: String?
 
     // Temporary operational state
     public var blackouts: [Blackout]
@@ -55,6 +59,7 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
         playSystem: PlaySystem = .unknown, typicalGameMinutes: Double? = nil, source: String? = nil,
         existenceStatus: VerificationStatus = .verified, existenceConfidence: Double = 0.9,
         access: FacilityAccess = .init(), cost: FacilityCost = .init(), hours: [FacilityHours] = [],
+        hoursRule: HoursRule? = nil, hoursNote: String? = nil,
         blackouts: [Blackout] = [], overrides: [OperationalOverride] = [], surface: SurfaceSummary? = nil,
         skill: SkillSummary? = nil, culture: [CultureSummary] = [], historicalNow: HistoricalBucket? = nil,
         sessionStats: SessionStats? = nil, live: LiveSignals? = nil
@@ -68,6 +73,7 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
         self.playSystem = playSystem; self.typicalGameMinutes = typicalGameMinutes; self.source = source
         self.existenceStatus = existenceStatus; self.existenceConfidence = existenceConfidence
         self.access = access; self.cost = cost; self.hours = hours
+        self.hoursRule = hoursRule; self.hoursNote = hoursNote
         self.blackouts = blackouts; self.overrides = overrides; self.surface = surface
         self.skill = skill; self.culture = culture
         self.historicalNow = historicalNow; self.sessionStats = sessionStats; self.live = live
@@ -77,7 +83,7 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
         case id, name, latitude, longitude, address, city, state, postalCode, timeZone
         case totalPhysicalCourts, defaultPickleballCourts, courtType, indoorOutdoor
         case hasLights, hasRestrooms, hasWater, hasParking, playSystem, typicalGameMinutes, source
-        case existenceStatus, existenceConfidence, access, cost, hours
+        case existenceStatus, existenceConfidence, access, cost, hours, hoursRule, hoursNote
         case blackouts, overrides, surface, skill, culture, historicalNow, sessionStats, live
     }
 
@@ -108,6 +114,8 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
         access = try c.decodeIfPresent(FacilityAccess.self, forKey: .access) ?? .init()
         cost = try c.decodeIfPresent(FacilityCost.self, forKey: .cost) ?? .init()
         hours = try c.decodeIfPresent([FacilityHours].self, forKey: .hours) ?? []
+        hoursRule = try c.decodeIfPresent(HoursRule.self, forKey: .hoursRule)
+        hoursNote = try c.decodeIfPresent(String.self, forKey: .hoursNote)
         blackouts = try c.decodeIfPresent([Blackout].self, forKey: .blackouts) ?? []
         overrides = try c.decodeIfPresent([OperationalOverride].self, forKey: .overrides) ?? []
         surface = try c.decodeIfPresent(SurfaceSummary.self, forKey: .surface)

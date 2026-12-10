@@ -42,3 +42,17 @@ enum Format {
         return days <= 1 ? "today" : "for the next \(days) days"
     }
 }
+
+extension Format {
+    /// "Dawn to dusk · today ~7:05 AM–4:58 PM" for daylight-rule parks; nil otherwise.
+    static func daylightHours(_ f: Facility, on date: Date = Date()) -> (title: String, today: String)? {
+        guard f.hours.isEmpty, let rule = f.hoursRule, rule != .unknown,
+              let w = EligibilityEvaluator.daylightWindow(f, rule: rule, on: date) else { return nil }
+        let tz = f.timeZone.flatMap(TimeZone.init(identifier:)) ?? .current
+        let fmt = DateFormatter()
+        fmt.timeZone = tz
+        fmt.dateFormat = "h:mm a"
+        let title = rule == .sunriseToSunset ? "Sunrise to sunset" : "Dawn to dusk"
+        return (title, "Today ~\(fmt.string(from: w.opens))–\(fmt.string(from: w.closes))")
+    }
+}

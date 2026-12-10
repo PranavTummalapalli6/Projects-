@@ -392,7 +392,16 @@ score         = live_evidence + history + config
 3. Active negative override: if credible (verified, confidence ≥ 0.6, or ≥ 2 reports) → **unavailable**, worded
    "Multiple recent reports: …" when it comes from multiple reporters. Otherwise it's a warning.
 4. Hours known and closed now → **unavailable** "Closed — opens 7 AM". The next opening is searched up to 7 days ahead.
-5. Outdoor, no lights, and dark → **unavailable**.
+4b. **Daylight hours rule** (used only when no fixed hours exist). `hours_rule` is `dawn_to_dusk`,
+    `dawn_to_dusk_except_lit` or `sunrise_to_sunset`.
+    - Outside the window → **unavailable** "Park closed — opens at dawn (~7:05 AM)".
+    - Under the lit exception, courts with **confirmed** lights stay open after dusk with the warning "After
+      dusk — lighted courts only". Unknown lights don't qualify.
+    - Within 60 minutes of closing → warning "Park closes at dusk (~4:58 PM)".
+    - Why a rule and not fixed times: ordinances say "dawn to dusk", and dusk moves by about 3.5 hours over a
+      year. Dawn and dusk mean *civil* twilight (sun 6° below the horizon).
+5. Outdoor and dark → no lights: **unavailable**; lights unknown: warning "After dark — lights not confirmed".
+   Darkness comes from `SolarCalculator` (offline sun position), so it works without weather data.
 6. Surface report ≤ 180 min old: unplayable (wet, standing water, ice/snow, construction, unsafe) with
    confidence ≥ 0.4 → **unavailable** "Courts currently wet". Degraded (damp, debris) → warning. With no recent
    surface report, rain flags become warnings.
@@ -471,8 +480,12 @@ $15 fee."), then time to play. Ineligible facilities show only their reason.
 - **Occupancy:** the facility's bucket for that weekday if it exists, else the prior. The current live prediction
   is blended in with weight `1 − minutes_ahead / 90`, fading to zero after 90 minutes.
 - **Levels:** < 0.6 Good · < 0.85 Moderate · < 1.0 Busy · ≥ 1.0 Very busy.
+- **Daylight hours rule:** slots outside dawn–dusk (±30 min) are dropped. Under the lit exception, slots after
+  dusk are kept for courts with confirmed lights.
 - **Overrides:**
   - A confirmed whole-facility blackout → Unavailable.
+  - Without hourly weather, darkness comes from the sun's position: no lights → Unavailable; lights unknown →
+    note "After dark — lights not confirmed" (+0.5 score).
   - Outdoor and dark without lights → Unavailable.
   - Rain chance ≥ 60 % → Poor weather (+0.8 score).
   - Very windy → Poor weather (+0.4).
@@ -870,3 +883,7 @@ WeatherKit.
 | Contributor | insights duration | 7 days | `app_config.contributor_insights_days` |
 | Cold start | fresh / busy / failure backoff / budget | 30 days / 10 min / 6 h / 20 per hour | `app_config`, `region_claim_import` |
 | Retention | hot window | 120 days | `archive_raw_observations` |
+| Hours | dawn / dusk definition | civil twilight (zenith 96°); sunrise/sunset zenith 90.833° | `SolarCalculator` |
+| | closing-soon warning | 60 min before close | `EligibilityEvaluator` |
+| | Loudoun rule | `dawn_to_dusk_except_lit` (Ordinance 1092.03) | facilities data |
+| | Fairfax | note only: no countywide rule is published | facilities data |

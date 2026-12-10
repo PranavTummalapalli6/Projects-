@@ -153,9 +153,20 @@ struct FacilitySheet: View {
     }
 
     private var accessBlock: some View {
-        HStack(spacing: 10) {
-            Pill(text: f.access.accessType.displayName, symbol: Icons.access(f.access.accessType), tint: .secondary)
-            Pill(text: costText, symbol: Icons.cost(rec.costFit), tint: rec.costFit == .free ? Theme.available : .secondary)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                Pill(text: f.access.accessType.displayName, symbol: Icons.access(f.access.accessType), tint: .secondary)
+                Pill(text: costText, symbol: Icons.cost(rec.costFit), tint: rec.costFit == .free ? Theme.available : .secondary)
+            }
+            HStack(spacing: 10) {
+                if let hours = Format.daylightHours(f) {
+                    Pill(text: "\(hours.title) · \(hours.today.replacingOccurrences(of: "Today ", with: ""))", symbol: "sun.horizon", tint: .secondary)
+                }
+                if f.indoorOutdoor != .indoor {
+                    Pill(text: f.hasLights == true ? "Lights" : f.hasLights == false ? "No lights" : "Lights unknown",
+                         symbol: f.hasLights == false ? "lightbulb.slash" : "lightbulb", tint: f.hasLights == true ? Theme.available : .secondary)
+                }
+            }
         }
     }
 

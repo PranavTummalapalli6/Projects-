@@ -64,7 +64,16 @@ public struct BestTimePlanner: Sendable {
                 guard let o = h.opensMinutes, let c = h.closesMinutes else { return false }
                 return minute >= o && minute + 30 <= max(c, o)
             }) { continue }
-            if todaysHours.isEmpty && (minute < 6 * 60 || minute >= 22 * 60) { continue }
+            if todaysHours.isEmpty {
+                if let rule = facility.hoursRule, rule != .unknown,
+                   let window = EligibilityEvaluator.daylightWindow(facility, rule: rule, on: start) {
+                    let inWindow = start >= window.opens.addingTimeInterval(-1800) && end <= window.closes.addingTimeInterval(1800)
+                    let litException = rule == .dawnToDuskExceptLit && facility.hasLights == true && start >= window.closes
+                    if !inWindow && !litException { continue }
+                } else if minute < 6 * 60 || minute >= 22 * 60 {
+                    continue
+                }
+            }
 
             var occ: Double
             if let h = byBucket[b], h.sampleCount > 0 {
@@ -89,6 +98,14 @@ public struct BestTimePlanner: Sendable {
                 case ..<0.85: level = .moderate
                 case ..<1.0: level = .busy
                 default: level = .veryBusy
+                }
+                let solarDark = SolarCalculator.isDark(at: start.addingTimeInterval(900), point: facility.coordinate, timeZone: tz)
+                if isOutdoor, Self.hourly(weather, at: start) == nil, solarDark {
+                    if facility.hasLights == false {
+                        level = .unavailable; note = "Dark — no court lights"; score = 10
+                    } else if facility.hasLights == nil {
+                        note = "After dark — lights not confirmed"; score += 0.5
+                    }
                 }
                 if isOutdoor, let hour = Self.hourly(weather, at: start) {
                     let (wind, _) = WeatherAssessor.windCategory(windMph: hour.windMph, gustMph: hour.gustMph, thresholds: config.wind)

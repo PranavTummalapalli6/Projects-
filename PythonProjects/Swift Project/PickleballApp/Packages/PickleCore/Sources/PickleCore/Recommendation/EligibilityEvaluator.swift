@@ -73,9 +73,26 @@ public struct EligibilityEvaluator: Sendable {
             return Eligibility(status: .unavailable, reason: reason, until: openState.nextOpen, warnings: warnings, issue: .closedHours)
         }
 
-        // Daylight for unlit outdoor courts.
-        if f.indoorOutdoor != .indoor, f.hasLights == false, weather?.isDark == true {
-            return Eligibility(status: .unavailable, reason: "Dark — no court lights", until: nil, warnings: warnings, issue: .dark)
+        // Daylight-based park hours (e.g. "dawn to dusk" by ordinance); fixed hours above take precedence.
+        if f.hours.isEmpty, let d = Self.daylightState(f, at: now) {
+            if !d.isOpen {
+                let reason = d.nextOpen.map { "Park closed — opens at \(d.opensAtLabel) (~\(timeFormatter($0)))" } ?? "Park closed (\(d.ruleLabel))"
+                return Eligibility(status: .unavailable, reason: reason, until: d.nextOpen, warnings: warnings, issue: .closedHours)
+            }
+            if d.afterDarkLitOnly {
+                warnings.append("After dusk — lighted courts only")
+            } else if let close = d.closesAt, close.timeIntervalSince(now) <= 3600 {
+                warnings.append("Park closes at \(d.closesAtLabel) (~\(timeFormatter(close)))")
+            }
+        }
+
+        // Darkness at outdoor courts, computed from the sun's position (works offline, no weather needed).
+        let isDark = weather?.isDark == true || SolarCalculator.isDark(at: now, point: f.coordinate, timeZone: Self.timeZone(f))
+        if f.indoorOutdoor != .indoor, isDark {
+            if f.hasLights == false {
+                return Eligibility(status: .unavailable, reason: "Dark — no court lights", until: nil, warnings: warnings, issue: .dark)
+            }
+            if f.hasLights == nil { warnings.append("After dark — lights not confirmed") }
         }
 
         // Surface playability (recent direct observations beat forecasts).
@@ -106,6 +123,43 @@ public struct EligibilityEvaluator: Sendable {
     }
 
     public struct OpenState: Hashable, Sendable { public var isOpen: Bool; public var nextOpen: Date?; public var closesAt: Date? }
+
+    /// Result of applying a daylight hours rule at a moment.
+    public struct DaylightState: Hashable, Sendable {
+        public var isOpen: Bool
+        public var nextOpen: Date?
+        public var closesAt: Date?
+        /// Open only because lighted courts are exempt after dusk.
+        public var afterDarkLitOnly: Bool
+        public var rule: HoursRule
+        public var opensAtLabel: String { rule == .sunriseToSunset ? "sunrise" : "dawn" }
+        public var closesAtLabel: String { rule == .sunriseToSunset ? "sunset" : "dusk" }
+        public var ruleLabel: String { rule.displayName }
+    }
+
+    static func timeZone(_ f: Facility) -> TimeZone { f.timeZone.flatMap(TimeZone.init(identifier:)) ?? .current }
+
+    /// Opening window for a daylight rule on the local day of `date` (civil dawn/dusk, or sunrise/sunset).
+    public static func daylightWindow(_ f: Facility, rule: HoursRule, on date: Date) -> (opens: Date, closes: Date)? {
+        let t = SolarCalculator.times(on: date, at: f.coordinate, timeZone: timeZone(f))
+        let pair = rule == .sunriseToSunset ? (t.sunrise, t.sunset) : (t.civilDawn, t.civilDusk)
+        guard let o = pair.0, let c = pair.1 else { return nil }
+        return (o, c)
+    }
+
+    /// nil when the facility has no daylight rule.
+    public static func daylightState(_ f: Facility, at now: Date) -> DaylightState? {
+        guard let rule = f.hoursRule, rule != .unknown, let today = daylightWindow(f, rule: rule, on: now) else { return nil }
+        if now >= today.opens && now < today.closes {
+            return DaylightState(isOpen: true, nextOpen: nil, closesAt: today.closes, afterDarkLitOnly: false, rule: rule)
+        }
+        if rule == .dawnToDuskExceptLit && f.hasLights == true {
+            return DaylightState(isOpen: true, nextOpen: nil, closesAt: nil, afterDarkLitOnly: true, rule: rule)
+        }
+        var next = today.opens
+        if now >= today.closes, let tomorrow = daylightWindow(f, rule: rule, on: now.addingTimeInterval(86400)) { next = tomorrow.opens }
+        return DaylightState(isOpen: false, nextOpen: next, closesAt: nil, afterDarkLitOnly: false, rule: rule)
+    }
 
     /// nil when hours are unknown.
     public static func openState(_ f: Facility, at now: Date) -> OpenState? {

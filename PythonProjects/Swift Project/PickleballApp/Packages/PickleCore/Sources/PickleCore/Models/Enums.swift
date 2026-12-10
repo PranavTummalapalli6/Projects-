@@ -374,3 +374,24 @@ public enum ConfidenceLevel: String, ResilientEnum, Comparable {
     private var rank: Int { switch self { case .low: 0; case .medium: 1; case .high: 2 } }
     public static func < (l: ConfidenceLevel, r: ConfidenceLevel) -> Bool { l.rank < r.rank }
 }
+
+/// Daylight-based opening rule for parks whose hours follow the sun rather than the clock.
+public enum HoursRule: String, ResilientEnum {
+    /// Open from civil dawn to civil dusk.
+    case dawnToDusk = "dawn_to_dusk"
+    /// Dawn to dusk, but lighted amenities (lit courts) may be used after dusk.
+    case dawnToDuskExceptLit = "dawn_to_dusk_except_lit"
+    /// Open from sunrise to sunset.
+    case sunriseToSunset = "sunrise_to_sunset"
+    case unknown
+    public static let fallback = HoursRule.unknown
+
+    public var displayName: String {
+        switch self {
+        case .dawnToDusk: "Dawn to dusk"
+        case .dawnToDuskExceptLit: "Dawn to dusk (lighted courts may stay open later)"
+        case .sunriseToSunset: "Sunrise to sunset"
+        case .unknown: "Hours unknown"
+        }
+    }
+}

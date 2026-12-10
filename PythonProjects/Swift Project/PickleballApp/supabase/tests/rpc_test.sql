@@ -212,4 +212,23 @@ begin
   reset role;
 end $$;
 
+-- 15. Daylight hours: import accepts a rule + note; the app receives them; invalid rules are rejected.
+do $$
+declare r jsonb; fid uuid;
+begin
+  perform public.import_facility('county:test', 'daylight-1', 'Sunny Park', 38.9500, -77.5000,
+    '{"hours_rule":"dawn_to_dusk_except_lit","hours_note":"Dawn to dusk by ordinance"}');
+  perform pg_temp.as_user(null);
+  r := public.nearby_facilities(38.94, -77.51, 38.96, -77.49);
+  assert (select e ->> 'hours_rule' from jsonb_array_elements(r) e where e ->> 'name' = 'Sunny Park') = 'dawn_to_dusk_except_lit',
+    'hours_rule should reach the app';
+  assert (select e ->> 'hours_note' from jsonb_array_elements(r) e where e ->> 'name' = 'Sunny Park') = 'Dawn to dusk by ordinance';
+  reset role;
+  begin
+    perform public.import_facility('county:test', 'daylight-2', 'Bad Park', 38.9600, -77.5200, '{"hours_rule":"always"}');
+    raise exception 'invalid hours_rule should be rejected';
+  exception when check_violation then null;
+  end;
+end $$;
+
 select 'rpc tests passed';
