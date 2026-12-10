@@ -31,7 +31,7 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.cfg.outputs.ready == 'true'
         with:
           sparse-checkout: PythonProjects/Swift Project/PickleballApp/scripts
@@ -45,11 +45,51 @@ jobs:
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y -qq postgresql-client-17
 
+      # Readable errors for common connection-string mistakes; the password is never printed.
+      - name: Check connection string
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          python3 - <<'PY'
+          import os, sys, urllib.parse
+          raw = os.environ["SUPABASE_DB_URL"]
+          def fail(msg):
+              print(f"::error::PICKLEBALL_SUPABASE_DB_URL: {msg}"); sys.exit(1)
+          if raw != raw.strip() or raw[:1] in "\"'":
+              fail("remove the spaces or quotes around the value.")
+          if "YOUR-PASSWORD" in raw:
+              fail("replace [YOUR-PASSWORD] with your real database password (without the square brackets).")
+          try:
+              u = urllib.parse.urlparse(raw)
+              host, port = u.hostname or "", u.port
+          except ValueError:
+              fail("it couldn't be read as a URI. If your password contains @ : / [ ] or #, reset it in Supabase to letters and numbers only, or percent-encode those characters.")
+          if u.scheme not in ("postgres", "postgresql"):
+              fail("it should start with postgresql:// (copy the URI from Supabase → Connect → Session pooler).")
+          if host.startswith("db.") and host.endswith(".supabase.co"):
+              fail(f"this is the Direct connection ({host}), which GitHub can't reach. Use Connect → Session pooler instead (host ends in pooler.supabase.com).")
+          if not host.endswith("pooler.supabase.com"):
+              fail(f"unexpected host '{host}'. Use the Session pooler URI from Supabase → Connect.")
+          if port == 6543:
+              fail("port 6543 is the Transaction pooler, which can't run backups. Use the Session pooler URI (port 5432).")
+          print(f"::notice::Connecting as {u.username}@{host}:{port}{u.path}")
+          PY
+
       - name: Dump and encrypt
         if: steps.cfg.outputs.ready == 'true'
         env:
           PG_DUMP: /usr/lib/postgresql/17/bin/pg_dump
-        run: bash "PythonProjects/Swift Project/PickleballApp/scripts/backup_db.sh" backup
+        run: |
+          set +e
+          bash "PythonProjects/Swift Project/PickleballApp/scripts/backup_db.sh" backup 2> dump_errors.txt
+          code=$?
+          cat dump_errors.txt >&2
+          if [ $code -ne 0 ]; then
+            pw=$(python3 -c "import os,urllib.parse; print(urllib.parse.urlparse(os.environ['SUPABASE_DB_URL']).password or '')")
+            msg=$(head -c 500 dump_errors.txt | tr '\n' ' ')
+            [ -n "$pw" ] && msg=${msg//"$pw"/***}
+            echo "::error::Backup failed: $msg"
+          fi
+          exit $code
 
       - uses: actions/upload-artifact@v4
         if: steps.cfg.outputs.ready == 'true'
