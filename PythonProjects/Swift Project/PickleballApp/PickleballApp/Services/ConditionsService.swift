@@ -197,6 +197,9 @@ actor ConditionsService {
         let result = await task.value
         inFlight[key] = nil
         if let result { cache[key] = (result, Date()) }
+        #if DEBUG
+        print("[Weather] \(result.map { "loaded from \($0.source ?? "?")" } ?? "unavailable") for \(key)")
+        #endif
         return result
     }
 }
