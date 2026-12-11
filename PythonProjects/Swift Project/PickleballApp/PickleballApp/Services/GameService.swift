@@ -69,7 +69,7 @@ final class GameService {
         return PlayerSlotPlanner.rank(list)
     }
 
-    func start(at facility: Facility?, format: GameFormat, slots: [PlayerSlot], isChallenge: Bool) async throws {
+    func start(at facility: Facility?, format: GameFormat, slots: [PlayerSlot], isChallenge: Bool, withFriend: Bool = false) async throws {
         let now = Date()
         let id = try await social.createGame(facilityID: facility?.id, format: format, slots: slots, isChallenge: isChallenge, startedAt: now)
         let game = ActiveGame(id: id, facilityID: facility?.id, facilityName: facility?.name, outdoor: facility?.indoorOutdoor != .indoor,
@@ -80,6 +80,7 @@ final class GameService {
         await analytics.logEvent(isChallenge ? "challenge_sent" : "game_started", facilityID: facility?.id, props: [
             "format": .string(format.rawValue),
             "registered_players": .int(slots.filter { $0.userID != nil }.count),
+            "friend_role": .string(isChallenge ? "opponent" : (withFriend ? "partner" : "none")),
         ])
     }
 

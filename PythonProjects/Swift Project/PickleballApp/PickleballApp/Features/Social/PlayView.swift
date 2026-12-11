@@ -39,7 +39,7 @@ struct PlayView: View {
             .onChange(of: env.account.needsName) { _, needs in showName = needs }
             .onAppear { showName = env.account.needsName }
             .sheet(isPresented: $showName) { DisplayNameSheet() }
-            .sheet(isPresented: $showStart) { StartGameSheet(facility: currentCourt, challenge: nil) }
+            .sheet(isPresented: $showStart) { StartGameSheet(facility: currentCourt) }
             .sheet(isPresented: $showScore) { ScoreEntrySheet(facility: currentCourt) }
         }
     }

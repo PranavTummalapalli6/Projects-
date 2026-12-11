@@ -10,7 +10,7 @@ struct FriendsView: View {
     @State private var showCodeEntry = false
     @State private var typedCode = ""
     @State private var message: String?
-    @State private var challenge: PlayerCandidate?
+    @State private var invite: GameInvite?
     @State private var confirmBlock: Friend?
 
     var body: some View {
@@ -29,7 +29,7 @@ struct FriendsView: View {
             .sheet(isPresented: $showScanner) {
                 CodeScannerSheet { code in Task { await send(code: code) } }
             }
-            .sheet(item: $challenge) { c in StartGameSheet(facility: env.visits.currentFacility, challenge: c) }
+            .sheet(item: $invite) { i in StartGameSheet(facility: env.visits.currentFacility, invite: i) }
             .alert("Enter a friend code", isPresented: $showCodeEntry) {
                 TextField("8-character code", text: $typedCode).textInputAutocapitalization(.characters)
                 Button("Add") { let c = typedCode; typedCode = ""; Task { await send(code: c) } }
@@ -91,16 +91,22 @@ struct FriendsView: View {
                             Text(friendLine(f)).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        Button { challenge = f.candidate } label: { Label("Challenge", systemImage: "flag.2.crossed.fill").labelStyle(.iconOnly).font(.title3) }
-                            .buttonStyle(.borderless)
-                            .accessibilityLabel("Challenge \(f.displayName)")
+                        Menu {
+                            Button { invite = GameInvite(friend: f.candidate, role: .partner) } label: { Label("Team up", systemImage: "person.2.fill") }
+                            Button { invite = GameInvite(friend: f.candidate, role: .opponent) } label: { Label("Challenge", systemImage: "flag.2.crossed.fill") }
+                        } label: {
+                            Label("Play", systemImage: "figure.pickleball").labelStyle(.iconOnly).font(.title3).frame(minWidth: 44, minHeight: 44)
+                        }
+                        .accessibilityLabel("Play with \(f.displayName)")
+                        .accessibilityIdentifier("playWith_\(f.displayName)")
                     }
                     .swipeActions {
                         Button("Block", role: .destructive) { confirmBlock = f }
                         Button("Remove") { Task { try? await env.social.removeFriend(f.userId); await env.games.refresh() } }.tint(.gray)
                     }
                     .contextMenu {
-                        Button { challenge = f.candidate } label: { Label("Challenge", systemImage: "flag.2.crossed") }
+                        Button { invite = GameInvite(friend: f.candidate, role: .partner) } label: { Label("Team up", systemImage: "person.2") }
+                        Button { invite = GameInvite(friend: f.candidate, role: .opponent) } label: { Label("Challenge", systemImage: "flag.2.crossed") }
                         Button { Task { try? await env.social.removeFriend(f.userId); await env.games.refresh() } } label: { Label("Remove friend", systemImage: "person.badge.minus") }
                         Button(role: .destructive) { confirmBlock = f } label: { Label("Block", systemImage: "hand.raised") }
                     }

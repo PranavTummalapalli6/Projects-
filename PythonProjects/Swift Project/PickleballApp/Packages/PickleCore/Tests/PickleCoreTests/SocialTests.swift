@@ -36,4 +36,17 @@ final class PlayerSlotPlannerTests: XCTestCase {
         XCTAssertEqual(RatingDisplay.band(forRating: 1600), .b45plus)
         XCTAssertEqual(RatingDisplay.band(forRating: 700), .beginner)
     }
+
+    func testPartnerInviteSitsOnMyTeamInDoublesAndOpposesInSingles() {
+        let friend = PlayerCandidate(userID: UUID(), displayName: "Jordan", isFriend: true, nearby: false)
+        let near = PlayerCandidate(userID: UUID(), displayName: "Sam", isFriend: false, nearby: true)
+        let doubles = PlayerSlotPlanner.plan(format: .doubles, friend: friend, role: .partner, candidates: [near, friend])
+        XCTAssertEqual(doubles[1], .player(friend))
+        XCTAssertEqual(PlayerSlotPlanner.team(ofSlot: 1, format: .doubles), "a")
+        XCTAssertEqual(doubles[2], .player(near), "nearby players fill the opposing team")
+        XCTAssertEqual(doubles[3], .guest("Guest 4"))
+        let singles = PlayerSlotPlanner.plan(format: .singles, friend: friend, role: .partner, candidates: [near])
+        XCTAssertEqual(singles, [.me, .player(friend)])
+        XCTAssertEqual(FriendRole.partner.effective(for: .singles), .opponent)
+    }
 }

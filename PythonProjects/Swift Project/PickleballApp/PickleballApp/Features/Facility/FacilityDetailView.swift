@@ -303,7 +303,7 @@ struct FacilityDetailView: View {
             Button { showStartGame = true } label: { Label("Start a game here", systemImage: "play.circle.fill") }
                 .buttonStyle(SecondaryButtonStyle())
                 .sheet(isPresented: $showStartGame) {
-                    if env.account.hasAccount { StartGameSheet(facility: f, challenge: nil) }
+                    if env.account.hasAccount { StartGameSheet(facility: f) }
                     else { SignInGateView().presentationDetents([.medium]) }
                 }
         }

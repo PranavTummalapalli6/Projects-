@@ -1,11 +1,24 @@
 import PickleCore
 import SwiftUI
 
-/// Start a game: choose singles/doubles; the other players are filled in automatically (challenged friend on
-/// the other team, then people nearby, friends, recent check-ins, then guests). Tap anyone to swap.
+/// A friend invited from the Friends tab, as a partner ("Team up") or an opponent ("Challenge").
+struct GameInvite: Identifiable, Hashable {
+    var friend: PlayerCandidate
+    var role: FriendRole
+    var id: UUID { friend.userID }
+}
+
+/// Start a game: choose singles/doubles; the other players are filled in automatically (an invited friend on
+/// your team or the other team, then people nearby, friends, recent check-ins, then guests). Tap anyone to swap.
 struct StartGameSheet: View {
     let facility: Facility?
-    let challenge: PlayerCandidate?
+    let invite: GameInvite?
+
+    init(facility: Facility?, invite: GameInvite? = nil) {
+        self.facility = facility
+        self.invite = invite
+        _role = State(initialValue: invite?.role ?? .opponent)
+    }
 
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
@@ -16,6 +29,11 @@ struct StartGameSheet: View {
     @State private var manuallyEdited = false
     @State private var starting = false
     @State private var error: String?
+    @State private var role: FriendRole
+
+    private var friend: PlayerCandidate? { invite?.friend }
+    private var effectiveRole: FriendRole { role.effective(for: format) }
+    private var isChallenge: Bool { friend != nil && effectiveRole == .opponent }
 
     var body: some View {
         NavigationStack {
@@ -28,6 +46,17 @@ struct StartGameSheet: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("formatPicker")
+                    if let friend {
+                        if format == .doubles {
+                            Picker("\(friend.displayName) plays", selection: $role) {
+                                Text("On my team").tag(FriendRole.partner)
+                                Text("Against me").tag(FriendRole.opponent)
+                            }
+                            .accessibilityIdentifier("friendRolePicker")
+                        } else {
+                            Text("In singles, \(friend.displayName) is your opponent.").font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
                 }
                 Section {
                     ForEach(slots.indices, id: \.self) { i in
@@ -45,19 +74,20 @@ struct StartGameSheet: View {
                 Section {
                     Button {
                         start()
-                    } label: { if starting { ProgressView() } else { Text(challenge == nil ? "Start game" : "Start challenge") } }
+                    } label: { if starting { ProgressView() } else { Text(isChallenge ? "Start challenge" : "Start game") } }
                         .buttonStyle(PrimaryButtonStyle())
                         .listRowInsets(EdgeInsets())
                         .disabled(starting || slots.isEmpty)
                         .accessibilityIdentifier("confirmStartGame")
                 }
             }
-            .navigationTitle(challenge.map { "Challenge \($0.displayName)" } ?? "New game")
+            .navigationTitle(friend.map { isChallenge ? "Challenge \($0.displayName)" : "Team up with \($0.displayName)" } ?? "New game")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
             .task { await setUp() }
             .onDisappear { env.nearby.stop() }
             .onChange(of: format) { _, _ in manuallyEdited = false; replan() }
+            .onChange(of: role) { _, _ in manuallyEdited = false; replan() }
             .onChange(of: env.nearby.peerIDs) { _, _ in Task { await reloadCandidates() } }
             .sheet(item: Binding(get: { swapping.map(SwapTarget.init) }, set: { swapping = $0?.index })) { target in
                 SwapPlayerSheet(options: swapOptions(excluding: target.index), currentName: slots[target.index].label) { picked in
@@ -75,7 +105,7 @@ struct StartGameSheet: View {
         if candidates.isEmpty { return "Nobody detected yet. Guests are filled in — tap to swap, or ask friends to open Start game too." }
         var t = "\(candidates.count) player\(candidates.count == 1 ? "" : "s") found"
         if nearby > 0 { t += " (\(nearby) right next to you)" }
-        if PlayerSlotPlanner.hasAlternatives(format: format, challenge: challenge, candidates: candidates) { t += ". Not right? Tap a player to swap." }
+        if PlayerSlotPlanner.hasAlternatives(format: format, challenge: friend, candidates: candidates) { t += ". Not right? Tap a player to swap." }
         return t
     }
 
@@ -115,7 +145,7 @@ struct StartGameSheet: View {
     }
 
     private func replan() {
-        slots = PlayerSlotPlanner.plan(format: format, challenge: challenge, candidates: candidates)
+        slots = PlayerSlotPlanner.plan(format: format, friend: friend, role: effectiveRole, candidates: candidates)
     }
 
     private func swapOptions(excluding index: Int) -> [PlayerCandidate] {
@@ -128,7 +158,8 @@ struct StartGameSheet: View {
         error = nil
         Task {
             do {
-                try await env.games.start(at: facility, format: format, slots: slots, isChallenge: challenge != nil)
+                try await env.games.start(at: facility, format: format, slots: slots, isChallenge: isChallenge,
+                                          withFriend: friend != nil)
                 Haptics.success()
                 dismiss()
             } catch {
