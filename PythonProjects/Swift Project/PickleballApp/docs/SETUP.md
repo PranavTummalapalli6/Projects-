@@ -168,3 +168,15 @@ Edge-function tests (Deno):
 ```bash
 docker run --rm -v "$PWD/supabase/functions/region-discovery:/app" -w /app denoland/deno:2.1.4 deno test normalize_test.ts
 ```
+
+## Sign in with Apple: token revocation on account deletion
+
+The `apple-revoke` Edge Function needs the Sign in with Apple key (the same `.p8` used for the Supabase client secret).
+Run this yourself from the project folder. It sends the key straight to Supabase's encrypted secrets:
+
+```bash
+npx supabase secrets set --project-ref bqaaistqyaycfjbsoevf APPLE_KEY_ID=XXXXXXXXXX "APPLE_PRIVATE_KEY=$(grep -v -- ----- ~/path/to/AuthKey_XXXXXXXXXX.p8 | tr -d '\n')"
+```
+
+Optional overrides: `APPLE_TEAM_ID` (default NZZPYJZMR4), `APPLE_CLIENT_ID` (default com.vanarp.dinksy).
+Deploy changes with `npx supabase functions deploy apple-revoke --project-ref bqaaistqyaycfjbsoevf`.

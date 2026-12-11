@@ -28,3 +28,6 @@ file_size_limit = "3MiB"
 
 [functions.region-discovery]
 verify_jwt = true
+
+[functions.apple-revoke]
+verify_jwt = true

@@ -898,3 +898,4 @@ WeatherKit.
 - **UI tests** pin the recommendation clock to 10:00 so dawn-to-dusk park hours don't make results depend on when the suite runs.
 
 - **Apple client secret.** `scripts/apple_client_secret.mjs` signs the ES256 JWT Supabase's Apple provider asks for, locally from the .p8 key. Apple caps it at 6 months, so it must be regenerated before it expires.
+- **Account deletion revokes Sign in with Apple** (guideline 5.1.1(v)). Delete account shows a quick Apple confirmation for a fresh authorization code. The `apple-revoke` Edge Function exchanges that code with Apple using a 5-minute client secret signed from the `APPLE_PRIVATE_KEY` secret, revokes the refresh token, and checks that the code's Apple ID matches the signed-in account. Cancelling the Apple sheet cancels deletion. If Apple can't be reached, deletion still goes ahead (the outcome is logged on `account_deleted`) so nobody is stuck with an account they want removed.

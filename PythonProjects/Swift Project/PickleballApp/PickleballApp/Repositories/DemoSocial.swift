@@ -53,6 +53,8 @@ actor DemoSocial: SocialRepository {
     func createMergeTicket() async throws -> String? { nil }
     func redeemMergeTicket(_ ticket: String) async throws -> StatusResult { StatusResult(merged: false) }
 
+    func revokeApple(authorizationCode: String) async throws -> String { "revoked" }
+
     func deleteAccount() async throws {
         signedIn = false
         profile = SocialProfile(displayName: nil, friendCode: "DINK4ME2", rating: nil, ratedGames: 0, skillBand: nil,

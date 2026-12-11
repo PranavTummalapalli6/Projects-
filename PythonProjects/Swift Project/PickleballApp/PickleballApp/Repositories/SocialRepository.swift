@@ -8,6 +8,8 @@ protocol SocialRepository: Sendable {
     func createMergeTicket() async throws -> String?
     func redeemMergeTicket(_ ticket: String) async throws -> StatusResult
     func deleteAccount() async throws
+    /// Revokes the Sign in with Apple token server-side (App Store guideline 5.1.1(v)). Returns the server status.
+    func revokeApple(authorizationCode: String) async throws -> String
     func sendFriendRequest(code: String?, userID: UUID?) async throws -> StatusResult
     func respondFriendRequest(_ requestID: UUID, accept: Bool) async throws
     func removeFriend(_ userID: UUID) async throws
@@ -51,6 +53,12 @@ struct SupabaseSocialRepository: SocialRepository {
 
     func redeemMergeTicket(_ ticket: String) async throws -> StatusResult {
         try await client.rpc("redeem_merge_ticket", ["p_ticket": .string(ticket)], requiresUser: true)
+    }
+
+    func revokeApple(authorizationCode: String) async throws -> String {
+        let r: StatusResult = try await client.invokeFunction("apple-revoke", body: ["authorization_code": .string(authorizationCode)],
+                                                              requiresUser: true)
+        return r.status ?? "unknown"
     }
 
     func deleteAccount() async throws {

@@ -93,10 +93,25 @@ final class AccountService {
         await refresh()
     }
 
+    /// Deletion re-confirms with Apple to get a fresh authorization code, revokes the app's Apple token on the
+    /// server, then deletes the account. Cancelling the Apple sheet cancels the deletion.
     func deleteAccount() async -> String? {
+        var revoked = "demo"
+        if !isDemo {
+            let code: String
+            do {
+                code = try await AppleReauthorizer().authorizationCode()
+            } catch AppleReauthorizer.Failure.canceled {
+                return "Deletion cancelled. Confirm with Apple to delete your account."
+            } catch {
+                return "Couldn't confirm with Apple. Please try again."
+            }
+            // Revocation failing (e.g. Apple unreachable) must not trap the user in an account they want gone.
+            revoked = (try? await social.revokeApple(authorizationCode: code)) ?? "error"
+        }
         do {
             try await social.deleteAccount()
-            await analytics.logEvent("account_deleted", facilityID: nil, props: [:])
+            await analytics.logEvent("account_deleted", facilityID: nil, props: ["apple_revoke": .string(revoked)])
             await refresh()
             return nil
         } catch {

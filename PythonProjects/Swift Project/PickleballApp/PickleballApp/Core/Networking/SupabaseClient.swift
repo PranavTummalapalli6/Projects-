@@ -181,13 +181,13 @@ actor SupabaseClient {
         let _: IgnoredResponse = try await send(req)
     }
 
-    func invokeFunction<T: Decodable>(_ name: String, body: RPCParams) async throws -> T {
+    func invokeFunction<T: Decodable>(_ name: String, body: RPCParams, requiresUser: Bool = false) async throws -> T {
         var req = URLRequest(url: baseURL.appending(path: "functions/v1/\(name)"))
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try JSONEncoder().encode(body)
         req.timeoutInterval = 45
-        try await authorize(&req, requiresUser: false)
+        try await authorize(&req, requiresUser: requiresUser)
         return try await send(req)
     }
 
