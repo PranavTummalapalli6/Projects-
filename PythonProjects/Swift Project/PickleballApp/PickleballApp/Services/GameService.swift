@@ -21,6 +21,8 @@ final class GameService {
     private(set) var active: ActiveGame?
     private(set) var history: [GameSummary] = []
     private(set) var friendsList: FriendsList = .empty
+    private(set) var conversations: [Conversation] = []
+    var unreadMessages: Int { conversations.reduce(0) { $0 + $1.unread } }
     private(set) var isLoading = false
 
     @ObservationIgnored private let social: SocialRepository
@@ -54,8 +56,10 @@ final class GameService {
         defer { isLoading = false }
         async let h = try? social.myGames()
         async let f = try? social.listFriends()
+        async let c = try? social.listConversations()
         history = await h ?? history
         friendsList = await f ?? friendsList
+        conversations = await c ?? conversations
     }
 
     func candidates(at facility: Facility?, nearbyIDs: [UUID]) async -> [PlayerCandidate] {

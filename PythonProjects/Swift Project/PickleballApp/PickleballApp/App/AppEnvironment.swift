@@ -68,7 +68,7 @@ final class AppEnvironment {
         var recommendations = RecommendationService(
             engine: RecommendationEngine(),
             travel: TravelTimeService(routedEnabled: !config.isUITesting),
-            conditions: ConditionsService(primary: config.useWeatherKit ? WeatherKitProvider() : nil,
+            conditions: ConditionsService(primary: config.isUITesting ? FixedWeatherProvider() : (config.useWeatherKit ? WeatherKitProvider() : nil),
                                           fallback: config.isUITesting ? nil : OpenMeteoProvider()))
         if config.isUITesting {
             recommendations.fixedNow = Calendar.current.date(bySettingHour: 10, minute: 0, second: 0, of: Date())

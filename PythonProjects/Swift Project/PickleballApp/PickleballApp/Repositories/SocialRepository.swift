@@ -24,6 +24,12 @@ protocol SocialRepository: Sendable {
     func listPosts(facilityID: UUID, friendsOnly: Bool) async throws -> [CourtPost]
     func reportPost(_ id: UUID, reason: String?) async throws
     func deletePost(_ id: UUID) async throws
+    // Friend messages
+    func sendDirectMessage(to friendID: UUID, body: String) async throws -> StatusResult
+    func listConversations() async throws -> [Conversation]
+    func listDirectMessages(with friendID: UUID) async throws -> [DirectMessage]
+    func unreadMessageCount() async throws -> Int
+    func reportDirectMessage(_ id: UUID) async throws
 }
 
 func slotParams(_ slots: [PlayerSlot], myID: UUID) -> JSONValue {
@@ -128,5 +134,25 @@ struct SupabaseSocialRepository: SocialRepository {
 
     func deletePost(_ id: UUID) async throws {
         let _: StatusResult = try await client.rpc("delete_post", ["p_post_id": .of(id)], requiresUser: true)
+    }
+
+    func sendDirectMessage(to friendID: UUID, body: String) async throws -> StatusResult {
+        try await client.rpc("send_direct_message", ["p_to": .of(friendID), "p_body": .string(body)], requiresUser: true)
+    }
+
+    func listConversations() async throws -> [Conversation] {
+        try await client.rpc("list_conversations", requiresUser: true)
+    }
+
+    func listDirectMessages(with friendID: UUID) async throws -> [DirectMessage] {
+        try await client.rpc("list_direct_messages", ["p_friend": .of(friendID), "p_limit": .int(100)], requiresUser: true)
+    }
+
+    func unreadMessageCount() async throws -> Int {
+        try await client.rpc("unread_message_count", requiresUser: true)
+    }
+
+    func reportDirectMessage(_ id: UUID) async throws {
+        let _: StatusResult = try await client.rpc("report_direct_message", ["p_message_id": .of(id)], requiresUser: true)
     }
 }

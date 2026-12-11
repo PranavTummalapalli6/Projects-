@@ -9,8 +9,10 @@ struct MapScreen: View {
     }
 
     private struct Selection: Identifiable, Equatable { let id: UUID }
+    private struct WeatherShown: Identifiable { let id = UUID(); let title: String; let weather: WeatherConditions }
 
     @Environment(AppEnvironment.self) private var env
+    @State private var weatherShown: WeatherShown?
     @State private var vm: MapViewModel
     @State private var position: MapCameraPosition
     @State private var selection: Selection?
@@ -47,6 +49,7 @@ struct MapScreen: View {
                 .transition(.opacity)
             }
         }
+        .sheet(item: $weatherShown) { s in WeatherSheet(title: s.title, weather: s.weather) }
         .sheet(item: $activeSheet) { sheet in
             switch sheet {
             case .search:
@@ -159,8 +162,18 @@ struct MapScreen: View {
         .padding(.top, 4)
     }
 
+    /// Weather for where the player is, or for the middle of the map when location is off.
+    private var weatherPoint: GeoPoint? {
+        if env.location.isAuthorized, let p = env.location.lastFix?.point { return p }
+        return vm.visibleBox?.center
+    }
+
     private var statusRow: some View {
         HStack(spacing: 8) {
+            WeatherChip(point: weatherPoint) { w in
+                weatherShown = WeatherShown(title: env.location.isAuthorized ? "Weather near you" : "Weather on the map", weather: w)
+                env.log("weather_opened", props: ["from": .string("map")])
+            }
             if env.isDemo { Pill(text: "Demo data", symbol: "theatermasks", tint: Theme.restricted, filled: false) }
             if vm.filters.isActive {
                 Button { activeSheet = .filters } label: {

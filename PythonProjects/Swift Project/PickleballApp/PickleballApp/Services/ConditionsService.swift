@@ -33,7 +33,8 @@ struct WeatherKitProvider: WeatherProvider {
                 HourlyWeather(date: $0.date, temperatureF: $0.temperature.converted(to: .fahrenheit).value,
                               windMph: mph($0.wind.speed), gustMph: $0.wind.gust.map(mph),
                               precipitationChance: $0.precipitationChance, isDaylight: $0.isDaylight)
-            })
+            },
+            source: "apple")
     }
 }
 
@@ -101,7 +102,21 @@ struct OpenMeteoProvider: WeatherProvider {
         return WeatherConditions(observedAt: Date(timeIntervalSince1970: r.current.time), temperatureF: r.current.temperature2m,
                                  apparentTemperatureF: r.current.apparentTemperature, windMph: r.current.windSpeed10m,
                                  gustMph: r.current.windGusts10m, precipitationChance: nextChance,
-                                 precipitationLast3hMm: recentRain, isDaylight: r.current.isDay == 1, hourly: hourly)
+                                 precipitationLast3hMm: recentRain, isDaylight: r.current.isDay == 1, hourly: hourly,
+                                 source: "open-meteo")
+    }
+}
+
+/// Fixed, calm forecast for UI tests: no network, and every screen that shows weather can be exercised.
+struct FixedWeatherProvider: WeatherProvider {
+    func conditions(at point: GeoPoint) async throws -> WeatherConditions {
+        let start = Calendar.current.dateInterval(of: .hour, for: Date())?.start ?? Date()
+        let hourly = (0..<14).map { i in
+            HourlyWeather(date: start.addingTimeInterval(Double(i) * 3600), temperatureF: 70 + Double(i % 4), windMph: 4,
+                          precipitationChance: i == 3 ? 0.6 : 0.05, isDaylight: true)
+        }
+        return WeatherConditions(temperatureF: 72, apparentTemperatureF: 72, windMph: 4, gustMph: 6, precipitationChance: 0.05,
+                                 isDaylight: true, summary: "Sunny", hourly: hourly, source: "test")
     }
 }
 

@@ -7,6 +7,7 @@ struct PlayView: View {
     @State private var showStart = false
     @State private var showScore = false
     @State private var showName = false
+    @State private var weatherShown: WeatherConditions?
 
     private var currentCourt: Facility? {
         env.visits.currentFacility ?? env.location.lastFix.flatMap { env.visits.facility(near: $0.point, within: 300) }
@@ -20,6 +21,7 @@ struct PlayView: View {
                 } else {
                     List {
                         weeklySection
+                        courtSection
                         activeSection
                         confirmSection
                         historySection
@@ -41,6 +43,9 @@ struct PlayView: View {
             .sheet(isPresented: $showName) { DisplayNameSheet() }
             .sheet(isPresented: $showStart) { StartGameSheet(facility: currentCourt) }
             .sheet(isPresented: $showScore) { ScoreEntrySheet(facility: currentCourt) }
+            .sheet(item: Binding(get: { weatherShown.map(IdentifiedWeather.init) }, set: { weatherShown = $0?.weather })) {
+                WeatherSheet(title: currentCourt?.name ?? "Weather", weather: $0.weather)
+            }
         }
     }
 
@@ -54,6 +59,26 @@ struct PlayView: View {
                 stat(ratingText, "Dinksy rating", "chart.line.uptrend.xyaxis")
             }
             .padding(.vertical, 6)
+        }
+    }
+
+    /// The court you're at: its chat and its weather, one tap away.
+    @ViewBuilder private var courtSection: some View {
+        if let court = currentCourt {
+            Section("At \(court.name)") {
+                NavigationLink {
+                    CourtBoardView(facility: court)
+                        .onAppear { env.log("chat_opened", facilityID: court.id, props: ["from": .string("play_tab")]) }
+                } label: {
+                    Label("Court chat", systemImage: "bubble.left.and.bubble.right.fill")
+                }
+                .accessibilityIdentifier("playCourtChat")
+                CourtWeatherRow(facility: court) { w in
+                    weatherShown = w
+                    env.log("weather_opened", facilityID: court.id, props: ["from": .string("play_tab")])
+                }
+                .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
+            }
         }
     }
 

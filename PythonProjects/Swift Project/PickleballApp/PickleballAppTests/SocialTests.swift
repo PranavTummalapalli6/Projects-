@@ -51,3 +51,39 @@ final class PlayTimeFormatTests: XCTestCase {
         XCTAssertEqual(Format.playTime(120), "2 hr")
     }
 }
+
+final class DirectMessageTests: XCTestCase {
+    private let jordan = UUID(uuidString: "00000000-0000-4000-8000-0000000f0001")!
+
+    func testFriendMessagesFollowTheSameRulesAsCourtBoards() async throws {
+        let social = DemoSocial()
+        do { _ = try await social.listConversations(); XCTFail("must require sign-in") } catch {}
+        await social.signIn(name: "Pat")
+        let unreadBefore = try await social.unreadMessageCount()
+        XCTAssertEqual(unreadBefore, 1, "demo friend sent one message")
+        let opened = try await social.listDirectMessages(with: jordan)
+        XCTAssertEqual(opened.count, 1)
+        let unreadAfter = try await social.unreadMessageCount()
+        XCTAssertEqual(unreadAfter, 0, "opening the chat marks it read")
+
+        var r = try await social.sendDirectMessage(to: jordan, body: "see you at 6")
+        XCTAssertEqual(r.status, "sent")
+        r = try await social.sendDirectMessage(to: jordan, body: "that was a fucking great rally")
+        XCTAssertEqual(r.status, "masked")
+        XCTAssertEqual(r.text, "that was a ******* great rally")
+        r = try await social.sendDirectMessage(to: UUID(), body: "hi stranger")
+        XCTAssertEqual(r.status, "not_friends")
+        r = try await social.sendDirectMessage(to: jordan, body: "you r3tard")
+        XCTAssertEqual(r.status, "blocked")
+        r = try await social.sendDirectMessage(to: jordan, body: "sorry")
+        XCTAssertEqual(r.status, "muted")
+
+        let convo = try await social.listConversations()
+        XCTAssertEqual(convo.first?.displayName, "Jordan")
+        XCTAssertEqual(convo.first?.lastBody, "that was a ******* great rally")
+        XCTAssertEqual(convo.first?.lastFromMe, true)
+        try await social.block(jordan)
+        let afterBlock = try await social.listConversations()
+        XCTAssertTrue(afterBlock.isEmpty, "blocking ends the chat")
+    }
+}

@@ -408,4 +408,59 @@ begin
   assert (select count(*) from public.skill_observations where user_id is null) >= 1, 'observations kept anonymously';
 end $$;
 
+-- 23. Friend messages: friends only, masking, slur → blocked + mute, unread counts, read on open, report hides, blocks hide.
+insert into auth.users (id, created_at) values ('a7a7a7a7-7777-4777-8777-777777777777', now() - interval '30 days'),
+                                                ('b8b8b8b8-8888-4888-8888-888888888888', now() - interval '30 days'),
+                                                ('c9c9c9c9-9999-4999-8999-999999999999', now() - interval '30 days');
+do $$
+declare r jsonb; a uuid := 'a7a7a7a7-7777-4777-8777-777777777777'; b uuid := 'b8b8b8b8-8888-4888-8888-888888888888';
+        c uuid := 'c9c9c9c9-9999-4999-8999-999999999999'; mid uuid;
+begin
+  perform pg_temp.as_user(c); perform public.update_social_profile('Casey', null, null); reset role;
+  perform pg_temp.as_user(b); perform public.update_social_profile('Blake', null, null); reset role;
+  perform pg_temp.as_user(a); perform public.update_social_profile('Avery', null, null);
+  r := public.send_direct_message(b, 'hi');
+  assert r ->> 'status' = 'not_friends', 'strangers cannot message: ' || r;
+  reset role;
+  insert into public.friendships (requester, addressee, status) values (a, b, 'accepted');
+
+  perform pg_temp.as_user(a);
+  r := public.send_direct_message(b, 'game at 6?');                assert r ->> 'status' = 'sent', r::text;
+  r := public.send_direct_message(b, 'that was a fucking great rally'); assert r ->> 'status' = 'masked' and r ->> 'text' like '%*******%', r::text;
+  assert public.unread_message_count() = 0, 'my own messages are not unread for me';
+  r := public.send_direct_message(c, 'hey');                       assert r ->> 'status' = 'not_friends', 'only friends';
+  reset role;
+
+  perform pg_temp.as_user(b);
+  assert public.unread_message_count() = 2, 'two unread for the recipient';
+  r := public.list_conversations();
+  assert jsonb_array_length(r) = 1 and (r -> 0 ->> 'unread')::int = 2 and r -> 0 ->> 'display_name' = 'Avery', r::text;
+  r := public.list_direct_messages(a);
+  assert jsonb_array_length(r) = 2 and r -> 0 ->> 'body' = 'game at 6?' and not (r -> 0 ->> 'is_mine')::boolean, r::text;
+  assert public.unread_message_count() = 0, 'opening the chat marks it read';
+  mid := (r -> 1 ->> 'id')::uuid;
+  r := public.report_direct_message(mid);                         assert r ->> 'status' = 'reported', r::text;
+  assert jsonb_array_length(public.list_direct_messages(a)) = 1, 'reported message is hidden for the reporter';
+  r := public.send_direct_message(a, 'you r3tard');
+  assert r ->> 'status' = 'blocked' and r ->> 'muted_until' is not null, 'slur refused with a mute: ' || r;
+  r := public.send_direct_message(a, 'sorry');                     assert r ->> 'status' = 'muted', r::text;
+  reset role;
+
+  perform pg_temp.as_user(a);
+  assert (select (m ->> 'read')::boolean from jsonb_array_elements(public.list_direct_messages(b)) m limit 1), 'sender sees read receipt';
+  assert not exists (select 1 from jsonb_array_elements(public.list_direct_messages(b)) m where m ->> 'body' like '%r3tard%'), 'blocked text never stored';
+  perform public.block_user(b);
+  assert jsonb_array_length(public.list_direct_messages(b)) = 0 and jsonb_array_length(public.list_conversations()) = 0, 'blocks hide chats';
+  r := public.send_direct_message(b, 'hello?');                    assert r ->> 'status' = 'not_friends', 'blocked: no sending';
+  reset role;
+  perform pg_temp.as_anon(c);
+  begin
+    perform public.list_conversations();
+    assert false, 'anonymous users must not reach messages';
+  exception when others then
+    assert sqlerrm not like 'anonymous users must%', sqlerrm;
+  end;
+  reset role;
+end $$;
+
 select 'rpc tests passed';

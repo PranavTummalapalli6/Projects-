@@ -19,6 +19,12 @@ actor DemoSocial: SocialRepository {
     private var games: [GameSummary] = []
     private var posts: [UUID: [CourtPost]] = [:]
     private var mutedUntil: Date?
+    /// Friend messages, keyed by friend id, oldest first.
+    private var dms: [UUID: [DirectMessage]] = [
+        UUID(uuidString: "00000000-0000-4000-8000-0000000f0001")!: [
+            DirectMessage(id: UUID(), body: "Courts at Laurel Creek around 6?", createdAt: Date().addingTimeInterval(-900), isMine: false, read: false),
+        ],
+    ]
 
     // Tiny demo lists; the real server list is supabase/migrations/…_blocked_terms.sql.
     private let maskWords: Set<String> = ["fuck", "fucking", "shit", "bitch", "asshole", "damn"]
@@ -187,5 +193,50 @@ actor DemoSocial: SocialRepository {
 
     func deletePost(_ id: UUID) async throws {
         for k in posts.keys { posts[k]?.removeAll { $0.id == id && $0.isMine } }
+    }
+
+    // MARK: Friend messages (same rules as the server)
+
+    func sendDirectMessage(to friendID: UUID, body: String) async throws -> StatusResult {
+        try requireAccount()
+        if let until = mutedUntil, until > Date() { return StatusResult(status: "muted", mutedUntil: until) }
+        let text = body.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard (1...500).contains(text.count) else { return StatusResult(status: "invalid_length") }
+        guard profile.displayName != nil else { return StatusResult(status: "name_required") }
+        guard friends.contains(where: { $0.userId == friendID }), !blocked.contains(friendID) else { return StatusResult(status: "not_friends") }
+        let m = moderate(text)
+        if m.action == "blocked" {
+            mutedUntil = Date().addingTimeInterval(3600)
+            return StatusResult(status: "blocked", mutedUntil: mutedUntil)
+        }
+        let msg = DirectMessage(id: UUID(), body: m.text ?? text, createdAt: Date(), isMine: true, read: false)
+        dms[friendID, default: []].append(msg)
+        return StatusResult(status: m.action == "masked" ? "masked" : "sent", messageId: msg.id, createdAt: msg.createdAt, text: m.text)
+    }
+
+    func listConversations() async throws -> [Conversation] {
+        try requireAccount()
+        return dms.compactMap { id, list -> Conversation? in
+            guard let last = list.last, let f = friends.first(where: { $0.userId == id }), !blocked.contains(id) else { return nil }
+            return Conversation(friendId: id, displayName: f.displayName, lastBody: last.body, lastAt: last.createdAt,
+                                lastFromMe: last.isMine, unread: list.filter { !$0.isMine && !$0.read }.count)
+        }
+        .sorted { $0.lastAt > $1.lastAt }
+    }
+
+    func listDirectMessages(with friendID: UUID) async throws -> [DirectMessage] {
+        try requireAccount()
+        guard friends.contains(where: { $0.userId == friendID }), !blocked.contains(friendID) else { return [] }
+        dms[friendID] = dms[friendID]?.map { m in var m = m; if !m.isMine { m.read = true }; return m }
+        return dms[friendID] ?? []
+    }
+
+    func unreadMessageCount() async throws -> Int {
+        guard signedIn else { return 0 }
+        return dms.filter { !blocked.contains($0.key) }.values.reduce(0) { $0 + $1.filter { !$0.isMine && !$0.read }.count }
+    }
+
+    func reportDirectMessage(_ id: UUID) async throws {
+        for k in dms.keys { dms[k]?.removeAll { $0.id == id && !$0.isMine } }
     }
 }

@@ -94,12 +94,34 @@ struct CourtPost: Decodable, Identifiable, Hashable, Sendable {
     var isFriend: Bool
 }
 
+/// One chat with a friend, newest first in the Friends tab.
+struct Conversation: Decodable, Identifiable, Hashable, Sendable {
+    var friendId: UUID
+    var displayName: String
+    var lastBody: String
+    var lastAt: Date
+    var lastFromMe: Bool
+    var unread: Int
+    var id: UUID { friendId }
+}
+
+struct DirectMessage: Decodable, Identifiable, Hashable, Sendable {
+    var id: UUID
+    var body: String
+    var createdAt: Date
+    var isMine: Bool
+    /// For my messages: the friend has opened the chat since.
+    var read: Bool
+}
+
 struct StatusResult: Decodable, Sendable {
     var status: String?
     var ok: Bool?
     var reason: String?
     var gameId: UUID?
     var postId: UUID?
+    var messageId: UUID?
+    var createdAt: Date?
     var text: String?
     var mutedUntil: Date?
     var hidden: Bool?

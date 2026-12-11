@@ -10,6 +10,8 @@ struct FacilitySheet: View {
     @Environment(AppEnvironment.self) private var env
     @State private var showReport = false
     @State private var showDetail = false
+    @State private var showChat = false
+    @State private var weatherShown: WeatherConditions?
 
     private var f: Facility { rec.facility }
     private var status: FacilityStatus { FacilityStatus(rec) }
@@ -29,6 +31,10 @@ struct FacilitySheet: View {
                 if f.isCommunityReported {
                     WarningBanner(text: "Community-reported court · Verification pending", symbol: "person.2.fill", tint: Theme.restricted)
                 }
+                CourtWeatherRow(facility: f) { w in
+                    weatherShown = w
+                    env.log("weather_opened", facilityID: f.id, props: ["from": .string("court")])
+                }
                 fitBlock
                 availabilityBlock
                 conditionsBlock
@@ -41,6 +47,10 @@ struct FacilitySheet: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .navigationDestination(isPresented: $showDetail) { FacilityDetailView(rec: rec, onReported: onReported) }
+        .navigationDestination(isPresented: $showChat) { CourtBoardView(facility: f) }
+        .sheet(item: Binding(get: { weatherShown.map(IdentifiedWeather.init) }, set: { weatherShown = $0?.weather })) {
+            WeatherSheet(title: f.name, weather: $0.weather)
+        }
         .sheet(isPresented: $showReport) { QuickReportSheet(facility: f, onReported: onReported) }
         .onAppear { env.log("facility_open", facilityID: f.id) }
         .accessibilityIdentifier("facilitySheet")
@@ -136,23 +146,11 @@ struct FacilitySheet: View {
         return rec.prediction.usableCourtsSource == .assumed ? "?" : "\(usable)"
     }
 
+    /// Weather now lives in `CourtWeatherRow` at the top of the card; this keeps the court-surface report.
     @ViewBuilder private var conditionsBlock: some View {
-        let showSurface = f.surface != nil
-        let showWeather = f.indoorOutdoor != .indoor && rec.weather.effectiveWindMph > 0
-        if showSurface || showWeather {
-            HStack(spacing: 10) {
-                if let s = f.surface {
-                    Pill(text: "\(s.condition.displayName) · \(Format.age(minutes: s.ageMinutes))", symbol: Icons.surface(s.condition),
-                         tint: s.condition.isUnplayable ? Theme.surfaceIssue : Theme.available)
-                }
-                if showWeather {
-                    Pill(text: "Wind \(Int(rec.weather.effectiveWindMph.rounded())) mph · \(rec.weather.windCategory.displayName)",
-                         symbol: Icons.wind(rec.weather.windCategory),
-                         tint: rec.weather.windCategory == .veryWindy || rec.weather.windCategory == .windy ? Theme.moderate : .secondary)
-                }
-            }
-        } else if f.indoorOutdoor == .indoor {
-            Pill(text: "Indoor — weather-proof", symbol: "building.2.fill", tint: .secondary)
+        if let s = f.surface {
+            Pill(text: "\(s.condition.displayName) · \(Format.age(minutes: s.ageMinutes))", symbol: Icons.surface(s.condition),
+                 tint: s.condition.isUnplayable ? Theme.surfaceIssue : Theme.available)
         }
     }
 
@@ -189,10 +187,16 @@ struct FacilitySheet: View {
             .buttonStyle(PrimaryButtonStyle())
             .accessibilityIdentifier("directionsButton")
             HStack(spacing: 10) {
-                Button { showDetail = true } label: { Label("Court Details", systemImage: "info.circle") }
+                Button {
+                    showChat = true
+                    env.log("chat_opened", facilityID: f.id, props: ["from": .string("court_card")])
+                } label: { Label("Chat", systemImage: "bubble.left.and.bubble.right.fill") }
+                    .buttonStyle(SecondaryButtonStyle())
+                    .accessibilityIdentifier("courtChatButton")
+                Button { showDetail = true } label: { Label("Details", systemImage: "info.circle") }
                     .buttonStyle(SecondaryButtonStyle())
                     .accessibilityIdentifier("detailsButton")
-                Button { showReport = true } label: { Label("Report Status", systemImage: "hand.tap") }
+                Button { showReport = true } label: { Label("Report", systemImage: "hand.tap") }
                     .buttonStyle(SecondaryButtonStyle())
                     .accessibilityIdentifier("reportButton")
             }

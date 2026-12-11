@@ -104,4 +104,46 @@ final class PickleballAppUITests: XCTestCase {
         app.buttons["sendPost"].tap()
         XCTAssertTrue(app.staticTexts["that was ******* great"].waitForExistence(timeout: 5))
     }
+
+    func testWeatherChatAndFriendMessages() {
+        // Friend messages: sign in on the Friends tab, open the unread conversation, reply.
+        app.tabBars.buttons["Friends"].tap()
+        let signIn = app.buttons["demoSignIn"]
+        XCTAssertTrue(signIn.waitForExistence(timeout: 5))
+        signIn.tap()
+        let nameField = app.textFields["displayNameField"]
+        XCTAssertTrue(nameField.waitForExistence(timeout: 5), "signing in from Friends asks for a name")
+        nameField.tap()
+        nameField.typeText("Pat")
+        app.buttons["saveDisplayName"].tap()
+        let convo = app.buttons["conversation_Jordan"]
+        XCTAssertTrue(convo.waitForExistence(timeout: 5), "conversation with an unread message")
+        convo.tap()
+        let field = app.textFields["dmField"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("See you there")
+        app.buttons["sendDM"].tap()
+        XCTAssertTrue(app.staticTexts["See you there"].waitForExistence(timeout: 5))
+
+        // Weather is one tap from the map. (Going back closes the keyboard, which covers the tab bar.)
+        app.navigationBars.buttons["BackButton"].firstMatch.tap()
+        app.tabBars.buttons["Courts"].tap()
+        let dismiss = app.buttons["promptDismiss"]
+        if dismiss.waitForExistence(timeout: 4) { dismiss.tap() }
+        let chip = app.buttons["weatherChip"]
+        XCTAssertTrue(chip.waitForExistence(timeout: 10), "weather chip on the map")
+        chip.tap()
+        XCTAssertTrue(app.staticTexts["Best time to play"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'for play right now'")).firstMatch.exists)
+        app.buttons["Done"].tap()
+
+        // Court card: weather row and a direct Chat button.
+        let marker = app.buttons["marker_Laurel Creek Park"]
+        XCTAssertTrue(marker.waitForExistence(timeout: 5))
+        marker.tap()
+        XCTAssertTrue(app.buttons["courtWeather"].waitForExistence(timeout: 5), "weather on the court card")
+        app.buttons["courtChatButton"].tap()
+        XCTAssertTrue(app.staticTexts["Anyone up for doubles around 6? 3.5ish."].waitForExistence(timeout: 5), "court chat opens")
+    }
 }

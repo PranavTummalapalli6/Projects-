@@ -12,6 +12,10 @@ struct FriendsView: View {
     @State private var message: String?
     @State private var invite: GameInvite?
     @State private var confirmBlock: Friend?
+    @State private var chat: ChatTarget?
+    @State private var showName = false
+
+    struct ChatTarget: Identifiable, Hashable { let id: UUID; let name: String }
 
     var body: some View {
         NavigationStack {
@@ -25,6 +29,11 @@ struct FriendsView: View {
             .background(Theme.groupedBackground)
             .navigationTitle("Friends")
             .task { await env.account.refresh(); if env.account.hasAccount { await env.games.refresh() } }
+            .onChange(of: env.account.hasAccount) { _, has in if has { Task { await env.games.refresh() } } }
+            .onChange(of: env.account.needsName) { _, needs in showName = needs }
+            .onAppear { showName = env.account.needsName }
+            .sheet(isPresented: $showName) { DisplayNameSheet() }
+            .navigationDestination(item: $chat) { t in ConversationView(friendID: t.id, friendName: t.name) }
             .sheet(isPresented: $showQR) { MyCodeSheet(code: env.account.profile?.friendCode ?? "") }
             .sheet(isPresented: $showScanner) {
                 CodeScannerSheet { code in Task { await send(code: code) } }
@@ -64,6 +73,32 @@ struct FriendsView: View {
             } header: { Text("Add friends") }
 
             let lists = env.games.friendsList
+            if !env.games.conversations.isEmpty {
+                Section("Messages") {
+                    ForEach(env.games.conversations) { c in
+                        Button { chat = ChatTarget(id: c.friendId, name: c.displayName) } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "person.crop.circle.fill").font(.title2).foregroundStyle(Theme.accent)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    HStack {
+                                        Text(c.displayName).font(.headline).foregroundStyle(.primary)
+                                        Spacer()
+                                        Text(c.lastAt, style: .relative).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    Text((c.lastFromMe ? "You: " : "") + c.lastBody).font(.subheadline)
+                                        .foregroundStyle(c.unread > 0 ? .primary : .secondary).lineLimit(1)
+                                }
+                                if c.unread > 0 {
+                                    Text("\(c.unread)").font(.caption.bold()).foregroundStyle(.white)
+                                        .frame(minWidth: 22, minHeight: 22).background(Theme.accent, in: Capsule())
+                                        .accessibilityLabel("\(c.unread) unread")
+                                }
+                            }
+                        }
+                        .accessibilityIdentifier("conversation_\(c.displayName)")
+                    }
+                }
+            }
             if !lists.incoming.isEmpty {
                 Section("Requests") {
                     ForEach(lists.incoming) { r in
@@ -91,6 +126,12 @@ struct FriendsView: View {
                             Text(friendLine(f)).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
+                        Button { chat = ChatTarget(id: f.userId, name: f.displayName) } label: {
+                            Image(systemName: "bubble.left.fill").font(.title3).frame(minWidth: 44, minHeight: 44)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Message \(f.displayName)")
+                        .accessibilityIdentifier("message_\(f.displayName)")
                         Menu {
                             Button { invite = GameInvite(friend: f.candidate, role: .partner) } label: { Label("Team up", systemImage: "person.2.fill") }
                             Button { invite = GameInvite(friend: f.candidate, role: .opponent) } label: { Label("Challenge", systemImage: "flag.2.crossed.fill") }
@@ -105,6 +146,7 @@ struct FriendsView: View {
                         Button("Remove") { Task { try? await env.social.removeFriend(f.userId); await env.games.refresh() } }.tint(.gray)
                     }
                     .contextMenu {
+                        Button { chat = ChatTarget(id: f.userId, name: f.displayName) } label: { Label("Message", systemImage: "bubble.left") }
                         Button { invite = GameInvite(friend: f.candidate, role: .partner) } label: { Label("Team up", systemImage: "person.2") }
                         Button { invite = GameInvite(friend: f.candidate, role: .opponent) } label: { Label("Challenge", systemImage: "flag.2.crossed") }
                         Button { Task { try? await env.social.removeFriend(f.userId); await env.games.refresh() } } label: { Label("Remove friend", systemImage: "person.badge.minus") }
