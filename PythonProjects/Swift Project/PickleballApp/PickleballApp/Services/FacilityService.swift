@@ -64,6 +64,14 @@ actor FacilityService {
         try await repository.search(query, near: near, timeZone: timeZone)
     }
 
+    /// Courts inside an area (a searched city, county or ZIP), nearest to its centre first.
+    /// Doesn't touch the map's cached snapshot.
+    func courts(inArea box: GeoBoundingBox, center: GeoPoint, limit: Int = 30) async throws -> [Facility] {
+        let list = try await repository.nearby(in: box, timeZone: timeZone)
+        return Array(list.sorted { GeoMath.distanceMeters($0.coordinate, center) < GeoMath.distanceMeters($1.coordinate, center) }
+            .prefix(limit))
+    }
+
     /// Asks the backend to backfill an empty region. Client-side throttle: once per geohash-4 cell per day.
     /// The server applies its own authoritative throttling and caching.
     func discoverIfEmpty(center: GeoPoint) async -> RegionDiscoveryResult? {

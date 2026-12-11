@@ -41,3 +41,13 @@ final class SocialFlowTests: XCTestCase {
         XCTAssertEqual(r.status, "muted")
     }
 }
+
+final class PlayTimeFormatTests: XCTestCase {
+    /// Regression: the travel formatter floors at "1 min", which showed "1 min this week" with no games.
+    func testPlayTimeShowsZero() {
+        XCTAssertEqual(Format.playTime(0), "0 min")
+        XCTAssertEqual(Format.playTime(45), "45 min")
+        XCTAssertEqual(Format.playTime(90), "1 hr 30 min")
+        XCTAssertEqual(Format.playTime(120), "2 hr")
+    }
+}

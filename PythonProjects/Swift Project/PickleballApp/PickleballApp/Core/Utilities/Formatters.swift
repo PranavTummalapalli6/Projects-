@@ -9,6 +9,14 @@ enum Format {
         return r == 0 ? "\(h) hr" : "\(h) hr \(r) min"
     }
 
+    /// Time played: unlike travel times, zero is shown as zero.
+    static func playTime(_ minutes: Int) -> String {
+        let v = max(0, minutes)
+        if v < 60 { return "\(v) min" }
+        let h = v / 60, r = v % 60
+        return r == 0 ? "\(h) hr" : "\(h) hr \(r) min"
+    }
+
     static func travel(_ t: TravelEstimate?) -> String? {
         guard let t else { return nil }
         let base = minutes(t.minutes)

@@ -389,6 +389,27 @@ extension String {
 public struct PresenceSummary: Codable, Hashable, Sendable {
     public var players30m: Int
     public init(players30m: Int) { self.players30m = players30m }
+
+    // The server sends `players_30m`. `.convertFromSnakeCase` turns that into `players30M` (it capitalises the
+    // "30m" word), while the encoder's `.convertToSnakeCase` writes `players30m`, so accept both spellings and
+    // never fail the whole facility list over this optional count.
+    private struct Key: CodingKey {
+        var stringValue: String
+        init(stringValue: String) { self.stringValue = stringValue }
+        var intValue: Int? { nil }
+        init?(intValue: Int) { nil }
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: Key.self)
+        players30m = ["players30M", "players30m", "players_30m"].lazy
+            .compactMap { try? c.decodeIfPresent(Int.self, forKey: Key(stringValue: $0)) }.first ?? 0
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: Key.self)
+        try c.encode(players30m, forKey: Key(stringValue: "players30m"))
+    }
 }
 
 public enum CourtDifficulty: String, Hashable, Sendable {

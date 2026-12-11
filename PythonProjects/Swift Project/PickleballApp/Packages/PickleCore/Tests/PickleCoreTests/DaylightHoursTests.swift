@@ -129,3 +129,21 @@ final class PresenceAndDifficultyTests: XCTestCase {
         XCTAssertNil(Fixtures.skill([(.b40_45, 2)], count: 2).difficulty, "too few observations")
     }
 }
+
+final class ServerPayloadDecodingTests: XCTestCase {
+    /// Regression: production `facility_json` sends `presence.players_30m`; the snake-case decoder maps it to
+    /// `players30M`, which made every nearby/search response fail to decode ("we received data we couldn't read").
+    func testFacilityWithPresenceFromServerDecodes() throws {
+        let json = """
+        [{"id":"573fb661-e2cc-4fab-950e-17969351da4c","name":"Stratton Woods Park","latitude":38.94,"longitude":-77.38,
+          "time_zone":"America/New_York","indoor_outdoor":"outdoor","court_type":"pickleball_lined_tennis",
+          "existence_status":"verified","existence_confidence":0.8,"play_system":"unknown","default_pickleball_courts":2,
+          "total_physical_courts":2,"hours":[],"blackouts":[],"overrides":[],"culture":[],"live":{"observations":[]},
+          "presence":{"players_30m":3}}]
+        """
+        let list = try JSONCoding.decoder.decode([Facility].self, from: Data(json.utf8))
+        XCTAssertEqual(list.first?.presence?.players30m, 3)
+        let roundTrip = try JSONCoding.decoder.decode(PresenceSummary.self, from: JSONCoding.encoder.encode(PresenceSummary(players30m: 5)))
+        XCTAssertEqual(roundTrip.players30m, 5)
+    }
+}

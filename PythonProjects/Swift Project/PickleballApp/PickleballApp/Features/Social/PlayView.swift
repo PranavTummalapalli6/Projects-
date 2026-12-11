@@ -47,7 +47,7 @@ struct PlayView: View {
     private var weeklySection: some View {
         Section {
             HStack(spacing: 0) {
-                stat(Format.minutes(Double(env.games.weeklyMinutes)), "at courts this week", "clock.fill")
+                stat(Format.playTime(env.games.weeklyMinutes), "at courts this week", "clock.fill")
                 Divider()
                 stat("\(env.games.gamesThisWeek)", "games this week", "figure.pickleball")
                 Divider()

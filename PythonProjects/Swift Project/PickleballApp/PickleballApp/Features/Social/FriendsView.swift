@@ -112,7 +112,7 @@ struct FriendsView: View {
                     }
                 }
             } header: { Text("Friends") } footer: {
-                Text("You: \(Format.minutes(Double(lists.myWeeklyMinutes ?? 0))) at courts this week. Friends who share their hours are shown above.")
+                Text("You: \(Format.playTime(lists.myWeeklyMinutes ?? 0)) at courts this week. Friends who share their hours are shown above.")
             }
         }
         .refreshable { await env.games.refresh() }
@@ -122,7 +122,7 @@ struct FriendsView: View {
         var parts: [String] = []
         if let r = f.rating { parts.append("≈" + RatingDisplay.band(forRating: r).displayName) }
         else if let b = f.skillBand, b != .unknown { parts.append(b.displayName) }
-        if let m = f.weeklyMinutes { parts.append("\(Format.minutes(Double(m))) this week") }
+        if let m = f.weeklyMinutes { parts.append("\(Format.playTime(m)) this week") }
         if let g = f.gamesThisWeek, g > 0 { parts.append("\(g) game\(g == 1 ? "" : "s")") }
         return parts.joined(separator: " · ")
     }
