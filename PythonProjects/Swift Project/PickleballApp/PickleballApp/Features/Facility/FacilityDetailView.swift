@@ -27,6 +27,7 @@ struct FacilityDetailView: View {
                 accessSection
                 playability
                 facilitySection
+                socialSection
                 communitySection
                 sourcesSection
             }
@@ -143,6 +144,9 @@ struct FacilityDetailView: View {
             if let h = rec.fit.headline { Label(h, systemImage: "hand.thumbsup.fill").font(.headline).foregroundStyle(Theme.accent) }
             if let t = rec.fit.tradeoff { Label(t, systemImage: "arrow.left.arrow.right").font(.subheadline.weight(.semibold)) }
             if let s = f.skill, let label = s.typicalLabel {
+                if let d = s.difficulty {
+                    InfoRow(symbol: "gauge.with.dots.needle.33percent", title: "Court level", value: d.displayName)
+                }
                 InfoRow(symbol: "chart.bar", title: "Typical play", value: label,
                         caption: "Based on \(s.observationCount) reports · \(s.confidence.displayName)")
                 InfoKindTag(kind: .communityEstimate)
@@ -285,6 +289,24 @@ struct FacilityDetailView: View {
     @ViewBuilder
     private func amenityRow(_ symbol: String, _ title: String, _ value: Bool?) -> some View {
         if let value { InfoRow(symbol: symbol, title: title, value: value ? "Yes" : "No") }
+    }
+
+    @State private var showStartGame = false
+
+    private var socialSection: some View {
+        Card(title: "Players", symbol: "person.3.fill") {
+            NavigationLink { CourtBoardView(facility: f) } label: {
+                Label("Court board", systemImage: "text.bubble.fill").font(.headline)
+            }
+            .accessibilityIdentifier("courtBoard")
+            Text("Looking for players, court news, meet people who play here.").font(.footnote).foregroundStyle(.secondary)
+            Button { showStartGame = true } label: { Label("Start a game here", systemImage: "play.circle.fill") }
+                .buttonStyle(SecondaryButtonStyle())
+                .sheet(isPresented: $showStartGame) {
+                    if env.account.hasAccount { StartGameSheet(facility: f, challenge: nil) }
+                    else { SignInGateView().presentationDetents([.medium]) }
+                }
+        }
     }
 
     private var communitySection: some View {

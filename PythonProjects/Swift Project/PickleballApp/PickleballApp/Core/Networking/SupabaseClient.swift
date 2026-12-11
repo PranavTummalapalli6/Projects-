@@ -33,6 +33,8 @@ struct AuthSession: Codable, Sendable {
     var refreshToken: String
     var expiresAt: Date
     var userID: UUID
+    /// nil for sessions saved before this field existed (those were all anonymous).
+    var isAnonymous: Bool?
 }
 
 /// Minimal Supabase client: PostgREST RPC, anonymous auth with refresh, Storage upload, Edge Functions.
@@ -61,6 +63,8 @@ actor SupabaseClient {
     }
 
     var currentUserID: UUID? { auth?.userID }
+    /// True once the user has signed in with Apple (social features need a real account).
+    var hasAccount: Bool { auth != nil && auth?.isAnonymous == false }
 
     // MARK: Auth
 
@@ -70,7 +74,12 @@ actor SupabaseClient {
         if let task = signInTask { return try await task.value }
         let existing = auth
         let task = Task { () throws -> AuthSession in
-            if let existing, let refreshed = try? await refresh(existing) { return refreshed }
+            if let existing {
+                do { return try await refresh(existing) } catch let e as APIError where e == .unauthorized || { if case .invalidInput = e { true } else { false } }() {
+                    // Refresh token rejected. Anonymous sessions are replaced silently; an Apple account must sign in again.
+                    if existing.isAnonymous == false { throw APIError.unauthorized }
+                }
+            }
             return try await signInAnonymously()
         }
         signInTask = task
@@ -86,7 +95,7 @@ actor SupabaseClient {
     }
 
     private struct TokenResponse: Decodable {
-        struct User: Decodable { let id: UUID }
+        struct User: Decodable { let id: UUID; let isAnonymous: Bool? }
         let accessToken: String
         let refreshToken: String
         let expiresIn: Double
@@ -101,7 +110,29 @@ actor SupabaseClient {
         req.httpBody = Data("{}".utf8)
         let token: TokenResponse = try await send(req)
         return AuthSession(accessToken: token.accessToken, refreshToken: token.refreshToken,
-                           expiresAt: Date().addingTimeInterval(token.expiresIn), userID: token.user.id)
+                           expiresAt: Date().addingTimeInterval(token.expiresIn), userID: token.user.id, isAnonymous: true)
+    }
+
+    /// Native Sign in with Apple: exchanges Apple's identity token (with the raw nonce) for a Supabase session.
+    func signInWithApple(idToken: String, rawNonce: String) async throws -> AuthSession {
+        var comps = URLComponents(url: baseURL.appending(path: "auth/v1/token"), resolvingAgainstBaseURL: false)!
+        comps.queryItems = [URLQueryItem(name: "grant_type", value: "id_token")]
+        var req = URLRequest(url: comps.url!)
+        req.httpMethod = "POST"
+        req.setValue(anonKey, forHTTPHeaderField: "apikey")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try JSONEncoder().encode(["provider": "apple", "id_token": idToken, "nonce": rawNonce])
+        let token: TokenResponse = try await send(req)
+        let s = AuthSession(accessToken: token.accessToken, refreshToken: token.refreshToken,
+                            expiresAt: Date().addingTimeInterval(token.expiresIn), userID: token.user.id,
+                            isAnonymous: token.user.isAnonymous ?? false)
+        store(s)
+        return s
+    }
+
+    func signOut() {
+        auth = nil
+        keychain.delete(Self.keychainKey)
     }
 
     private func refresh(_ s: AuthSession) async throws -> AuthSession {
@@ -114,7 +145,8 @@ actor SupabaseClient {
         req.httpBody = try JSONEncoder().encode(["refresh_token": s.refreshToken])
         let token: TokenResponse = try await send(req)
         return AuthSession(accessToken: token.accessToken, refreshToken: token.refreshToken,
-                           expiresAt: Date().addingTimeInterval(token.expiresIn), userID: token.user.id)
+                           expiresAt: Date().addingTimeInterval(token.expiresIn), userID: token.user.id,
+                           isAnonymous: token.user.isAnonymous ?? s.isAnonymous)
     }
 
     // MARK: RPC

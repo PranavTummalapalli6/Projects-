@@ -74,6 +74,9 @@ struct MapScreen: View {
             if auth == .authorized { env.location.startUpdates(); showPrimer = false }
         }
         .onChange(of: env.preferences.prefs) { _, _ in vm.preferencesChanged() }
+        .onChange(of: env.preferences.hasCompletedOnboarding) { _, done in
+            if done && env.location.authorization == .notDetermined && !env.preferences.hasSeenLocationPrimer { showPrimer = true }
+        }
         .onChange(of: env.preferences.sortMode) { _, _ in vm.preferencesChanged() }
     }
 
@@ -296,7 +299,8 @@ struct MapScreen: View {
                 centeredOnUser = true
                 position = .region(MKCoordinateRegion(center: p.coordinate, latitudinalMeters: 16_000, longitudinalMeters: 16_000))
             }
-        } else if env.location.authorization == .notDetermined && !env.preferences.hasSeenLocationPrimer && !env.config.isUITesting {
+        } else if env.location.authorization == .notDetermined && !env.preferences.hasSeenLocationPrimer && !env.config.isUITesting
+                    && env.preferences.hasCompletedOnboarding {
             showPrimer = true
         }
         Task { await env.contributor.refresh() }

@@ -49,6 +49,8 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
     public var historicalNow: HistoricalBucket?
     public var sessionStats: SessionStats?
     public var live: LiveSignals?
+    /// Anonymous count of Dinksy players who opened the app at this court recently.
+    public var presence: PresenceSummary?
 
     public init(
         id: UUID = UUID(), name: String, latitude: Double, longitude: Double,
@@ -62,7 +64,7 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
         hoursRule: HoursRule? = nil, hoursNote: String? = nil,
         blackouts: [Blackout] = [], overrides: [OperationalOverride] = [], surface: SurfaceSummary? = nil,
         skill: SkillSummary? = nil, culture: [CultureSummary] = [], historicalNow: HistoricalBucket? = nil,
-        sessionStats: SessionStats? = nil, live: LiveSignals? = nil
+        sessionStats: SessionStats? = nil, live: LiveSignals? = nil, presence: PresenceSummary? = nil
     ) {
         self.id = id; self.name = name; self.latitude = latitude; self.longitude = longitude
         self.address = address; self.city = city; self.state = state; self.postalCode = postalCode
@@ -77,6 +79,7 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
         self.blackouts = blackouts; self.overrides = overrides; self.surface = surface
         self.skill = skill; self.culture = culture
         self.historicalNow = historicalNow; self.sessionStats = sessionStats; self.live = live
+        self.presence = presence
     }
 
     enum CodingKeys: String, CodingKey {
@@ -84,7 +87,7 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
         case totalPhysicalCourts, defaultPickleballCourts, courtType, indoorOutdoor
         case hasLights, hasRestrooms, hasWater, hasParking, playSystem, typicalGameMinutes, source
         case existenceStatus, existenceConfidence, access, cost, hours, hoursRule, hoursNote
-        case blackouts, overrides, surface, skill, culture, historicalNow, sessionStats, live
+        case blackouts, overrides, surface, skill, culture, historicalNow, sessionStats, live, presence
     }
 
     public init(from decoder: Decoder) throws {
@@ -124,6 +127,7 @@ public struct Facility: Codable, Identifiable, Hashable, Sendable {
         historicalNow = try c.decodeIfPresent(HistoricalBucket.self, forKey: .historicalNow)
         sessionStats = try c.decodeIfPresent(SessionStats.self, forKey: .sessionStats)
         live = try c.decodeIfPresent(LiveSignals.self, forKey: .live)
+        presence = try c.decodeIfPresent(PresenceSummary.self, forKey: .presence)
     }
 
     public var coordinate: GeoPoint { GeoPoint(latitude: latitude, longitude: longitude) }
@@ -378,4 +382,34 @@ public struct LiveSignals: Codable, Hashable, Sendable {
 
 extension String {
     var nilIfEmpty: String? { isEmpty ? nil : self }
+}
+
+/// Players who checked in at the court (opened Dinksy there) in the last 30 minutes. A lower bound on
+/// occupancy: not everyone at the court uses the app.
+public struct PresenceSummary: Codable, Hashable, Sendable {
+    public var players30m: Int
+    public init(players30m: Int) { self.players30m = players30m }
+}
+
+public enum CourtDifficulty: String, Hashable, Sendable {
+    case beginner, intermediate, advanced
+    public var displayName: String {
+        switch self {
+        case .beginner: "Beginner-friendly"
+        case .intermediate: "Intermediate"
+        case .advanced: "Advanced"
+        }
+    }
+}
+
+public extension SkillSummary {
+    /// Weighted average level → Beginner (< 2.5–3.0 band) / Intermediate (< 3.5–4.0) / Advanced.
+    /// Mirrors the server's private.kpi_court_difficulty view.
+    var difficulty: CourtDifficulty? {
+        let valid = bands.filter { $0.band.ordinal != nil && $0.weight > 0 }
+        let total = valid.reduce(0) { $0 + $1.weight }
+        guard total > 0, observationCount >= 3 else { return nil }
+        let avg = valid.reduce(0) { $0 + Double($1.band.ordinal!) * $1.weight } / total
+        return avg < 2.5 ? .beginner : avg < 4.0 ? .intermediate : .advanced
+    }
 }

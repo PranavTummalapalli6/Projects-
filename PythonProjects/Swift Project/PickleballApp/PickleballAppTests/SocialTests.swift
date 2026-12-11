@@ -1,0 +1,43 @@
+import XCTest
+import PickleCore
+@testable import PickleballApp
+
+final class SocialFlowTests: XCTestCase {
+    func testFriendCodeParsing() {
+        XCTAssertEqual(FriendsView.parseCode("dinksy://friend/abcd2345"), "ABCD2345")
+        XCTAssertEqual(FriendsView.parseCode("  ABCD2345 "), "ABCD2345")
+        XCTAssertNil(FriendsView.parseCode("https://evil.example/ABCD2345"))
+        XCTAssertNil(FriendsView.parseCode("SHORT"))
+    }
+
+    func testSocialRequiresSignInThenGameRoundTrip() async throws {
+        let social = DemoSocial()
+        do { _ = try await social.listFriends(); XCTFail("must require sign-in") } catch {}
+        await social.signIn(name: "Pat")
+        let candidates = try await social.courtPlayers(facilityID: UUID(), nearbyIDs: [])
+        let slots = PlayerSlotPlanner.plan(format: .doubles, candidates: candidates)
+        XCTAssertEqual(slots.count, 4)
+        XCTAssertEqual(slots[0], .me)
+        let id = try await social.createGame(facilityID: nil, format: .doubles, slots: slots, isChallenge: false, startedAt: Date().addingTimeInterval(-1800))
+        let status = try await social.finishGame(id, scoreA: 11, scoreB: 8, endedAt: Date())
+        XCTAssertEqual(status, "pending", "registered opponents must confirm")
+        let games = try await social.myGames()
+        let game = try XCTUnwrap(games.first)
+        XCTAssertEqual(game.didWin, true)
+        XCTAssertEqual(game.durationMinutes, 30)
+    }
+
+    func testBoardMasksAndBlocksWithMute() async throws {
+        let social = DemoSocial()
+        await social.signIn(name: "Pat")
+        let facility = UUID()
+        var r = try await social.postMessage(facilityID: facility, body: "that was fucking great")
+        XCTAssertEqual(r.status, "masked")
+        XCTAssertEqual(r.text, "that was ******* great")
+        r = try await social.postMessage(facilityID: facility, body: "you r3tard")
+        XCTAssertEqual(r.status, "blocked")
+        XCTAssertNotNil(r.mutedUntil)
+        r = try await social.postMessage(facilityID: facility, body: "sorry")
+        XCTAssertEqual(r.status, "muted")
+    }
+}

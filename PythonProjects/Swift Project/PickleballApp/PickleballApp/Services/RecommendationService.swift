@@ -9,9 +9,12 @@ struct RecommendationService: Sendable {
     let conditions: ConditionsService
     var routedCandidateCount = 6
     var maxWeatherCells = 4
+    /// UI tests pin the clock (10:00 today) so open/closed hours don't depend on when the suite runs.
+    var fixedNow: Date?
 
     func recommend(_ facilities: [Facility], origin: GeoPoint?, prefs: UserPreferences, mode: SortMode,
-                   now: Date = Date()) async -> RecommendationSet {
+                   now: Date? = nil) async -> RecommendationSet {
+        let now = now ?? fixedNow ?? Date()
         var inputs: [RecommendationInput] = []
         for f in facilities {
             let routed = origin == nil ? nil : await travel.cached(from: origin!, to: f.id)

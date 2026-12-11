@@ -19,6 +19,12 @@ final class AppEnvironment {
     let contributor: ContributorStore
     let reports: ReportService
     let visits: VisitService
+    let presence: PresenceService
+    let account: AccountService
+    let games: GameService
+    let nearby: NearbyService
+    @ObservationIgnored let health: HealthService
+    @ObservationIgnored let social: SocialRepository
 
     init(config: AppConfig = .load()) {
         self.config = config
@@ -28,18 +34,29 @@ final class AppEnvironment {
 
         let demo: DemoBackend?
         let backend: Backend
+        let client: SupabaseClient?
+        let demoSocial: DemoSocial?
+        let social: SocialRepository
         if config.isDemo {
             let d = DemoBackend()
             demo = d
+            client = nil
+            let ds = DemoSocial()
+            demoSocial = ds
+            social = ds
             backend = Backend(facilities: d, reports: d, submissions: d, profile: d, isDemo: true)
         } else {
-            let client = SupabaseClient(baseURL: config.supabaseURL!, anonKey: config.supabaseAnonKey!)
+            let c = SupabaseClient(baseURL: config.supabaseURL!, anonKey: config.supabaseAnonKey!)
+            client = c
             demo = nil
-            backend = Backend(facilities: SupabaseFacilityRepository(client: client),
-                              reports: SupabaseReportRepository(client: client),
-                              submissions: SupabaseSubmissionRepository(client: client),
-                              profile: SupabaseProfileRepository(client: client), isDemo: false)
+            demoSocial = nil
+            social = SupabaseSocialRepository(client: c)
+            backend = Backend(facilities: SupabaseFacilityRepository(client: c),
+                              reports: SupabaseReportRepository(client: c),
+                              submissions: SupabaseSubmissionRepository(client: c),
+                              profile: SupabaseProfileRepository(client: c), isDemo: false)
         }
+        self.social = social
         self.demoBackend = demo
         self.backend = backend
 
@@ -48,11 +65,15 @@ final class AppEnvironment {
         self.preferences = PreferencesStore(store: store, profile: backend.profile)
         self.contributor = ContributorStore(profile: backend.profile)
         self.facilityService = FacilityService(repository: backend.facilities, store: store)
-        self.recommendationService = RecommendationService(
+        var recommendations = RecommendationService(
             engine: RecommendationEngine(),
             travel: TravelTimeService(routedEnabled: !config.isUITesting),
             conditions: ConditionsService(primary: config.useWeatherKit ? WeatherKitProvider() : nil,
                                           fallback: config.isUITesting ? nil : OpenMeteoProvider()))
+        if config.isUITesting {
+            recommendations.fixedNow = Calendar.current.date(bySettingHour: 10, minute: 0, second: 0, of: Date())
+        }
+        self.recommendationService = recommendations
         self.submissionService = SubmissionService(repository: backend.submissions, analytics: backend.profile)
         let reports = ReportService(repository: backend.reports, location: location, contributor: contributor, store: store,
                                     analytics: backend.profile, isProduction: config.isProduction,
@@ -61,6 +82,15 @@ final class AppEnvironment {
         let visits = VisitService(reports: reports, profile: backend.profile, prefs: preferences,
                                   arrivalDwell: config.isUITesting ? 0 : 60)
         self.visits = visits
+        let presence = PresenceService(location: location, visits: visits, profile: backend.profile, prefs: preferences)
+        self.presence = presence
+        visits.onArrival = { [weak presence] f in presence?.arrived(at: f) }
+        self.account = AccountService(social: social, client: client, demo: demoSocial, analytics: backend.profile)
+        let health = HealthService()
+        self.health = health
+        self.nearby = NearbyService()
+        self.games = GameService(social: social, presence: presence, health: health, prefs: preferences, store: store,
+                                 analytics: backend.profile)
         location.onFix = { [weak visits] fix in visits?.handle(fix: fix) }
         if let fix = location.lastFix { visits.handle(fix: fix) }
     }

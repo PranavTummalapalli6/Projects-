@@ -197,3 +197,28 @@ struct VisitRecord: Sendable {
     var method: String = "foreground"
     var confidence: Double = 0.6
 }
+
+/// How the player answered the optional first-launch rating question.
+enum RatingStatus: String, Codable, Sendable {
+    case selfAssessed = "self_assessed", unrated, skipped
+}
+
+/// Everything saved to the server profile in one call.
+struct ProfileSettings: Sendable {
+    var prefs: UserPreferences
+    var passiveVisits: Bool
+    var ratingStatus: RatingStatus?
+    var shareCheckins: Bool
+}
+
+/// App-open check-in events at a court (the server verifies the location and merges them into visits).
+enum PresenceEvent: String, Sendable {
+    case open, foreground, background, gameStart = "game_start", gameEnd = "game_end"
+}
+
+struct PresenceResult: Decodable, Sendable {
+    var recorded: Bool
+    var reason: String?
+    var visitId: UUID?
+    var newVisit: Bool?
+}

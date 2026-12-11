@@ -8,5 +8,18 @@
 	<string>$(SUPABASE_ANON_KEY)</string>
 	<key>UseWeatherKit</key>
 	<string>$(USE_WEATHERKIT)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan a friend's Dinksy QR code to add them.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Find Dinksy players right next to you to add friends or fill in a game. Only your name is shared.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_dinksy-play._tcp</string>
+		<string>_dinksy-play._udp</string>
+	</array>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Show calories and heart rate from your pickleball workouts next to each game. Health data stays on your iPhone.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Save your logged games to Apple Health as Pickleball workouts.</string>
 </dict>
 </plist>

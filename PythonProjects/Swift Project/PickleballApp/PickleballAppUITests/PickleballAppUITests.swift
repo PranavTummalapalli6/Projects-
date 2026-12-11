@@ -60,4 +60,48 @@ final class PickleballAppUITests: XCTestCase {
         field.typeText("Oak Hollow")
         XCTAssertTrue(app.buttons.containing(NSPredicate(format: "label CONTAINS 'Oak Hollow'")).firstMatch.waitForExistence(timeout: 5))
     }
+
+    func testSocialGameAndCourtBoard() {
+        app.tabBars.buttons["Play"].tap()
+        let signIn = app.buttons["demoSignIn"]
+        XCTAssertTrue(signIn.waitForExistence(timeout: 5))
+        signIn.tap()
+        let nameField = app.textFields["displayNameField"]
+        XCTAssertTrue(nameField.waitForExistence(timeout: 5))
+        nameField.tap()
+        nameField.typeText("Pat")
+        app.buttons["saveDisplayName"].tap()
+
+        let start = app.buttons["startGame"]
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        start.tap()
+        // Nearby/checked-in players are auto-filled into the 3 other slots.
+        XCTAssertTrue(app.buttons["slot_1"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["slot_1"].label.contains("Guest"), "slot should be auto-filled: \(app.buttons["slot_1"].label)")
+        app.buttons["confirmStartGame"].tap()
+
+        let finish = app.buttons["finishGame"]
+        XCTAssertTrue(finish.waitForExistence(timeout: 5))
+        finish.tap()
+        app.buttons["saveScore"].tap()
+        XCTAssertTrue(app.staticTexts["11–7"].waitForExistence(timeout: 5), "game appears in history with the score")
+
+        // Court board: profanity is masked.
+        app.tabBars.buttons["Courts"].tap()
+        let dismiss = app.buttons["promptDismiss"]
+        if dismiss.waitForExistence(timeout: 4) { dismiss.tap() }
+        let marker = app.buttons["marker_Laurel Creek Park"]
+        XCTAssertTrue(marker.waitForExistence(timeout: 5))
+        marker.tap()
+        app.buttons["detailsButton"].tap()
+        let board = app.buttons["courtBoard"]
+        if !board.waitForExistence(timeout: 3) { app.swipeUp() }
+        board.tap()
+        let field = app.textFields["postField"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("that was fucking great")
+        app.buttons["sendPost"].tap()
+        XCTAssertTrue(app.staticTexts["that was ******* great"].waitForExistence(timeout: 5))
+    }
 }

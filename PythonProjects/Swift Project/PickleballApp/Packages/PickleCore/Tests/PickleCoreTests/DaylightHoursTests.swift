@@ -105,3 +105,27 @@ final class DaylightHoursRuleTests: XCTestCase {
         XCTAssertTrue(lit.slots.contains { $0.start >= local(19) }, "lit courts can be played after dusk")
     }
 }
+
+final class PresenceAndDifficultyTests: XCTestCase {
+    func testCheckInsActAsOccupancyFloor() {
+        let now = Fixtures.wednesdayEvening
+        var f = Fixtures.facility(pickleball: 2)                       // 2 courts -> 8 players fill it
+        let base = WaitPredictor().predict(facility: f, now: now)
+        f.presence = PresenceSummary(players30m: 8)
+        let p = WaitPredictor().predict(facility: f, now: now)
+        XCTAssertGreaterThanOrEqual(p.occupancy, 1.0)
+        XCTAssertGreaterThan(p.occupancy, base.occupancy)
+        XCTAssertTrue(p.explanation.contains("8 Dinksy players checked in here in the last 30 min"))
+        // A floor never lowers a busier estimate.
+        f.presence = PresenceSummary(players30m: 1)
+        f.live = LiveSignals(observations: [LiveObservation(ageMinutes: 2, status: .playersWaiting), LiveObservation(ageMinutes: 3, status: .playersWaiting)])
+        XCTAssertGreaterThan(WaitPredictor().predict(facility: f, now: now).occupancy, 0.9)
+    }
+
+    func testCourtDifficultyLabels() {
+        XCTAssertEqual(Fixtures.skill([(.beginner, 5), (.b25_30, 4)]).difficulty, .beginner)
+        XCTAssertEqual(Fixtures.skill([(.b30_35, 5), (.b35_40, 5)]).difficulty, .intermediate)
+        XCTAssertEqual(Fixtures.skill([(.b40_45, 5), (.b45plus, 5)]).difficulty, .advanced)
+        XCTAssertNil(Fixtures.skill([(.b40_45, 2)], count: 2).difficulty, "too few observations")
+    }
+}

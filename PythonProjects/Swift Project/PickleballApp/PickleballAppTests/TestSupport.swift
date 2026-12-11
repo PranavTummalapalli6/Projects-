@@ -63,7 +63,10 @@ actor RecordingReportRepository: ReportRepository {
 
 struct SilentProfileRepository: ProfileRepository {
     func contributorStatus() async throws -> ContributorStatus { .unknown }
-    func saveProfile(_ prefs: UserPreferences, passiveVisits: Bool) async throws {}
+    func saveProfile(_ settings: ProfileSettings) async throws {}
+    func recordPresence(facilityID: UUID, event: PresenceEvent, fix: LocationFix?) async throws -> PresenceResult {
+        PresenceResult(recorded: true, visitId: nil, newVisit: true)
+    }
     func recordVisit(_ visit: VisitRecord) async throws {}
     func logEvent(_ name: String, facilityID: UUID?, props: [String: JSONValue]) async {}
 }

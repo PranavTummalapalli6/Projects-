@@ -129,13 +129,26 @@ struct SupabaseProfileRepository: ProfileRepository {
         return try await client.rpc("my_contributor_status", [:], requiresUser: true)
     }
 
-    func saveProfile(_ p: UserPreferences, passiveVisits: Bool) async throws {
+    func saveProfile(_ s: ProfileSettings) async throws {
         struct Ignored: Decodable {}
+        let p = s.prefs
         let _: Ignored? = try await client.rpc("upsert_profile", [
             "p_skill_band": .string(p.skill.rawValue), "p_cost_preference": .string(p.costPreference.rawValue),
             "p_prefers_competitive": .of(p.prefersCompetitive), "p_wants_beginner_friendly": .bool(p.wantsBeginnerFriendly),
-            "p_passive_visits_enabled": .bool(passiveVisits),
+            "p_passive_visits_enabled": .bool(s.passiveVisits), "p_rating_status": .of(s.ratingStatus?.rawValue),
+            "p_share_checkins": .bool(s.shareCheckins),
         ], requiresUser: true)
+    }
+
+    func recordPresence(facilityID: UUID, event: PresenceEvent, fix: LocationFix?) async throws -> PresenceResult {
+        var params: RPCParams = ["p_facility_id": .of(facilityID), "p_event": .string(event.rawValue)]
+        if let fix {
+            params["p_latitude"] = .number(fix.point.latitude)
+            params["p_longitude"] = .number(fix.point.longitude)
+            params["p_accuracy_m"] = .number(fix.horizontalAccuracy)
+            params["p_fix_age_seconds"] = .number(max(0, Date().timeIntervalSince(fix.timestamp)))
+        }
+        return try await client.rpc("record_presence", params, requiresUser: true)
     }
 
     func recordVisit(_ v: VisitRecord) async throws {

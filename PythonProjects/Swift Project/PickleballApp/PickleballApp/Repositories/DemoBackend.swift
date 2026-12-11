@@ -114,6 +114,8 @@ actor DemoBackend: FacilityRepository, ReportRepository, SubmissionRepository, P
         f.live = live.isEmpty ? nil : LiveSignals(observations: live)
         f.blackouts = synthesizedBlackouts(f, at: date)
         f.overrides = synthesizedOverrides(f, at: date)
+        let recent = presence[f.id, default: []].filter { date.timeIntervalSince($0) < 1800 }.count
+        if recent > 0 { f.presence = PresenceSummary(players30m: recent) }
         if f.indoorOutdoor != .indoor, f.surface == nil, noise(f, 21) > 0.6 {
             f.surface = SurfaceSummary(condition: .dry, ageMinutes: 20 + noise(f, 22) * 60, reportCount: 1, confidence: 0.7)
         }
@@ -292,7 +294,15 @@ actor DemoBackend: FacilityRepository, ReportRepository, SubmissionRepository, P
         ContributorStatus(insightsUntil: insightsUntil, qualifyingContributions: contributions, hasLiveInsights: true, liveGatingEnabled: false)
     }
 
-    func saveProfile(_ prefs: UserPreferences, passiveVisits: Bool) async throws {}
+    func saveProfile(_ settings: ProfileSettings) async throws {}
+
+    private var presence: [UUID: [Date]] = [:]
+    func recordPresence(facilityID: UUID, event: PresenceEvent, fix: LocationFix?) async throws -> PresenceResult {
+        guard let f = facilities.first(where: { $0.id == facilityID }) else { return PresenceResult(recorded: false, reason: "facility_not_found") }
+        guard check(fix, f) else { return PresenceResult(recorded: false, reason: "not_nearby") }
+        presence[facilityID, default: []].append(now())
+        return PresenceResult(recorded: true, visitId: nil, newVisit: presence[facilityID]!.count == 1)
+    }
     func recordVisit(_ visit: VisitRecord) async throws {}
     func logEvent(_ name: String, facilityID: UUID?, props: [String: JSONValue]) async {}
 }

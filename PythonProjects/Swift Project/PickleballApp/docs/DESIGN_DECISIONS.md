@@ -887,3 +887,12 @@ WeatherKit.
 | | closing-soon warning | 60 min before close | `EligibilityEvaluator` |
 | | Loudoun rule | `dawn_to_dusk_except_lit` (Ordinance 1092.03) | facilities data |
 | | Fairfax | note only: no countywide rule is published | facilities data |
+
+## Social, games and passive check-ins (first release)
+
+- **Accounts.** Browsing and reports stay anonymous. Friends, games and court boards require Sign in with Apple. Signing in redeems a one-time merge ticket created by the anonymous session, so earlier contributions move to the new account. Account deletion (Profile → Account) removes the profile, friends, games and posts; anonymous reports stay with no link to the user.
+- **Passive check-ins and KPIs.** App opens and backgrounding at a court, arrivals, and game start/end send `record_presence` events (opt-out in Profile). These feed live counts, session length and wait-time predictions. Key actions are logged through `log_event`, and private `kpi_*` views aggregate wait time, difficulty and usage.
+- **Games.** Start game → singles or doubles. Players are auto-filled by `PlayerSlotPlanner`: a challenged friend goes on the opposing team, then players detected nearby (MultipeerConnectivity, discovery only, while the screen is open), then friends, then recent check-ins, then guests. Tap a slot to swap. Other registered players confirm the score; unconfirmed games auto-confirm. A results-based Elo rating (K 48 for the first 10 games, then 32) appears as a skill band. Weekly time and games show for you and for friends who share their hours.
+- **Apple Health.** Optional. Reads calories and heart rate from a matching Pickleball workout (or the game window) and can save logged games as workouts. Health data stays on the device.
+- **Court boards without manual moderation.** Server-side `moderate_text`: profanity is masked with asterisks; slurs and derogatory terms block the post and mute posting for 1 hour. Rate limited. Apple guideline 1.2 still requires report and block: two reports auto-hide a post, and blocking hides both directions. There's also a friends-only filter.
+- **UI tests** pin the recommendation clock to 10:00 so dawn-to-dusk park hours don't make results depend on when the suite runs.

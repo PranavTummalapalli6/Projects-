@@ -36,6 +36,8 @@ struct ProfileView: View {
                     }
                 }
 
+                AccountSection()
+
                 Section("Live insights") {
                     contributorRow
                 }
@@ -49,9 +51,9 @@ struct ProfileView: View {
                             if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                         }
                     }
-                    Toggle("Share anonymous visit timing", isOn: $prefs.passiveVisitsEnabled)
+                    Toggle("Share anonymous check-ins", isOn: $prefs.shareCheckins)
                 } header: { Text("Privacy") } footer: {
-                    Text("We never store a location history. Visit timing shares only when you arrived at and left a court, which helps estimate how long games last. Off by default.")
+                    Text("When you open Dinksy at a court we count an anonymous check-in, which powers wait times, court difficulty and session lengths. We never store a location history.")
                 }
 
                 if env.isDemo {
@@ -134,5 +136,53 @@ struct SkillPickerView: View {
             }
         }
         .navigationTitle("Your level")
+    }
+}
+
+/// Sign in with Apple, name, sharing, Apple Health and account deletion.
+struct AccountSection: View {
+    @Environment(AppEnvironment.self) private var env
+    @State private var confirmDelete = false
+    @State private var deleteError: String?
+    @State private var showName = false
+
+    var body: some View {
+        Section {
+            if env.account.hasAccount {
+                LabeledContent("Name", value: env.account.profile?.displayName ?? "Not set")
+                Button("Change name") { showName = true }
+                if let code = env.account.profile?.friendCode { LabeledContent("Friend code", value: code) }
+                if let r = env.account.profile?.rating {
+                    LabeledContent("Dinksy rating", value: "\(Int(r)) (≈\(RatingDisplay.band(forRating: r).displayName))")
+                }
+                Toggle("Show me to nearby players", isOn: Binding(get: { env.account.profile?.discoverable ?? true },
+                                                                  set: { v in Task { await env.account.setSharing(discoverable: v) } }))
+                Toggle("Share my weekly hours with friends", isOn: Binding(get: { env.account.profile?.shareHours ?? true },
+                                                                           set: { v in Task { await env.account.setSharing(shareHours: v) } }))
+                if env.health.isAvailable {
+                    Toggle("Apple Health (calories, heart rate)", isOn: Binding(get: { env.preferences.healthEnabled }, set: { v in
+                        if v { Task { if await env.health.requestAccess() { env.preferences.healthEnabled = true; env.log("health_linked") } } }
+                        else { env.preferences.healthEnabled = false }
+                    }))
+                }
+                if !env.account.isDemo { Button("Sign out") { Task { await env.account.signOut() } } }
+                Button("Delete account", role: .destructive) { confirmDelete = true }
+                    .accessibilityIdentifier("deleteAccount")
+                if let deleteError { Text(deleteError).font(.footnote).foregroundStyle(Theme.unavailable) }
+            } else {
+                SignInGateView(title: "Sign in with Apple", message: "Needed for friends, game history and court boards. Browsing and reports work without an account.")
+            }
+        } header: { Text("Account") } footer: {
+            if env.account.hasAccount {
+                Text("Deleting your account removes your profile, friends, games and posts. Anonymous court reports you made stay, without any link to you.")
+            }
+        }
+        .sheet(isPresented: $showName) { DisplayNameSheet() }
+        .confirmationDialog("Delete your Dinksy account?", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("Delete account", role: .destructive) {
+                Task { deleteError = await env.account.deleteAccount() }
+            }
+        } message: { Text("This can't be undone.") }
+        .task { await env.account.refresh() }
     }
 }

@@ -52,6 +52,17 @@ final class VisitService {
         if let lastFix { handle(fix: lastFix) }
     }
 
+    /// Called once per detected arrival (used for passive check-ins).
+    @ObservationIgnored var onArrival: ((Facility) -> Void)?
+
+    /// The nearest loaded facility within `meters`, if any.
+    func facility(near point: GeoPoint, within meters: Double = 150) -> Facility? {
+        facilities
+            .map { ($0, GeoMath.distanceMeters(point, $0.coordinate)) }
+            .filter { $0.1 <= meters }
+            .min { $0.1 < $1.1 }?.0
+    }
+
     func handle(fix: LocationFix, now: Date = Date()) {
         lastFix = fix
         if let current = currentFacility {
@@ -91,6 +102,7 @@ final class VisitService {
 
     private func arrive(at f: Facility, now: Date, prompt: Bool = true) {
         log.debug("Arrival detected")
+        onArrival?(f)
         currentFacility = f
         arrivedAt = now
         visitID = UUID()

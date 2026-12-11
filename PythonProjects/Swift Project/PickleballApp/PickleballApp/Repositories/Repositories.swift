@@ -24,7 +24,8 @@ protocol SubmissionRepository: Sendable {
 
 protocol ProfileRepository: Sendable {
     func contributorStatus() async throws -> ContributorStatus
-    func saveProfile(_ prefs: UserPreferences, passiveVisits: Bool) async throws
+    func saveProfile(_ settings: ProfileSettings) async throws
+    func recordPresence(facilityID: UUID, event: PresenceEvent, fix: LocationFix?) async throws -> PresenceResult
     func recordVisit(_ visit: VisitRecord) async throws
     func logEvent(_ name: String, facilityID: UUID?, props: [String: JSONValue]) async
 }

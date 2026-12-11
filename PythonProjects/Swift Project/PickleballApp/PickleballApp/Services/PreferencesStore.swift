@@ -12,6 +12,11 @@ final class PreferencesStore {
         var savedFacilityIDs: Set<UUID> = []
         var hasSeenLocationPrimer = false
         var sortMode: SortMode = .bestOverall
+        // Added later: optional so older saved files still decode.
+        var ratingStatus: RatingStatus?
+        var shareCheckins: Bool?
+        var hasCompletedOnboarding: Bool?
+        var healthEnabled: Bool?
     }
 
     var prefs: UserPreferences { didSet { persist(sync: true) } }
@@ -19,6 +24,12 @@ final class PreferencesStore {
     var savedFacilityIDs: Set<UUID> { didSet { persist(sync: false) } }
     var hasSeenLocationPrimer: Bool { didSet { persist(sync: false) } }
     var sortMode: SortMode { didSet { persist(sync: false) } }
+    var ratingStatus: RatingStatus? { didSet { persist(sync: true) } }
+    /// Anonymous check-ins when the app is opened at a court (on by default; disclosed at onboarding).
+    var shareCheckins: Bool { didSet { persist(sync: true) } }
+    var hasCompletedOnboarding: Bool { didSet { persist(sync: false) } }
+    /// Read workouts from / save games to Apple Health (stays on device).
+    var healthEnabled: Bool { didSet { persist(sync: false) } }
 
     @ObservationIgnored private let store: LocalStore
     @ObservationIgnored private let profile: ProfileRepository
@@ -33,6 +44,10 @@ final class PreferencesStore {
         savedFacilityIDs = s.savedFacilityIDs
         hasSeenLocationPrimer = s.hasSeenLocationPrimer
         sortMode = s.sortMode
+        ratingStatus = s.ratingStatus
+        shareCheckins = s.shareCheckins ?? true
+        hasCompletedOnboarding = s.hasCompletedOnboarding ?? false
+        healthEnabled = s.healthEnabled ?? false
     }
 
     func toggleSaved(_ id: UUID) {
@@ -45,15 +60,19 @@ final class PreferencesStore {
 
     private func persist(sync: Bool) {
         store.save(Stored(prefs: prefs, passiveVisitsEnabled: passiveVisitsEnabled, savedFacilityIDs: savedFacilityIDs,
-                          hasSeenLocationPrimer: hasSeenLocationPrimer, sortMode: sortMode), key: StoreKeys.preferences)
+                          hasSeenLocationPrimer: hasSeenLocationPrimer, sortMode: sortMode, ratingStatus: ratingStatus,
+                          shareCheckins: shareCheckins, hasCompletedOnboarding: hasCompletedOnboarding,
+                          healthEnabled: healthEnabled), key: StoreKeys.preferences)
         guard sync else { return }
         // Debounced server sync; only meaningful once the user has an (anonymous) session.
         syncTask?.cancel()
-        let prefs = self.prefs, passive = passiveVisitsEnabled, profile = self.profile
+        let settings = ProfileSettings(prefs: prefs, passiveVisits: passiveVisitsEnabled, ratingStatus: ratingStatus,
+                                       shareCheckins: shareCheckins)
+        let profile = self.profile
         syncTask = Task {
             try? await Task.sleep(for: .seconds(2))
             guard !Task.isCancelled else { return }
-            try? await profile.saveProfile(prefs, passiveVisits: passive)
+            try? await profile.saveProfile(settings)
         }
     }
 }

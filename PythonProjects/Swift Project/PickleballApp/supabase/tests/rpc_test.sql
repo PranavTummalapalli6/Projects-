@@ -10,6 +10,7 @@ insert into auth.users (id, created_at) values
 
 create or replace function pg_temp.as_user(p uuid) returns void language plpgsql as $$
 begin
+  perform set_config('request.jwt.claims', '{"is_anonymous":false}', false);
   perform set_config('request.jwt.claim.sub', coalesce(p::text, ''), false);
   if p is null then set role anon; else set role authenticated; end if;
 end $$;
@@ -244,6 +245,167 @@ begin
   perform public.import_facility('osm', 'way/990001', 'Something Else', 38.7000, -77.6000, '{"access_type":"private"}');
   assert (select name from public.facilities where id = fid) = 'Oak Ridge community courts', 'real names are never overwritten';
   assert (select access_type from public.facility_access where facility_id = fid) = 'hoa', 'known access is never overwritten';
+end $$;
+
+-- 17. Passive check-ins: at-court only, opt-out respected, visits extended, live count + passive difficulty.
+do $$
+declare r jsonb; fid uuid; v uuid; n int; skills_before int;
+begin
+  select id into fid from public.facilities where name = 'Laurel Creek Park';
+  select count(*) into skills_before from public.skill_observations where facility_id = fid;  -- as admin (RLS hides it from users)
+  perform pg_temp.as_user('44444444-4444-4444-8444-444444444444');
+  perform public.upsert_profile('3.5-4.0', 'no_preference', null, false, false, 'self_assessed', true);
+  r := public.record_presence(fid, 'open', 38.70, -77.30, 10, 5);
+  assert r ->> 'reason' = 'not_nearby', 'far away must not check in: ' || r;
+  r := public.record_presence(fid, 'open', 38.8463, -77.3065, 10, 5);
+  assert (r ->> 'recorded')::boolean and (r ->> 'new_visit')::boolean, 'first open starts a visit: ' || r;
+  v := (r ->> 'visit_id')::uuid;
+  reset role;
+  assert (select count(*) from public.skill_observations where facility_id = fid) = skills_before + 1, 'self-rating feeds court difficulty';
+  update public.visits set arrival_at = now() - interval '70 minutes' where id = v;  -- simulate playing for a while
+  perform pg_temp.as_user('44444444-4444-4444-8444-444444444444');
+  r := public.record_presence(fid, 'background', 38.8463, -77.3065, 10, 5);
+  assert (r ->> 'recorded')::boolean and not (r ->> 'new_visit')::boolean and (r ->> 'visit_id')::uuid = v, 'later open extends the visit: ' || r;
+  reset role;
+  assert (select departure_at is not null from public.visits where id = v), 'visit gets a departure time';
+  perform pg_temp.as_user(null);
+  r := public.nearby_facilities(38.84, -77.32, 38.85, -77.30);
+  select (e -> 'presence' ->> 'players_30m')::int into n from jsonb_array_elements(r) e where e ->> 'name' = 'Laurel Creek Park';
+  assert n >= 1, 'live check-in count should be visible';
+  reset role;
+  perform pg_temp.as_user('44444444-4444-4444-8444-444444444444');
+  perform public.upsert_profile('3.5-4.0', 'no_preference', null, false, false, null, false);
+  r := public.record_presence(fid, 'game_start', 38.8463, -77.3065, 10, 5);
+  assert r ->> 'reason' = 'disabled', 'opt-out must be respected: ' || r;
+  reset role;
+  perform public.log_event('checkin', fid, '{"new_visit":true}');
+  assert (select count(*) from private.kpi_app_daily where event = 'checkin') >= 1, 'KPI view should count events';
+end $$;
+
+-- 18. Text validation: profanity masked, slurs and disguised slurs blocked, innocent words untouched.
+do $$
+declare m jsonb;
+begin
+  m := private.moderate_text('Great game, see you at 6');            assert m ->> 'action' = 'ok' and m ->> 'text' = 'Great game, see you at 6';
+  m := private.moderate_text('that was fucking awesome');            assert m ->> 'action' = 'masked' and m ->> 'text' = 'that was ******* awesome', m::text;
+  m := private.moderate_text('what a sh1t serve!');                  assert m ->> 'text' = 'what a **** serve!', m::text;
+  m := private.moderate_text('Niger, the country, as I said');       assert m ->> 'action' = 'ok', 'no false positive on Niger: ' || m::text;
+  m := private.moderate_text('Class pass grass');                    assert m ->> 'action' = 'ok', m::text;
+  m := private.moderate_text('you are a f a g g o t');               assert m ->> 'action' = 'blocked', 'spaced letters: ' || m::text;
+  m := private.moderate_text('total r3tard');                        assert m ->> 'action' = 'blocked', 'leetspeak: ' || m::text;
+  m := private.moderate_text('go kill yourself');                    assert m ->> 'action' = 'blocked', 'phrase across words: ' || m::text;
+  m := private.moderate_text('fire retardant on the court');         assert m ->> 'action' = 'ok', 'retardant is fine: ' || m::text;
+end $$;
+
+-- 19. Social needs a real account; friends via code; blocks hide everything.
+insert into auth.users (id, created_at) values ('55555555-5555-4555-8555-555555555555', now() - interval '30 days'),
+                                                ('66666666-6666-4666-8666-666666666666', now() - interval '30 days');
+create or replace function pg_temp.as_anon(p uuid) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', '{"is_anonymous":true}', false);
+  perform set_config('request.jwt.claim.sub', p::text, false);
+  set role authenticated;
+end $$;
+grant execute on function pg_temp.as_anon(uuid) to authenticated;
+do $$
+declare r jsonb; code5 text; req uuid;
+begin
+  perform pg_temp.as_anon('66666666-6666-4666-8666-666666666666');
+  begin
+    perform public.send_friend_request('XXXX');
+    raise exception 'anonymous users must not use social features';
+  exception when sqlstate '28000' then null;
+  end;
+  reset role;
+  perform pg_temp.as_user('55555555-5555-4555-8555-555555555555');
+  r := public.update_social_profile('Sam', null, null);             assert (r ->> 'ok')::boolean;
+  r := public.update_social_profile('fag', null, null);             assert r ->> 'reason' = 'name_not_allowed', r::text;
+  code5 := (public.my_profile()) ->> 'friend_code';                  assert char_length(code5) = 8;
+  reset role;
+  perform pg_temp.as_user('11111111-1111-4111-8111-111111111111');
+  perform public.update_social_profile('Alex', null, null);
+  r := public.send_friend_request(code5);                            assert r ->> 'status' = 'sent', r::text;
+  r := public.send_friend_request(code5);                            assert r ->> 'status' = 'pending', r::text;
+  reset role;
+  perform pg_temp.as_user('55555555-5555-4555-8555-555555555555');
+  req := ((public.list_friends()) -> 'incoming' -> 0 ->> 'request_id')::uuid;
+  r := public.respond_friend_request(req, true);                     assert (r ->> 'ok')::boolean;
+  assert jsonb_array_length((public.list_friends()) -> 'friends') = 1, 'now friends';
+  reset role;
+end $$;
+
+-- 20. Games: doubles with a friend + guests, score, opponent confirmation, Elo moves the right way.
+do $$
+declare r jsonb; gid uuid; ra numeric; rb numeric;
+begin
+  perform pg_temp.as_user('11111111-1111-4111-8111-111111111111');
+  r := public.create_game((select id from public.facilities where name = 'Laurel Creek Park'), 'doubles',
+        '[{"user_id":"11111111-1111-4111-8111-111111111111"},{"guest_name":"Pat"},{"user_id":"55555555-5555-4555-8555-555555555555"},{"guest_name":""}]', true);
+  assert r ->> 'status' = 'created', r::text;
+  gid := (r ->> 'game_id')::uuid;
+  r := public.finish_game(gid, 11, 7);                               assert r ->> 'status' = 'pending', 'opponent must confirm: ' || r::text;
+  reset role;
+  perform pg_temp.as_user('55555555-5555-4555-8555-555555555555');
+  assert ((public.my_games()) -> 0 ->> 'needs_my_confirmation')::boolean, 'opponent sees it needs confirmation';
+  r := public.confirm_game(gid, true);                               assert r ->> 'status' = 'confirmed', r::text;
+  reset role;
+  select rating into ra from public.profiles where id = '11111111-1111-4111-8111-111111111111';
+  select rating into rb from public.profiles where id = '55555555-5555-4555-8555-555555555555';
+  assert ra > 1000 and rb < 1000, format('winner up, loser down: %s / %s', ra, rb);
+  assert (select guest_name from public.game_players where game_id = gid and slot = 3) = 'Guest 4', 'blank guest gets default name';
+  assert (select rated from public.games where id = gid), 'game rated once confirmed';
+end $$;
+
+-- 21. Court board: masking, slur → blocked + 1h mute, two reports hide, blocks hide, friends-only filter.
+do $$
+declare r jsonb; fid uuid; pid uuid;
+begin
+  select id into fid from public.facilities where name = 'Laurel Creek Park';
+  perform pg_temp.as_user('55555555-5555-4555-8555-555555555555');
+  r := public.post_message(fid, 'Need 2 for doubles at 6pm');        assert r ->> 'status' = 'posted', r::text;
+  pid := (r ->> 'post_id')::uuid;
+  r := public.post_message(fid, 'this wind is shit');                assert r ->> 'status' = 'masked' and r ->> 'text' = 'this wind is ****', r::text;
+  r := public.post_message(fid, 'you r3tard');                       assert r ->> 'status' = 'blocked' and r ->> 'muted_until' is not null, r::text;
+  r := public.post_message(fid, 'sorry');                            assert r ->> 'status' = 'muted', 'muted for an hour: ' || r::text;
+  reset role;
+  perform pg_temp.as_user('11111111-1111-4111-8111-111111111111');
+  assert jsonb_array_length(public.list_posts(fid, true)) = 2, 'friend sees posts with friends-only filter';
+  reset role;
+  perform pg_temp.as_user('22222222-2222-4222-8222-222222222222');
+  perform public.update_social_profile('Jo', null, null);
+  assert jsonb_array_length(public.list_posts(fid, true)) = 0, 'non-friend sees nothing with friends-only filter';
+  perform public.report_post(pid, 'spam');
+  assert not exists (select 1 from jsonb_array_elements(public.list_posts(fid)) e where (e ->> 'id')::uuid = pid), 'reporter stops seeing it';
+  reset role;
+  perform pg_temp.as_user('33333333-3333-4333-8333-333333333333');
+  perform public.update_social_profile('Kim', null, null);
+  r := public.report_post(pid, null);                                assert (r ->> 'hidden')::boolean, 'two reports hide it for everyone';
+  perform public.block_user('55555555-5555-4555-8555-555555555555');
+  assert jsonb_array_length(public.list_posts(fid)) = 0, 'blocked user''s posts are hidden';
+  reset role;
+end $$;
+
+-- 22. Anonymous → Apple account merge keeps contributions; account deletion removes the user.
+do $$
+declare t text; r jsonb;
+begin
+  insert into auth.users (id) values ('77777777-7777-4777-8777-777777777777'), ('88888888-8888-4888-8888-888888888888');
+  insert into public.contributor_status (user_id, insights_until, qualifying_contributions) values ('77777777-7777-4777-8777-777777777777', now() + interval '5 days', 3);
+  insert into public.skill_observations (facility_id, user_id, band) select id, '77777777-7777-4777-8777-777777777777', '3.0-3.5' from public.facilities limit 1;
+  perform pg_temp.as_anon('77777777-7777-4777-8777-777777777777');
+  t := public.create_merge_ticket();                                 assert t is not null;
+  reset role;
+  perform pg_temp.as_user('88888888-8888-4888-8888-888888888888');
+  r := public.redeem_merge_ticket(t);                                assert (r ->> 'merged')::boolean, r::text;
+  r := public.redeem_merge_ticket(t);                                assert not (r ->> 'merged')::boolean, 'tickets are single-use';
+  reset role;
+  assert (select count(*) from public.skill_observations where user_id = '88888888-8888-4888-8888-888888888888') = 1, 'contributions moved';
+  assert (select qualifying_contributions from public.contributor_status where user_id = '88888888-8888-4888-8888-888888888888') = 3;
+  perform pg_temp.as_user('88888888-8888-4888-8888-888888888888');
+  r := public.delete_my_account();                                   assert (r ->> 'deleted')::boolean;
+  reset role;
+  assert not exists (select 1 from auth.users where id = '88888888-8888-4888-8888-888888888888'), 'account deleted';
+  assert (select count(*) from public.skill_observations where user_id is null) >= 1, 'observations kept anonymously';
 end $$;
 
 select 'rpc tests passed';

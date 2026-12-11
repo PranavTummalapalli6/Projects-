@@ -84,7 +84,7 @@ struct FacilitySheet: View {
                 if let t = rec.fit.tradeoff { Label(t, systemImage: "arrow.left.arrow.right").font(.subheadline.weight(.semibold)) }
                 if let label = f.skill?.typicalLabel {
                     HStack(spacing: 6) {
-                        Text("Typical play: \(label)").font(.subheadline)
+                        Text("Typical play: \(label)\(f.skill?.difficulty.map { " · \($0.displayName)" } ?? "")").font(.subheadline)
                         InfoKindTag(kind: .communityEstimate)
                     }
                     .foregroundStyle(.secondary)
@@ -119,6 +119,10 @@ struct FacilitySheet: View {
                 } else {
                     InfoKindTag(kind: rec.prediction.basis == .historical ? .historical : .prediction)
                 }
+            }
+            if let n = f.presence?.players30m, n > 0 {
+                InfoRow(symbol: "person.2.wave.2.fill", title: "Checked in recently", value: "\(n) player\(n == 1 ? "" : "s")",
+                        caption: "Dinksy players here in the last 30 min — at least this many")
             }
             if let paddle = rec.prediction.paddleStack, f.playSystem.isRotation {
                 InfoRow(symbol: Icons.paddle(paddle), title: "Paddle stack", value: paddle.displayName)

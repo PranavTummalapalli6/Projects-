@@ -189,16 +189,24 @@ public struct WaitPredictor: Sendable {
         let liveOccWeight = occWeights.reduce(0, +)
 
         // 3. Blend.
-        let occupancy: Double
+        let blendedOccupancy: Double
         let queue: Double
         if liveOccWeight > 0 {
             let wSum = histWeight + liveOccWeight
-            occupancy = (histOcc * histWeight + zip(occValues, occWeights).reduce(0) { $0 + $1.0 * $1.1 }) / wSum
+            blendedOccupancy = (histOcc * histWeight + zip(occValues, occWeights).reduce(0) { $0 + $1.0 * $1.1 }) / wSum
             queue = (histQueue * histWeight + zip(queueValues, occWeights).reduce(0) { $0 + $1.0 * $1.1 }) / wSum
         } else {
-            occupancy = histOcc
+            blendedOccupancy = histOcc
             queue = histQueue
         }
+        // Check-ins are a floor: at least this many players are here (not everyone uses the app).
+        var occupancyFloored = blendedOccupancy
+        if let n = facility.presence?.players30m, n > 0, usable > 0 {
+            let floor = min(1, Double(n) / (config.playersPerGame * Double(usable)))
+            if floor > occupancyFloored { occupancyFloored = floor }
+            explanation.append("\(n) Dinksy player\(n == 1 ? "" : "s") checked in here in the last 30 min")
+        }
+        let occupancy = occupancyFloored
         let paddlesEstimate: Double? = paddleWeight > 0 ? paddleSum / paddleWeight : nil
 
         let basis: PredictionBasis
