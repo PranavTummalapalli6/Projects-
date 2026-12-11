@@ -43,7 +43,9 @@ struct WeatherKitProvider: WeatherProvider {
 struct OpenMeteoProvider: WeatherProvider {
     var session: URLSession = .shared
 
-    private struct Response: Decodable {
+    /// Explicit keys: `.convertFromSnakeCase` turns `temperature_2m` into `temperature2M` (it capitalises the
+    /// "2m" word), which never matched and made every Open-Meteo response fail to decode.
+    struct Response: Decodable {
         struct Current: Decodable {
             let time: TimeInterval
             let temperature2m: Double
@@ -51,6 +53,10 @@ struct OpenMeteoProvider: WeatherProvider {
             let windSpeed10m: Double
             let windGusts10m: Double?
             let isDay: Int
+            enum CodingKeys: String, CodingKey {
+                case time, temperature2m = "temperature_2m", apparentTemperature = "apparent_temperature"
+                case windSpeed10m = "wind_speed_10m", windGusts10m = "wind_gusts_10m", isDay = "is_day"
+            }
         }
         struct Hourly: Decodable {
             let time: [TimeInterval]
@@ -60,6 +66,10 @@ struct OpenMeteoProvider: WeatherProvider {
             let windSpeed10m: [Double?]
             let windGusts10m: [Double?]
             let isDay: [Int?]
+            enum CodingKeys: String, CodingKey {
+                case time, precipitation, temperature2m = "temperature_2m", precipitationProbability = "precipitation_probability"
+                case windSpeed10m = "wind_speed_10m", windGusts10m = "wind_gusts_10m", isDay = "is_day"
+            }
         }
         let current: Current
         let hourly: Hourly
@@ -80,9 +90,7 @@ struct OpenMeteoProvider: WeatherProvider {
         ]
         let (data, response) = try await session.data(from: c.url!)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw APIError.network("weather unavailable") }
-        let decoder = JSONDecoder()
-        decoder.keyDecodingStrategy = .convertFromSnakeCase
-        let r = try decoder.decode(Response.self, from: data)
+        let r = try JSONDecoder().decode(Response.self, from: data)
         let now = Date()
         var hourly: [HourlyWeather] = []
         var recentRain = 0.0
@@ -140,6 +148,24 @@ actor ConditionsService {
 
     static func cellKey(_ p: GeoPoint) -> String { GeoMath.geohash(p, precision: 5) }
 
+    private(set) var primaryTimeout: Double = 6
+    func setPrimaryTimeout(_ seconds: Double) { primaryTimeout = seconds }
+
+    struct TimedOut: Error {}
+
+    static func withDeadline<T: Sendable>(seconds: Double, _ work: @escaping @Sendable () async throws -> T) async throws -> T {
+        try await withThrowingTaskGroup(of: T.self) { group in
+            group.addTask { try await work() }
+            group.addTask {
+                try await Task.sleep(for: .seconds(seconds))
+                throw TimedOut()
+            }
+            defer { group.cancelAll() }
+            guard let first = try await group.next() else { throw TimedOut() }
+            return first
+        }
+    }
+
     func cached(at p: GeoPoint) -> WeatherConditions? {
         guard let (w, at) = cache[Self.cellKey(p)], Date().timeIntervalSince(at) < ttl else { return nil }
         return w
@@ -151,9 +177,21 @@ actor ConditionsService {
         if let task = inFlight[key] { return await task.value }
         let task = Task { () -> WeatherConditions? in
             if let primary, !primaryFailed {
-                do { return try await primary.conditions(at: p) } catch { primaryFailed = true }
+                // WeatherKit can wait indefinitely when it can't authorise the app (seen on device and in the
+                // Simulator), so it gets a deadline; after one failure the session uses the fallback.
+                do { return try await Self.withDeadline(seconds: primaryTimeout) { try await primary.conditions(at: p) } } catch {
+                    primaryFailed = true
+                    #if DEBUG
+                    print("[Weather] primary provider failed, using fallback: \(error)")
+                    #endif
+                }
             }
-            return try? await fallback?.conditions(at: p)
+            do { return try await fallback?.conditions(at: p) } catch {
+                    #if DEBUG
+                print("[Weather] fallback provider failed: \(error)")
+                    #endif
+                return nil
+            }
         }
         inFlight[key] = task
         let result = await task.value

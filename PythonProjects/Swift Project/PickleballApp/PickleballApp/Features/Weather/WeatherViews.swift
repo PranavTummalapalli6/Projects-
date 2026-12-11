@@ -38,6 +38,8 @@ struct WeatherChip: View {
     let onTap: (WeatherConditions) -> Void
     @Environment(AppEnvironment.self) private var env
     @State private var weather: WeatherConditions?
+    @State private var failed = false
+    @State private var attempt = 0
 
     var body: some View {
         Group {
@@ -64,12 +66,35 @@ struct WeatherChip: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("Weather: \(Int(w.temperatureF.rounded())) degrees, wind \(Int(now.windMph.rounded())) miles per hour, \(now.verdict.displayName) for play. Show hourly forecast.")
                 .accessibilityIdentifier("weatherChip")
+            } else if failed {
+                Button { attempt += 1 } label: {
+                    Label("Weather unavailable · Retry", systemImage: "cloud.slash")
+                        .font(.footnote.weight(.semibold))
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .background(.regularMaterial, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("weatherChipRetry")
+            } else if point != nil {
+                HStack(spacing: 6) {
+                    ProgressView().controlSize(.mini)
+                    Text("Weather…").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                }
+                .padding(.horizontal, 12).padding(.vertical, 8)
+                .background(.regularMaterial, in: Capsule())
             } else {
-                // An empty view never runs `.task`, so keep a zero-size placeholder until weather arrives.
+                // An empty view never runs `.task`, so keep a zero-size placeholder until there's a place to look up.
                 Color.clear.frame(width: 0, height: 0)
             }
         }
-        .task(id: point.map(ConditionsService.cellKey)) { weather = await loadWeather(env, at: point) }
+        .task(id: "\(point.map(ConditionsService.cellKey) ?? "-")#\(attempt)") {
+            guard point != nil else { return }
+            failed = false
+            let w = await loadWeather(env, at: point)
+            if Task.isCancelled { return }
+            weather = w ?? weather
+            failed = weather == nil
+        }
     }
 }
 

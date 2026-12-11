@@ -87,3 +87,37 @@ final class DirectMessageTests: XCTestCase {
         XCTAssertTrue(afterBlock.isEmpty, "blocking ends the chat")
     }
 }
+
+final class WeatherFallbackTests: XCTestCase {
+    private struct Hanging: WeatherProvider {
+        func conditions(at point: GeoPoint) async throws -> WeatherConditions {
+            try await Task.sleep(for: .seconds(60))
+            throw CancellationError()
+        }
+    }
+    private struct Fixed: WeatherProvider {
+        func conditions(at point: GeoPoint) async throws -> WeatherConditions {
+            WeatherConditions(temperatureF: 61, windMph: 5, source: "open-meteo")
+        }
+    }
+
+    /// Regression: WeatherKit can hang forever when it can't authorise the app; the fallback must still answer.
+    func testHangingPrimaryFallsBackAfterDeadline() async {
+        let service = ConditionsService(primary: Hanging(), fallback: Fixed())
+        await service.setPrimaryTimeout(0.5)
+        let start = Date()
+        let w = await service.conditions(at: GeoPoint(latitude: 38.9, longitude: -77.4))
+        XCTAssertEqual(w?.source, "open-meteo")
+        XCTAssertLessThan(Date().timeIntervalSince(start), 5)
+    }
+}
+
+final class OpenMeteoDecodingTests: XCTestCase {
+    /// Regression: a real Open-Meteo response (recorded 11 Dec 2026) must decode.
+    func testRealResponseDecodes() throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "openmeteo_sample", withExtension: "json"))
+        let r = try JSONDecoder().decode(OpenMeteoProvider.Response.self, from: Data(contentsOf: url))
+        XCTAssertFalse(r.hourly.time.isEmpty)
+        XCTAssertEqual(r.hourly.time.count, r.hourly.temperature2m.count)
+    }
+}
