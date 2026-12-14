@@ -1,0 +1,1788 @@
+{
+  "schema": 1,
+  "canvas": [
+    1024,
+    1536
+  ],
+  "action_safe_x": [
+    162,
+    862
+  ],
+  "notes": "Provenance and approval per asset. Statuses: planned, requested, supplied, processed, validated, needs_correction, approved. Only 'approved' assets may ship.",
+  "reveals": [
+    {
+      "n": 1,
+      "slug": "01_royal_elephant",
+      "kind": "royalElephant",
+      "title": "Royal Elephant",
+      "tradition": "Rajput miniature",
+      "spec": "Artwork/Specifications/01_RoyalElephant.md",
+      "assets": [
+        {
+          "id": "01_royal_elephant/elephant_concept",
+          "file": "elephant_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "approved",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": "2026-12-12",
+          "prompt_ref": "Artwork/Specifications/01_RoyalElephant.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [
+            "chat attachment copy saved as elephant_concept_chat_copy.png (WebP from chat, recompressed); original PNG download still wanted",
+            "approved copy placed in Artwork/Approved/01_royal_elephant/ (replace with the original PNG when supplied)"
+          ],
+          "approval": "approved by owner 2026-12-12"
+        },
+        {
+          "id": "01_royal_elephant/elephant_background",
+          "file": "elephant_background.png",
+          "tier": 2,
+          "description": "Clean plate: the full scene WITHOUT the trunk (keep the tusks, the head and the ear exactly as they are).",
+          "status": "processed",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": "2026-12-12",
+          "prompt_ref": "Artwork/Specifications/01_RoyalElephant.md",
+          "reference_images": [
+            "elephant_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [
+            "chat copy (WebP) saved; redrawn by ChatGPT rather than edited, so it is not pixel-identical to the master; used as the base plate",
+            "runtime JPEG q90 (347 KB)",
+            "tusks copied out into elephant_tusks.png (front layer)"
+          ],
+          "approval": "not_approved"
+        },
+        {
+          "id": "01_royal_elephant/elephant_trunk",
+          "file": "elephant_trunk.png",
+          "tier": 2,
+          "description": "The trunk alone, from 40 px inside the head down to the curled tip, WITHOUT the tusks.",
+          "status": "processed",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": "2026-12-12",
+          "prompt_ref": "Artwork/Specifications/01_RoyalElephant.md",
+          "reference_images": [
+            "elephant_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [
+            "alpha noise <40 removed, trimmed",
+            "flat top cut, 22 px feather",
+            "non-uniform scale x0.44 y0.33 to fit the plate's snout",
+            "meshed and skinned to a 4-bone chain in Rive"
+          ],
+          "approval": "not_approved"
+        },
+        {
+          "id": "01_royal_elephant/elephant_ear",
+          "file": "elephant_ear.png",
+          "tier": 2,
+          "description": "The ear alone, with its gold ornament (optional layer: only for a gentle sway).",
+          "status": "supplied",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": "2026-12-12",
+          "prompt_ref": "Artwork/Specifications/01_RoyalElephant.md",
+          "reference_images": [
+            "elephant_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [
+            "not used: a different drawing from the plate's painted ear; swaying it would expose the painted one"
+          ],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "02_banana_leaf",
+      "kind": "bananaLeaf",
+      "title": "Banana Leaf",
+      "tradition": "Indian botanical illustration",
+      "spec": "Artwork/Specifications/02_BananaLeaf.md",
+      "assets": [
+        {
+          "id": "02_banana_leaf/banana_leaf_concept",
+          "file": "banana_leaf_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/02_BananaLeaf.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "02_banana_leaf/banana_leaf_background",
+          "file": "banana_leaf_background.png",
+          "tier": 2,
+          "description": "Sandstone ground and jasmine buds without the leaf.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/02_BananaLeaf.md",
+          "reference_images": [
+            "banana_leaf_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "02_banana_leaf/banana_leaf_leaf_left",
+          "file": "banana_leaf_leaf_left.png",
+          "tier": 2,
+          "description": "Left half of the OPEN leaf (as if unfolded), midrib edge at x 512.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/02_BananaLeaf.md",
+          "reference_images": [
+            "banana_leaf_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "02_banana_leaf/banana_leaf_leaf_right",
+          "file": "banana_leaf_leaf_right.png",
+          "tier": 2,
+          "description": "Right half of the OPEN leaf, midrib edge at x 512.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/02_BananaLeaf.md",
+          "reference_images": [
+            "banana_leaf_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "02_banana_leaf/banana_leaf_midrib",
+          "file": "banana_leaf_midrib.png",
+          "tier": 2,
+          "description": "The midrib and stem alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/02_BananaLeaf.md",
+          "reference_images": [
+            "banana_leaf_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "03_dancing_peacock",
+      "kind": "dancingPeacock",
+      "title": "Dancing Peacock",
+      "tradition": "Pichwai",
+      "spec": "Artwork/Specifications/03_DancingPeacock.md",
+      "assets": [
+        {
+          "id": "03_dancing_peacock/peacock_concept",
+          "file": "peacock_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/03_DancingPeacock.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "03_dancing_peacock/peacock_background",
+          "file": "peacock_background.png",
+          "tier": 2,
+          "description": "Garden without the peacock and without its tail.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/03_DancingPeacock.md",
+          "reference_images": [
+            "peacock_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "03_dancing_peacock/peacock_body",
+          "file": "peacock_body.png",
+          "tier": 2,
+          "description": "Peacock body, head, crest and legs, without any tail feathers.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/03_DancingPeacock.md",
+          "reference_images": [
+            "peacock_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "03_dancing_peacock/peacock_feather_group",
+          "file": "peacock_feather_group.png",
+          "tier": 2,
+          "description": "ONE wedge-shaped group of about 9 overlapping tail feathers with eyes, pointing straight up, base at the bottom centre. Reused 5 times at different angles.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/03_DancingPeacock.md",
+          "reference_images": [
+            "peacock_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "03_dancing_peacock/peacock_foreground",
+          "file": "peacock_foreground.png",
+          "tier": 2,
+          "description": "Flowering border at the bottom.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/03_DancingPeacock.md",
+          "reference_images": [
+            "peacock_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "slug": "04_wisdom_pack",
+      "kind": "wisdomPack",
+      "title": "Royal Wisdom Pack",
+      "tradition": "Royal textile ornament",
+      "spec": "Artwork/Specifications/04_RoyalWisdomPack.md",
+      "assets": [
+        {
+          "id": "04_wisdom_pack/wisdom_pack_concept",
+          "file": "wisdom_pack_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/04_RoyalWisdomPack.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "04_wisdom_pack/wisdom_pack_background",
+          "file": "wisdom_pack_background.png",
+          "tier": 2,
+          "description": "Velvet ground without the packet.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/04_RoyalWisdomPack.md",
+          "reference_images": [
+            "wisdom_pack_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "04_wisdom_pack/wisdom_pack_packet_front",
+          "file": "wisdom_pack_packet_front.png",
+          "tier": 2,
+          "description": "The packet without its seal band, top edge open.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/04_RoyalWisdomPack.md",
+          "reference_images": [
+            "wisdom_pack_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "04_wisdom_pack/wisdom_pack_seal",
+          "file": "wisdom_pack_seal.png",
+          "tier": 2,
+          "description": "The seal band alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/04_RoyalWisdomPack.md",
+          "reference_images": [
+            "wisdom_pack_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "04_wisdom_pack/wisdom_pack_card",
+          "file": "wisdom_pack_card.png",
+          "tier": 2,
+          "description": "A wisdom card: ivory face with a refined gold ornamental border and a COMPLETELY BLANK centre (at least 440 x 540 px).",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/04_RoyalWisdomPack.md",
+          "reference_images": [
+            "wisdom_pack_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "slug": "05_blooming_lotus",
+      "kind": "bloomingLotus",
+      "title": "Blooming Lotus",
+      "tradition": "Pichwai",
+      "spec": "Artwork/Specifications/05_BloomingLotus.md",
+      "assets": [
+        {
+          "id": "05_blooming_lotus/lotus_concept",
+          "file": "lotus_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/05_BloomingLotus.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "05_blooming_lotus/lotus_background",
+          "file": "lotus_background.png",
+          "tier": 2,
+          "description": "Pond without the central lotus.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/05_BloomingLotus.md",
+          "reference_images": [
+            "lotus_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "05_blooming_lotus/lotus_bud",
+          "file": "lotus_bud.png",
+          "tier": 2,
+          "description": "The closed central bud and stem.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/05_BloomingLotus.md",
+          "reference_images": [
+            "lotus_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "05_blooming_lotus/lotus_petals_outer",
+          "file": "lotus_petals_outer.png",
+          "tier": 2,
+          "description": "Outer ring of 8 open petals around an empty centre.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/05_BloomingLotus.md",
+          "reference_images": [
+            "lotus_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "05_blooming_lotus/lotus_petals_inner",
+          "file": "lotus_petals_inner.png",
+          "tier": 2,
+          "description": "Inner ring of 6 open petals around an empty centre.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/05_BloomingLotus.md",
+          "reference_images": [
+            "lotus_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "05_blooming_lotus/lotus_center",
+          "file": "lotus_center.png",
+          "tier": 2,
+          "description": "Golden seed-pod centre.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/05_BloomingLotus.md",
+          "reference_images": [
+            "lotus_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "slug": "06_flute",
+      "kind": "flute",
+      "title": "Flute of Wisdom",
+      "tradition": "Pahari painting",
+      "spec": "Artwork/Specifications/06_FluteOfWisdom.md",
+      "assets": [
+        {
+          "id": "06_flute/flute_concept",
+          "file": "flute_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/06_FluteOfWisdom.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "06_flute/flute_background",
+          "file": "flute_background.png",
+          "tier": 2,
+          "description": "Landscape without the flute and feather.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/06_FluteOfWisdom.md",
+          "reference_images": [
+            "flute_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "06_flute/flute_flute",
+          "file": "flute_flute.png",
+          "tier": 2,
+          "description": "The flute and its red thread.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/06_FluteOfWisdom.md",
+          "reference_images": [
+            "flute_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "06_flute/flute_feather",
+          "file": "flute_feather.png",
+          "tier": 2,
+          "description": "The peacock feather alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/06_FluteOfWisdom.md",
+          "reference_images": [
+            "flute_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "slug": "07_bengal_tiger",
+      "kind": "bengalTiger",
+      "title": "Bengal Tiger",
+      "tradition": "Gond",
+      "spec": "Artwork/Specifications/07_BengalTiger.md",
+      "assets": [
+        {
+          "id": "07_bengal_tiger/tiger_concept",
+          "file": "tiger_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/07_BengalTiger.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "07_bengal_tiger/tiger_background",
+          "file": "tiger_background.png",
+          "tier": 2,
+          "description": "Ground and trees without tiger or foreground leaves.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/07_BengalTiger.md",
+          "reference_images": [
+            "tiger_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "07_bengal_tiger/tiger_tiger",
+          "file": "tiger_tiger.png",
+          "tier": 2,
+          "description": "The tiger alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/07_BengalTiger.md",
+          "reference_images": [
+            "tiger_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "07_bengal_tiger/tiger_leaves_left",
+          "file": "tiger_leaves_left.png",
+          "tier": 2,
+          "description": "Left foreground leaf cluster.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/07_BengalTiger.md",
+          "reference_images": [
+            "tiger_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "07_bengal_tiger/tiger_leaves_right",
+          "file": "tiger_leaves_right.png",
+          "tier": 2,
+          "description": "Right foreground leaf cluster.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/07_BengalTiger.md",
+          "reference_images": [
+            "tiger_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "slug": "08_pichwai_cow",
+      "kind": "pichwaiCow",
+      "title": "Pichwai Cow",
+      "tradition": "Pichwai",
+      "spec": "Artwork/Specifications/08_PichwaiCow.md",
+      "assets": [
+        {
+          "id": "08_pichwai_cow/cow_concept",
+          "file": "cow_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/08_PichwaiCow.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "08_pichwai_cow/cow_background",
+          "file": "cow_background.png",
+          "tier": 2,
+          "description": "Garden and cow, without the four flower clusters.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/08_PichwaiCow.md",
+          "reference_images": [
+            "cow_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "08_pichwai_cow/cow_flower_cluster",
+          "file": "cow_flower_cluster.png",
+          "tier": 2,
+          "description": "One cluster of lotus and marigold blossoms. Reused at four positions.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/08_PichwaiCow.md",
+          "reference_images": [
+            "cow_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "slug": "09_floating_diya",
+      "kind": "floatingDiya",
+      "title": "Floating Diya",
+      "tradition": "Festival lamp",
+      "spec": "Artwork/Specifications/09_FloatingDiya.md",
+      "assets": [
+        {
+          "id": "09_floating_diya/diya_concept",
+          "file": "diya_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/09_FloatingDiya.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "09_floating_diya/diya_background_dark",
+          "file": "diya_background_dark.png",
+          "tier": 2,
+          "description": "The full scene, unlit.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/09_FloatingDiya.md",
+          "reference_images": [
+            "diya_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "09_floating_diya/diya_background_lit",
+          "file": "diya_background_lit.png",
+          "tier": 2,
+          "description": "The same scene lit warmly by the lamp.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/09_FloatingDiya.md",
+          "reference_images": [
+            "diya_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "09_floating_diya/diya_diya",
+          "file": "diya_diya.png",
+          "tier": 2,
+          "description": "The diya and leaf boat alone, unlit.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/09_FloatingDiya.md",
+          "reference_images": [
+            "diya_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "slug": "10_rangoli",
+      "kind": "rangoli",
+      "title": "Rangoli",
+      "tradition": "Rangoli and kolam",
+      "spec": "Artwork/Specifications/10_Rangoli.md",
+      "assets": [
+        {
+          "id": "10_rangoli/rangoli_concept",
+          "file": "rangoli_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/10_Rangoli.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "10_rangoli/rangoli_background",
+          "file": "rangoli_background.png",
+          "tier": 2,
+          "description": "Floor with kolam dots only.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/10_Rangoli.md",
+          "reference_images": [
+            "rangoli_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "10_rangoli/rangoli_rangoli_full",
+          "file": "rangoli_rangoli_full.png",
+          "tier": 2,
+          "description": "The completed rangoli ring with an EMPTY centre.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/10_Rangoli.md",
+          "reference_images": [
+            "rangoli_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "slug": "11_palm_leaf_manuscript",
+      "kind": "palmLeafManuscript",
+      "title": "Palm-Leaf Manuscript",
+      "tradition": "Palm-leaf manuscript",
+      "spec": "Artwork/Specifications/11_PalmLeafManuscript.md",
+      "assets": [
+        {
+          "id": "11_palm_leaf_manuscript/manuscript_concept",
+          "file": "manuscript_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/11_PalmLeafManuscript.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "11_palm_leaf_manuscript/manuscript_background",
+          "file": "manuscript_background.png",
+          "tier": 2,
+          "description": "Cloth ground alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/11_PalmLeafManuscript.md",
+          "reference_images": [
+            "manuscript_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "11_palm_leaf_manuscript/manuscript_covers",
+          "file": "manuscript_covers.png",
+          "tier": 2,
+          "description": "The two painted wooden covers and the cord.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/11_PalmLeafManuscript.md",
+          "reference_images": [
+            "manuscript_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "11_palm_leaf_manuscript/manuscript_leaf",
+          "file": "manuscript_leaf.png",
+          "tier": 2,
+          "description": "One blank palm leaf with an abstract border, no writing. Reused five times.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/11_PalmLeafManuscript.md",
+          "reference_images": [
+            "manuscript_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "slug": "12_monsoon",
+      "kind": "monsoon",
+      "title": "Monsoon",
+      "tradition": "Rajput miniature",
+      "spec": "Artwork/Specifications/12_Monsoon.md",
+      "assets": [
+        {
+          "id": "12_monsoon/monsoon_concept",
+          "file": "monsoon_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/12_Monsoon.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "12_monsoon/monsoon_background",
+          "file": "monsoon_background.png",
+          "tier": 2,
+          "description": "Hill, pavilion and sky without the cloud bank.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/12_Monsoon.md",
+          "reference_images": [
+            "monsoon_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "12_monsoon/monsoon_clouds",
+          "file": "monsoon_clouds.png",
+          "tier": 2,
+          "description": "The rolling cloud bank with lightning lines.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/12_Monsoon.md",
+          "reference_images": [
+            "monsoon_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "12_monsoon/monsoon_cranes",
+          "file": "monsoon_cranes.png",
+          "tier": 2,
+          "description": "Cranes in flight.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/12_Monsoon.md",
+          "reference_images": [
+            "monsoon_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "slug": "13_himalayan_sunrise",
+      "kind": "himalayanSunrise",
+      "title": "Himalayan Sunrise",
+      "tradition": "Pahari landscape",
+      "spec": "Artwork/Specifications/13_HimalayanSunrise.md",
+      "assets": [
+        {
+          "id": "13_himalayan_sunrise/sunrise_concept",
+          "file": "sunrise_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/13_HimalayanSunrise.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "13_himalayan_sunrise/sunrise_sky",
+          "file": "sunrise_sky.png",
+          "tier": 2,
+          "description": "Sky gradient alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/13_HimalayanSunrise.md",
+          "reference_images": [
+            "sunrise_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "13_himalayan_sunrise/sunrise_ridges_far",
+          "file": "sunrise_ridges_far.png",
+          "tier": 2,
+          "description": "The two far ridges.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/13_HimalayanSunrise.md",
+          "reference_images": [
+            "sunrise_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "13_himalayan_sunrise/sunrise_ridges_near",
+          "file": "sunrise_ridges_near.png",
+          "tier": 2,
+          "description": "The two near ridges with deodars.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/13_HimalayanSunrise.md",
+          "reference_images": [
+            "sunrise_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "13_himalayan_sunrise/sunrise_sun",
+          "file": "sunrise_sun.png",
+          "tier": 2,
+          "description": "The sun disc with a soft halo.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/13_HimalayanSunrise.md",
+          "reference_images": [
+            "sunrise_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "slug": "14_temple_doors",
+      "kind": "templeDoors",
+      "title": "Ornamental Doors",
+      "tradition": "Carved architecture",
+      "spec": "Artwork/Specifications/14_OrnamentalDoors.md",
+      "assets": [
+        {
+          "id": "14_temple_doors/doors_concept",
+          "file": "doors_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/14_OrnamentalDoors.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "14_temple_doors/doors_background",
+          "file": "doors_background.png",
+          "tier": 2,
+          "description": "Doorway frame and lit courtyard, doors removed.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/14_OrnamentalDoors.md",
+          "reference_images": [
+            "doors_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "14_temple_doors/doors_door_left",
+          "file": "doors_door_left.png",
+          "tier": 2,
+          "description": "Left door alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/14_OrnamentalDoors.md",
+          "reference_images": [
+            "doors_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "14_temple_doors/doors_door_right",
+          "file": "doors_door_right.png",
+          "tier": 2,
+          "description": "Right door alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/14_OrnamentalDoors.md",
+          "reference_images": [
+            "doors_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "slug": "15_stepwell",
+      "kind": "stepwell",
+      "title": "Stepwell",
+      "tradition": "Stepwell architecture",
+      "spec": "Artwork/Specifications/15_Stepwell.md",
+      "assets": [
+        {
+          "id": "15_stepwell/stepwell_concept",
+          "file": "stepwell_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/15_Stepwell.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "15_stepwell/stepwell_layer_near",
+          "file": "stepwell_layer_near.png",
+          "tier": 2,
+          "description": "Nearest flights and galleries.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/15_Stepwell.md",
+          "reference_images": [
+            "stepwell_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "15_stepwell/stepwell_layer_mid",
+          "file": "stepwell_layer_mid.png",
+          "tier": 2,
+          "description": "Middle flights.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/15_Stepwell.md",
+          "reference_images": [
+            "stepwell_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "15_stepwell/stepwell_layer_far",
+          "file": "stepwell_layer_far.png",
+          "tier": 2,
+          "description": "Far flights and the water.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/15_Stepwell.md",
+          "reference_images": [
+            "stepwell_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "slug": "16_banyan_tree",
+      "kind": "banyanTree",
+      "title": "Banyan Tree",
+      "tradition": "Madhubani",
+      "spec": "Artwork/Specifications/16_BanyanTree.md",
+      "assets": [
+        {
+          "id": "16_banyan_tree/banyan_concept",
+          "file": "banyan_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/16_BanyanTree.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "16_banyan_tree/banyan_background",
+          "file": "banyan_background.png",
+          "tier": 2,
+          "description": "Paper ground with trunk only.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/16_BanyanTree.md",
+          "reference_images": [
+            "banyan_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "16_banyan_tree/banyan_canopy",
+          "file": "banyan_canopy.png",
+          "tier": 2,
+          "description": "Branches, roots and leaves framing an EMPTY panel.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/16_BanyanTree.md",
+          "reference_images": [
+            "banyan_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "slug": "17_river_journey",
+      "kind": "riverJourney",
+      "title": "River Journey",
+      "tradition": "Kalamkari",
+      "spec": "Artwork/Specifications/17_RiverJourney.md",
+      "assets": [
+        {
+          "id": "17_river_journey/river_concept",
+          "file": "river_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/17_RiverJourney.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "17_river_journey/river_background",
+          "file": "river_background.png",
+          "tier": 2,
+          "description": "Landscape and river without boats.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/17_RiverJourney.md",
+          "reference_images": [
+            "river_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "17_river_journey/river_boat",
+          "file": "river_boat.png",
+          "tier": 2,
+          "description": "One small boat.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/17_RiverJourney.md",
+          "reference_images": [
+            "river_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "slug": "18_jali_window",
+      "kind": "jaliWindow",
+      "title": "Jali Window",
+      "tradition": "Indo-Islamic jali",
+      "spec": "Artwork/Specifications/18_JaliWindow.md",
+      "assets": [
+        {
+          "id": "18_jali_window/jali_concept",
+          "file": "jali_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/18_JaliWindow.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "18_jali_window/jali_background",
+          "file": "jali_background.png",
+          "tier": 2,
+          "description": "Garden and window arch without lattices.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/18_JaliWindow.md",
+          "reference_images": [
+            "jali_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "18_jali_window/jali_jali_front",
+          "file": "jali_jali_front.png",
+          "tier": 2,
+          "description": "Front lattice layer.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/18_JaliWindow.md",
+          "reference_images": [
+            "jali_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "18_jali_window/jali_jali_back",
+          "file": "jali_jali_back.png",
+          "tier": 2,
+          "description": "Back lattice layer.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/18_JaliWindow.md",
+          "reference_images": [
+            "jali_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "slug": "19_silk_textile",
+      "kind": "silkTextile",
+      "title": "Silk Textile",
+      "tradition": "Banarasi brocade",
+      "spec": "Artwork/Specifications/19_SilkTextile.md",
+      "assets": [
+        {
+          "id": "19_silk_textile/silk_concept",
+          "file": "silk_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/19_SilkTextile.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "19_silk_textile/silk_background",
+          "file": "silk_background.png",
+          "tier": 2,
+          "description": "Dark ground alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/19_SilkTextile.md",
+          "reference_images": [
+            "silk_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "19_silk_textile/silk_fold",
+          "file": "silk_fold.png",
+          "tier": 2,
+          "description": "One silk fold panel. Reused three times.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/19_SilkTextile.md",
+          "reference_images": [
+            "silk_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "slug": "20_potters_wheel",
+      "kind": "pottersWheel",
+      "title": "Potter's Wheel",
+      "tradition": "Village pottery",
+      "spec": "Artwork/Specifications/20_PottersWheel.md",
+      "assets": [
+        {
+          "id": "20_potters_wheel/potter_concept",
+          "file": "potter_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/20_PottersWheel.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "20_potters_wheel/potter_background",
+          "file": "potter_background.png",
+          "tier": 2,
+          "description": "Courtyard without pot or wheel.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/20_PottersWheel.md",
+          "reference_images": [
+            "potter_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "20_potters_wheel/potter_pot",
+          "file": "potter_pot.png",
+          "tier": 2,
+          "description": "The pot, plain.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/20_PottersWheel.md",
+          "reference_images": [
+            "potter_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "20_potters_wheel/potter_pattern_band",
+          "file": "potter_pattern_band.png",
+          "tier": 2,
+          "description": "A flat, seamless, horizontally repeating strip of slip pattern, 2048 x 200 px.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/20_PottersWheel.md",
+          "reference_images": [
+            "potter_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "20_potters_wheel/potter_wheel",
+          "file": "potter_wheel.png",
+          "tier": 2,
+          "description": "The wheel alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/20_PottersWheel.md",
+          "reference_images": [
+            "potter_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "slug": "21_mango_grove",
+      "kind": "mangoGrove",
+      "title": "Mango Grove",
+      "tradition": "Indian botanical illustration",
+      "spec": "Artwork/Specifications/21_MangoGrove.md",
+      "assets": [
+        {
+          "id": "21_mango_grove/mango_concept",
+          "file": "mango_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/21_MangoGrove.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "21_mango_grove/mango_background",
+          "file": "mango_background.png",
+          "tier": 2,
+          "description": "Clearing without foreground leaves.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/21_MangoGrove.md",
+          "reference_images": [
+            "mango_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "21_mango_grove/mango_leaves_left",
+          "file": "mango_leaves_left.png",
+          "tier": 2,
+          "description": "Left cluster.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/21_MangoGrove.md",
+          "reference_images": [
+            "mango_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "21_mango_grove/mango_leaves_right",
+          "file": "mango_leaves_right.png",
+          "tier": 2,
+          "description": "Right cluster.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/21_MangoGrove.md",
+          "reference_images": [
+            "mango_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "slug": "22_conch_shell",
+      "kind": "conchShell",
+      "title": "Conch Shell",
+      "tradition": "Coastal ornament",
+      "spec": "Artwork/Specifications/22_ConchShell.md",
+      "assets": [
+        {
+          "id": "22_conch_shell/conch_concept",
+          "file": "conch_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/22_ConchShell.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "22_conch_shell/conch_background",
+          "file": "conch_background.png",
+          "tier": 2,
+          "description": "Water alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/22_ConchShell.md",
+          "reference_images": [
+            "conch_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "22_conch_shell/conch_conch",
+          "file": "conch_conch.png",
+          "tier": 2,
+          "description": "The conch alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/22_ConchShell.md",
+          "reference_images": [
+            "conch_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "slug": "23_golden_mandala",
+      "kind": "goldenMandala",
+      "title": "Golden Mandala",
+      "tradition": "Geometric ornament",
+      "spec": "Artwork/Specifications/23_GoldenMandala.md",
+      "assets": [
+        {
+          "id": "23_golden_mandala/mandala_concept",
+          "file": "mandala_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/23_GoldenMandala.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "23_golden_mandala/mandala_ring_outer",
+          "file": "mandala_ring_outer.png",
+          "tier": 2,
+          "description": "Outer ring alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/23_GoldenMandala.md",
+          "reference_images": [
+            "mandala_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "23_golden_mandala/mandala_ring_middle",
+          "file": "mandala_ring_middle.png",
+          "tier": 2,
+          "description": "Middle ring alone.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/23_GoldenMandala.md",
+          "reference_images": [
+            "mandala_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "23_golden_mandala/mandala_center_petals",
+          "file": "mandala_center_petals.png",
+          "tier": 2,
+          "description": "Closed centre petals.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/23_GoldenMandala.md",
+          "reference_images": [
+            "mandala_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "slug": "24_indian_kite",
+      "kind": "indianKite",
+      "title": "Kite Festival",
+      "tradition": "Uttarayan kite festival",
+      "spec": "Artwork/Specifications/24_KiteFestival.md",
+      "assets": [
+        {
+          "id": "24_indian_kite/kite_concept",
+          "file": "kite_concept.png",
+          "tier": 1,
+          "description": "Master concept",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/24_KiteFestival.md",
+          "reference_images": [],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "24_indian_kite/kite_background",
+          "file": "kite_background.png",
+          "tier": 2,
+          "description": "Sky and rooftops without the kite.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/24_KiteFestival.md",
+          "reference_images": [
+            "kite_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "24_indian_kite/kite_kite",
+          "file": "kite_kite.png",
+          "tier": 2,
+          "description": "The kite alone without its tail.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/24_KiteFestival.md",
+          "reference_images": [
+            "kite_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        },
+        {
+          "id": "24_indian_kite/kite_tail",
+          "file": "kite_tail.png",
+          "tier": 2,
+          "description": "The ribbon tail alone, hanging straight.",
+          "status": "planned",
+          "source": "ChatGPT image generation (owner's account), from the prompt in the spec",
+          "generation_date": null,
+          "prompt_ref": "Artwork/Specifications/24_KiteFestival.md",
+          "reference_images": [
+            "kite_concept.png (approved)"
+          ],
+          "external_licensing": "None: original AI-generated artwork; review OpenAI's terms for the account used.",
+          "processing_steps": [],
+          "approval": "not_approved"
+        }
+      ]
+    }
+  ]
+}

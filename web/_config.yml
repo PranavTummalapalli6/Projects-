@@ -1,0 +1,2 @@
+# GitHub Pages: serve the .well-known folder (Jekyll skips dot-folders by default).
+include: [".well-known"]

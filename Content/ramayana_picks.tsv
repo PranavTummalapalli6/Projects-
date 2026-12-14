@@ -1,0 +1,86 @@
+# book	canto	lineStart	lineEnd	speaker	listener	themes
+1	34	133	134	Kuśanábha	his daughters	patience
+1	7	49	50	Narrator	—	truthfulness,integrity
+2	2	93	96	The people of Ayodhyá	Daśaratha	integrity,self-control
+2	2	117	118	The people of Ayodhyá	Daśaratha	compassion
+2	3	156	157	Daśaratha	Ráma	anger,self-control
+2	12	97	100	Daśaratha	Kaikeyí	leadership,compassion
+2	19	85	88	Ráma	Kaikeyí	duty,family
+2	21	131	134	Ráma	Kauśalyá	duty,family
+2	21	147	148	Ráma	Lakshmaṇ	duty,truthfulness
+2	21	151	154	Ráma	Lakshmaṇ	keeping one's word,duty
+2	22	81	84	Ráma	Lakshmaṇ	equanimity
+2	22	117	120	Ráma	Lakshmaṇ	equanimity,family
+2	30	141	144	Ráma	Sítá	family,humility
+2	33	45	48	The citizens	—	integrity
+2	53	33	36	Ráma	Lakshmaṇ	family,self-awareness
+2	53	103	106	Ráma	Lakshmaṇ	duty,sacrifice
+2	63	18	21	Daśaratha	Kauśalyá	consequences,ethical conduct
+2	67	106	109	The assembled Bráhmans	Vaśishṭha	leadership
+2	67	114	117	The assembled Bráhmans	Vaśishṭha	leadership,truthfulness
+2	98	11	14	Ráma	Lakshmaṇ	family,integrity
+2	98	23	26	Ráma	Lakshmaṇ	duty,integrity
+2	105	49	52	Ráma	Bharat	impermanence,wisdom
+2	105	109	112	Ráma	Bharat	impermanence,ethical conduct
+2	105	131	132	Ráma	Bharat	resilience,wisdom
+2	106	25	28	Bharat	Ráma	anger,self-control
+2	106	49	52	Bharat	Ráma	compassion,family
+2	107	75	78	Ráma	Bharat	duty,family
+2	109	7	10	Ráma	Jáváli	ethical conduct
+2	109	35	36	Ráma	Jáváli	truthfulness,leadership
+2	109	39	42	Ráma	Jáváli	truthfulness
+2	109	45	48	Ráma	Jáváli	truthfulness
+2	109	49	50	Ráma	Jáváli	truthfulness
+2	109	51	54	Ráma	Jáváli	truthfulness
+2	109	57	58	Ráma	Jáváli	truthfulness
+2	109	71	72	Ráma	Jáváli	truthfulness,duty
+2	109	79	82	Ráma	Jáváli	truthfulness,self-awareness
+2	109	85	86	Ráma	Jáváli	truthfulness
+2	109	101	104	Ráma	Jáváli	integrity,self-control
+2	111	7	10	Vaśishṭha	Ráma	family,humility
+2	112	65	68	Ráma	Bharat	keeping one's word,perseverance
+3	9	119	122	Sítá	Ráma	discipline,self-control
+3	10	60	64	Ráma	Sítá	keeping one's word,truthfulness
+3	24	41	44	Ráma	Lakshmaṇ	wisdom,decision-making
+3	29	9	12	Ráma	Khara	consequences,compassion
+3	29	25	28	Ráma	Khara	consequences,pride
+3	33	13	16	Śúrpaṇakhá	Rávaṇ	leadership,duty
+3	37	87	90	Márícha	Rávaṇ	decision-making,wisdom
+3	38	99	102	Márícha	Rávaṇ	leadership,consequences
+3	41	25	28	Márícha	Rávaṇ	leadership,courage
+3	50	27	30	Jaṭáyu	Rávaṇ	ethical conduct,integrity
+3	50	43	46	Jaṭáyu	Rávaṇ	ethical conduct
+3	51	99	102	Jaṭáyu	Rávaṇ	consequences,pride
+3	56	65	66	Sítá	Rávaṇ	consequences,pride
+3	66	39	42	Lakshmaṇ	Ráma	anger,compassion,leadership
+3	67	45	46	Lakshmaṇ	Ráma	consequences
+3	70	199	202	Ráma	Lakshmaṇ	impermanence,humility
+3	72	129	132	Kabandha	Ráma	friendship
+4	1	459	460	Lakshmaṇ	Ráma	perseverance
+4	1	461	464	Lakshmaṇ	Ráma	perseverance,resilience
+4	7	29	32	Sugríva	Ráma	resilience,courage
+4	7	65	66	Ráma	Sugríva	friendship
+4	7	77	78	Ráma	Sugríva	truthfulness
+4	8	19	22	Sugríva	Ráma	friendship,loyalty
+4	8	145	146	Sugríva	Ráma	friendship
+4	17	99	102	Báli	Ráma	leadership,integrity
+4	18	57	58	Ráma	Báli	self-awareness,ethical conduct
+4	25	67	68	Lakshmaṇ	Sugríva	action
+4	27	163	166	Ráma	Lakshmaṇ	friendship,gratitude
+4	29	37	40	Hanumán	Sugríva	friendship,loyalty
+4	30	109	112	Ráma	Lakshmaṇ	keeping one's word
+4	32	17	18	Sugríva	his counsellors	friendship
+4	33	141	144	Lakshmaṇ	Tárá	friendship,gratitude
+4	38	65	68	Ráma	Sugríva	leadership
+4	49	13	16	Angad	the Vánars	perseverance
+5	21	23	24	Sítá	Rávaṇ	integrity,courage
+5	30	51	54	Hanumán	—	courage,decision-making
+6	2	27	30	Sugríva	Ráma	resilience
+6	9	53	54	Vibhishaṇ	Rávaṇ	duty
+6	16	63	66	Vibhishaṇ	Rávaṇ	truthfulness,humility
+6	17	75	78	Ráma	his counsellors	friendship,decision-making
+6	18	7	8	Ráma	Sugríva	compassion
+6	18	61	64	Ráma (quoting the sage Kaṇḍu)	Sugríva	compassion,keeping one's word
+6	63	7	10	Kumbhakarṇa	Rávaṇ	pride,leadership
+6	129	117	118	Bharat	Sugríva	friendship
+1	27	55	58	Viśvámitra	Ráma	leadership,duty
