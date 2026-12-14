@@ -44,7 +44,7 @@ struct TodayView: View {
         }
         .fullScreenCover(isPresented: $replaying) {
             if let q = model.todayQuote {
-                // Plays by itself, then returns here. No slide: this screen shows the same last frame.
+                // Waits for the reveal's gesture, plays, then returns here. No slide: this screen shows the same last frame.
                 RevealStage(kind: model.today.reveal, quote: q, mode: .replay, onFinished: { setReplaying(false) })
                     .environmentObject(model)
             }

@@ -17,6 +17,7 @@ struct RevealStage: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverOn
     @StateObject private var machine = RevealStateMachine()
     /// Plays the reveal's video clip when one is bundled; otherwise the procedural Canvas
     /// scene below is drawn (the fallback for every failure).
@@ -43,9 +44,12 @@ struct RevealStage: View {
                     .simultaneousGesture(pinchGesture)
                     .accessibilityHidden(true)
 
-                // A replay plays by itself, so it has no prompt or buttons.
-                if mode != .replay && machine.phase != .completed && machine.phase != .revealing {
+                // A replay waits for the same gesture as the first reveal (owner, 14 Dec 2026).
+                if machine.phase != .completed && machine.phase != .revealing {
                     controls
+                }
+                if mode == .replay && machine.phase != .completed && machine.phase != .revealing {
+                    closeReplayButton
                 }
                 if machine.phase == .completed {
                     revealedCard(height: geo.size.height)
@@ -64,11 +68,6 @@ struct RevealStage: View {
                 && !Self.soundTipShownThisLaunch && !model.config.isUITesting {
                 Self.soundTipShownThisLaunch = true
                 showSoundTip = true
-            }
-            if mode == .replay {
-                // Give the first frame a moment on screen, then play the whole reveal.
-                try? await Task.sleep(for: .milliseconds(500))
-                if !Task.isCancelled { revealNow() }
             }
         }
         .onChange(of: reduceMotion) { _, on in video.setReducedMotion(on) }
@@ -159,6 +158,35 @@ struct RevealStage: View {
                 .background(.black.opacity(0.35), in: Capsule())
                 .opacity(machine.phase == .ready ? 1 : 0.6)
                 .accessibilityAddTraits(.isStaticText)
+            // A replay starts only with the gesture; VoiceOver users, who cannot perform it, keep the button.
+            if mode != .replay || voiceOverOn {
+                revealButton
+            } else {
+                Color.clear.frame(height: 44).padding(.bottom, 28)
+            }
+        }
+        .padding(.horizontal)
+    }
+
+    /// Leaves a replay without playing it.
+    private var closeReplayButton: some View {
+        VStack {
+            HStack {
+                Spacer()
+                Button { onFinished() } label: {
+                    Image(systemName: "xmark").font(.headline).foregroundStyle(BodhColor.ivory)
+                        .frame(width: 44, height: 44)
+                        .background(.black.opacity(0.35), in: Circle())
+                }
+                .accessibilityLabel("Close replay")
+                .accessibilityIdentifier("reveal.closeReplay")
+            }
+            Spacer()
+        }
+        .padding(.horizontal)
+    }
+
+    private var revealButton: some View {
             HStack(spacing: 12) {
                 Button {
                     revealNow()
@@ -172,8 +200,6 @@ struct RevealStage: View {
                 .accessibilityHint("Shows the quote without the gesture")
             }
             .padding(.bottom, 28)
-        }
-        .padding(.horizontal)
     }
 
     /// Native SwiftUI quote in the artwork's empty space (see `InArtQuoteView`). Today's reveal
