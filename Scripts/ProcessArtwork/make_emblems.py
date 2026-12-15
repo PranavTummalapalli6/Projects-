@@ -42,7 +42,7 @@ BOXES = {
     "26_shield_and_sword": ("shieldAndSword", .00, .50, .98, .94),
     "27_gada": ("gada", .05, .50, .95, .80),
     "28_bow_and_arrow": ("bowAndArrow", .00, .49, .95, .86),
-    "29_fish_target": ("fishTarget", .08, .37, .52, .72),
+    "29_fish_target": ("fishTarget", .02, .37, .60, .68),
     "30_madhubani_fish": ("madhubaniFish", .00, .62, .85, .86),
     "31_turtle": ("turtle", .00, .58, .88, .84),
     "32_veena": ("veena", .00, .50, .98, .95),

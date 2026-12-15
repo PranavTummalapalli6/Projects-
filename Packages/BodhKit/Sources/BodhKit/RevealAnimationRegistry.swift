@@ -318,7 +318,7 @@ public enum RevealStillRegistry {
         .shieldAndSword: RevealStillSpec(quoteArea: UnitRect(x0: 0.12, y0: 0.20, x1: 0.88, y1: 0.52)),
         .gada: RevealStillSpec(quoteArea: UnitRect(x0: 0.12, y0: 0.25, x1: 0.88, y1: 0.55)),
         .bowAndArrow: RevealStillSpec(quoteArea: UnitRect(x0: 0.15, y0: 0.15, x1: 0.85, y1: 0.50)),
-        .fishTarget: RevealStillSpec(quoteArea: UnitRect(x0: 0.25, y0: 0.36, x1: 0.85, y1: 0.55)),
+        .fishTarget: RevealStillSpec(quoteArea: UnitRect(x0: 0.20, y0: 0.40, x1: 0.92, y1: 0.72)),  // v2 painting (14 Dec): keeps the fish, umbrella and bowl clear
         .madhubaniFish: RevealStillSpec(quoteArea: UnitRect(x0: 0.12, y0: 0.18, x1: 0.88, y1: 0.55)),
         .turtle: RevealStillSpec(quoteArea: UnitRect(x0: 0.15, y0: 0.28, x1: 0.85, y1: 0.58)),
         .veena: RevealStillSpec(quoteArea: UnitRect(x0: 0.10, y0: 0.20, x1: 0.90, y1: 0.52)),

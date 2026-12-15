@@ -167,8 +167,9 @@ public enum RevealKind: String, Codable, CaseIterable, Sendable, Identifiable {
         }
     }
 
-    /// Number of taps for `.taps` kinds.
-    public var tapCount: Int { 4 }
+    /// Number of taps for `.taps` kinds. One: the prompt says "Tap", so the first tap starts the
+    /// reveal (owner, 14 Dec 2026; with 4 it only started on the third tap).
+    public var tapCount: Int { 1 }
 
     /// SF Symbol used inside the small emblem medallion (Friends list, Collection).
     public var emblemSymbol: String {

@@ -17,7 +17,6 @@ struct RevealStage: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverOn
     @StateObject private var machine = RevealStateMachine()
     /// Plays the reveal's video clip when one is bundled; otherwise the procedural Canvas
     /// scene below is drawn (the fallback for every failure).
@@ -26,6 +25,7 @@ struct RevealStage: View {
 
     @State private var drag = DragTracker()
     @State private var holdTask: Task<Void, Never>?
+    @State private var holdStart: (started: Date, from: Double)?
     @State private var taps = 0
     @State private var touch: CGPoint?
     @State private var startedAt = Date()
@@ -158,12 +158,8 @@ struct RevealStage: View {
                 .background(.black.opacity(0.35), in: Capsule())
                 .opacity(machine.phase == .ready ? 1 : 0.6)
                 .accessibilityAddTraits(.isStaticText)
-            // A replay starts only with the gesture; VoiceOver users, who cannot perform it, keep the button.
-            if mode != .replay || voiceOverOn {
-                revealButton
-            } else {
-                Color.clear.frame(height: 44).padding(.bottom, 28)
-            }
+            // Replays offer the button too (owner, 14 Dec 2026); they still never start by themselves.
+            revealButton
         }
         .padding(.horizontal)
     }
@@ -227,7 +223,12 @@ struct RevealStage: View {
     private func gesture(size: CGSize) -> some Gesture {
         let base = DragGesture(minimumDistance: 0, coordinateSpace: .local)
             .onChanged { v in
-                if drag.start == nil { drag.start = v.startLocation; drag.last = v.startLocation; begin() }
+                if drag.start == nil {
+                    drag.start = v.startLocation; drag.last = v.startLocation; begin()
+                    // Holding starts with the touch itself (a separate long-press recogniser did not
+                    // fire over the still paintings, so the gada never charged).
+                    if kind.interaction == .hold { startHold() }
+                }
                 touch = v.location
                 switch kind.interaction {
                 case .hold:
@@ -244,13 +245,16 @@ struct RevealStage: View {
                     if kind.interaction == .taps { registerTap() }
                 }
                 holdTask?.cancel(); holdTask = nil
+                // Count the time actually held even if the hold loop could not keep up.
+                if kind.interaction == .hold, let h = holdStart, !machine.didFire {
+                    apply(h.from + Date().timeIntervalSince(h.started) / Self.holdSeconds)
+                }
+                holdStart = nil
                 drag = DragTracker()
                 lastGestureProgress = machine.progress
                 if machine.touchEndedWillReveal { handleCrossing(machine.beginRevealIfReady()) }
             }
-        return base.simultaneously(with: LongPressGesture(minimumDuration: 0.05).onEnded { _ in
-            if kind.interaction == .hold { startHold() }
-        })
+        return base
     }
 
     private var pinchGesture: some Gesture {
@@ -265,11 +269,18 @@ struct RevealStage: View {
         if machine.phase == .ready { machine.touchBegan(); model.haptics.begin(); model.audio.chime(pitch: 0.2) }
     }
 
+    /// A full hold; letting go after about 60% of it (~0.7 s) also completes the reveal.
+    static let holdSeconds = 1.2
+
     private func startHold() {
         holdTask?.cancel()
         holdTask = Task { @MainActor in
+            // Progress follows the time actually held (`holdSeconds` in all), not a count of frames, so a
+            // busy device (a still painting redrawing every frame) cannot make the hold run short.
+            let started = Date(), from = machine.progress
+            holdStart = (started, from)
             while !Task.isCancelled && !machine.didFire {
-                apply(machine.progress + 1.0 / 60 / 1.6)   // ~1.6 s of holding
+                apply(from + Date().timeIntervalSince(started) / Self.holdSeconds)
                 try? await Task.sleep(nanoseconds: 16_000_000)
             }
         }
@@ -338,7 +349,8 @@ struct DragTracker {
         case .dragHorizontal: return Double(abs(dx) / (size.width * 0.55))
         case .dragOutward: return Double(abs(dx) / (size.width * 0.4))
         case .pinchOut, .tilt: return Double(pathLength / (size.height * 0.5))
-        case .trace: return Double(pathLength / (size.width * 1.5))
+        // One natural trace (about half the screen width before lifting) is enough.
+        case .trace: return Double(pathLength / (size.width * 0.9))
         case .rotate:
             let c = CGPoint(x: size.width / 2, y: size.height * 0.45)
             if let last {
@@ -347,8 +359,9 @@ struct DragTracker {
                 if d > .pi { d -= 2 * .pi } else if d < -.pi { d += 2 * .pi }
                 angle += abs(d)
             }
-            // A full turn reveals; a long straight drag also counts, so it is never hard.
-            return max(angle / (2 * .pi * 0.85), Double(pathLength / (size.width * 2.2)))
+            // About two-thirds of a turn reveals (lifting past ~0.4 of a turn finishes it); a long
+            // drag also counts, so one circling motion is always enough.
+            return max(angle / (2 * .pi * 0.6), Double(pathLength / (size.width * 1.4)))
         case .hold, .taps: return 0
         }
     }
