@@ -1,0 +1,698 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B0D000000000000000000101 /* BodhKit in Frameworks */ = {isa = PBXBuildFile; productRef = B0D000000000000000000501 /* BodhKit */; };
+		B0D000000000000000000102 /* BodhKit in Frameworks */ = {isa = PBXBuildFile; productRef = B0D000000000000000000502 /* BodhKit */; };
+		B0D000000000000000000103 /* BodhWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B0D000000000000000000202 /* BodhWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B0D000000000000000000104 /* BodhKit in Frameworks */ = {isa = PBXBuildFile; productRef = B0D000000000000000000503 /* BodhKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B0D000000000000000000601 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0D000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0D000000000000000000702;
+			remoteInfo = BodhWidgetsExtension;
+		};
+		B0D000000000000000000602 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0D000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0D000000000000000000701;
+			remoteInfo = Bodh;
+		};
+		B0D000000000000000000603 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0D000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0D000000000000000000701;
+			remoteInfo = Bodh;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B0D000000000000000000801 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B0D000000000000000000103 /* BodhWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B0D000000000000000000201 /* Bodh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bodh.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0D000000000000000000202 /* BodhWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BodhWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0D000000000000000000203 /* BodhTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BodhTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0D000000000000000000204 /* BodhUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BodhUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0D000000000000000000211 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		B0D000000000000000000212 /* Bodh-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Bodh-Info.plist"; sourceTree = "<group>"; };
+		B0D000000000000000000213 /* BodhWidgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "BodhWidgets-Info.plist"; sourceTree = "<group>"; };
+		B0D000000000000000000214 /* Bodh.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Bodh.entitlements; sourceTree = "<group>"; };
+		B0D000000000000000000215 /* BodhWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BodhWidgets.entitlements; sourceTree = "<group>"; };
+		B0D000000000000000000216 /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
+		B0D000000000000000000217 /* BodhKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = BodhKit; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B0D000000000000000000301 /* Bodh */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Bodh;
+			sourceTree = "<group>";
+		};
+		B0D000000000000000000302 /* BodhWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BodhWidgets;
+			sourceTree = "<group>";
+		};
+		B0D000000000000000000303 /* BodhTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BodhTests;
+			sourceTree = "<group>";
+		};
+		B0D000000000000000000304 /* BodhUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BodhUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B0D000000000000000000901 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0D000000000000000000101 /* BodhKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0D000000000000000000902 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0D000000000000000000102 /* BodhKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0D000000000000000000903 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0D000000000000000000104 /* BodhKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0D000000000000000000904 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B0D000000000000000000401 = {
+			isa = PBXGroup;
+			children = (
+				B0D000000000000000000301 /* Bodh */,
+				B0D000000000000000000302 /* BodhWidgets */,
+				B0D000000000000000000303 /* BodhTests */,
+				B0D000000000000000000304 /* BodhUITests */,
+				B0D000000000000000000403 /* Config */,
+				B0D000000000000000000404 /* Packages */,
+				B0D000000000000000000402 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B0D000000000000000000402 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B0D000000000000000000201 /* Bodh.app */,
+				B0D000000000000000000202 /* BodhWidgetsExtension.appex */,
+				B0D000000000000000000203 /* BodhTests.xctest */,
+				B0D000000000000000000204 /* BodhUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B0D000000000000000000403 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B0D000000000000000000211 /* Base.xcconfig */,
+				B0D000000000000000000216 /* Secrets.example.xcconfig */,
+				B0D000000000000000000212 /* Bodh-Info.plist */,
+				B0D000000000000000000213 /* BodhWidgets-Info.plist */,
+				B0D000000000000000000214 /* Bodh.entitlements */,
+				B0D000000000000000000215 /* BodhWidgets.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		B0D000000000000000000404 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				B0D000000000000000000217 /* BodhKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B0D000000000000000000701 /* Bodh */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0D000000000000000001101 /* Build configuration list for PBXNativeTarget "Bodh" */;
+			buildPhases = (
+				B0D000000000000000001001 /* Sources */,
+				B0D000000000000000000901 /* Frameworks */,
+				B0D000000000000000001002 /* Resources */,
+				B0D000000000000000000801 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B0D000000000000000001201 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B0D000000000000000000301 /* Bodh */,
+			);
+			name = Bodh;
+			packageProductDependencies = (
+				B0D000000000000000000501 /* BodhKit */,
+			);
+			productName = Bodh;
+			productReference = B0D000000000000000000201 /* Bodh.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B0D000000000000000000702 /* BodhWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0D000000000000000001102 /* Build configuration list for PBXNativeTarget "BodhWidgetsExtension" */;
+			buildPhases = (
+				B0D000000000000000001003 /* Sources */,
+				B0D000000000000000000902 /* Frameworks */,
+				B0D000000000000000001004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B0D000000000000000000302 /* BodhWidgets */,
+			);
+			name = BodhWidgetsExtension;
+			packageProductDependencies = (
+				B0D000000000000000000502 /* BodhKit */,
+			);
+			productName = BodhWidgetsExtension;
+			productReference = B0D000000000000000000202 /* BodhWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B0D000000000000000000703 /* BodhTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0D000000000000000001103 /* Build configuration list for PBXNativeTarget "BodhTests" */;
+			buildPhases = (
+				B0D000000000000000001005 /* Sources */,
+				B0D000000000000000000903 /* Frameworks */,
+				B0D000000000000000001006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B0D000000000000000001202 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B0D000000000000000000303 /* BodhTests */,
+			);
+			name = BodhTests;
+			packageProductDependencies = (
+				B0D000000000000000000503 /* BodhKit */,
+			);
+			productName = BodhTests;
+			productReference = B0D000000000000000000203 /* BodhTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B0D000000000000000000704 /* BodhUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0D000000000000000001104 /* Build configuration list for PBXNativeTarget "BodhUITests" */;
+			buildPhases = (
+				B0D000000000000000001007 /* Sources */,
+				B0D000000000000000000904 /* Frameworks */,
+				B0D000000000000000001008 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B0D000000000000000001203 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B0D000000000000000000304 /* BodhUITests */,
+			);
+			name = BodhUITests;
+			productName = BodhUITests;
+			productReference = B0D000000000000000000204 /* BodhUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B0D000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					B0D000000000000000000701 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					B0D000000000000000000702 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					B0D000000000000000000703 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = B0D000000000000000000701;
+					};
+					B0D000000000000000000704 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = B0D000000000000000000701;
+					};
+				};
+			};
+			buildConfigurationList = B0D000000000000000001100 /* Build configuration list for PBXProject "Bodh" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B0D000000000000000000401;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B0D000000000000000000510 /* XCLocalSwiftPackageReference "Packages/BodhKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B0D000000000000000000402 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B0D000000000000000000701 /* Bodh */,
+				B0D000000000000000000702 /* BodhWidgetsExtension */,
+				B0D000000000000000000703 /* BodhTests */,
+				B0D000000000000000000704 /* BodhUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B0D000000000000000001002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0D000000000000000001004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0D000000000000000001006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0D000000000000000001008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B0D000000000000000001001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0D000000000000000001003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0D000000000000000001005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0D000000000000000001007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B0D000000000000000001201 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0D000000000000000000702 /* BodhWidgetsExtension */;
+			targetProxy = B0D000000000000000000601 /* PBXContainerItemProxy */;
+		};
+		B0D000000000000000001202 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0D000000000000000000701 /* Bodh */;
+			targetProxy = B0D000000000000000000602 /* PBXContainerItemProxy */;
+		};
+		B0D000000000000000001203 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0D000000000000000000701 /* Bodh */;
+			targetProxy = B0D000000000000000000603 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B0D000000000000000001301 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B0D000000000000000000211 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = NZZPYJZMR4;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B0D000000000000000001302 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B0D000000000000000000211 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = NZZPYJZMR4;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B0D000000000000000001311 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B0D000000000000000000211 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(BODH_APP_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Bodh-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Bodh;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BODH_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B0D000000000000000001312 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B0D000000000000000000211 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(BODH_APP_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Bodh-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Bodh;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BODH_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B0D000000000000000001321 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B0D000000000000000000211 /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/BodhWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/BodhWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Bodh;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BODH_BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B0D000000000000000001322 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B0D000000000000000000211 /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/BodhWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/BodhWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Bodh;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BODH_BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B0D000000000000000001331 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pranav.bodh.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bodh.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Bodh";
+			};
+			name = Debug;
+		};
+		B0D000000000000000001332 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pranav.bodh.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bodh.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Bodh";
+			};
+			name = Release;
+		};
+		B0D000000000000000001341 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pranav.bodh.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Bodh;
+			};
+			name = Debug;
+		};
+		B0D000000000000000001342 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pranav.bodh.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Bodh;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B0D000000000000000001100 /* Build configuration list for PBXProject "Bodh" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0D000000000000000001301 /* Debug */,
+				B0D000000000000000001302 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0D000000000000000001101 /* Build configuration list for PBXNativeTarget "Bodh" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0D000000000000000001311 /* Debug */,
+				B0D000000000000000001312 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0D000000000000000001102 /* Build configuration list for PBXNativeTarget "BodhWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0D000000000000000001321 /* Debug */,
+				B0D000000000000000001322 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0D000000000000000001103 /* Build configuration list for PBXNativeTarget "BodhTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0D000000000000000001331 /* Debug */,
+				B0D000000000000000001332 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0D000000000000000001104 /* Build configuration list for PBXNativeTarget "BodhUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0D000000000000000001341 /* Debug */,
+				B0D000000000000000001342 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B0D000000000000000000510 /* XCLocalSwiftPackageReference "Packages/BodhKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/BodhKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B0D000000000000000000501 /* BodhKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B0D000000000000000000510 /* XCLocalSwiftPackageReference "Packages/BodhKit" */;
+			productName = BodhKit;
+		};
+		B0D000000000000000000502 /* BodhKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B0D000000000000000000510 /* XCLocalSwiftPackageReference "Packages/BodhKit" */;
+			productName = BodhKit;
+		};
+		B0D000000000000000000503 /* BodhKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B0D000000000000000000510 /* XCLocalSwiftPackageReference "Packages/BodhKit" */;
+			productName = BodhKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B0D000000000000000000001 /* Project object */;
+}

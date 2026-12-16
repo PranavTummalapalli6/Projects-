@@ -1,0 +1,12 @@
+# Runs the official Rive CLI (Linux x86_64 build) on Intel Macs, which the macOS CLI does not
+# support. Software rendering (Mesa llvmpipe) is used for --verify / --screenshot / --test.
+# The CLI binary itself is not baked in: it is mounted from ~/.rive-linux/<version> after its
+# SHA-256 has been checked against https://releases.rive.app/cli/latest/manifest.json.
+FROM postgres:17
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libegl1 libgles2 libx11-6 libwayland-client0 libwayland-egl1 libxkbcommon0 \
+      libegl-mesa0 libgl1-mesa-dri libgbm1 xvfb xauth ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV LIBGL_ALWAYS_SOFTWARE=1
+WORKDIR /work
+ENTRYPOINT ["/opt/rive/rive"]

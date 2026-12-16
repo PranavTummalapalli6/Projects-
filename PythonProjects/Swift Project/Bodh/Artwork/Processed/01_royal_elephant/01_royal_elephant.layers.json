@@ -1,0 +1,44 @@
+{
+  "canvas": [
+    1024,
+    1536
+  ],
+  "sources": {
+    "background": "elephant_background_chat_copy.png",
+    "trunk": "elephant_trunk_chat_copy.png"
+  },
+  "background": {
+    "file": "elephant_background.png",
+    "x": 0,
+    "y": 0,
+    "width": 1024,
+    "height": 1536
+  },
+  "trunk": {
+    "file": "elephant_trunk.png",
+    "width": 95,
+    "height": 364,
+    "pivot": [
+      748,
+      1028
+    ],
+    "pivot_in_image": [
+      45,
+      0
+    ],
+    "x": 703,
+    "y": 1028,
+    "scale_applied": [
+      0.44,
+      0.33
+    ]
+  },
+  "tusks": {
+    "file": "elephant_tusks.png",
+    "x": 730,
+    "y": 1030,
+    "width": 89,
+    "height": 68
+  },
+  "ear": "not used: the separate ear drawing does not match the plate's painted ear"
+}

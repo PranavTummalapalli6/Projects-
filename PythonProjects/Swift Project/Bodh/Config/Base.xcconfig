@@ -1,0 +1,11 @@
+// Shared build settings. Secrets (Supabase URL and anon key, invite domain) live in
+// Secrets.xcconfig, which is git-ignored. Copy Secrets.example.xcconfig to start.
+BODH_BUNDLE_ID = com.pranav.bodh
+BODH_APP_GROUP = group.com.pranav.bodh
+BODH_SUPABASE_URL =
+BODH_SUPABASE_ANON_KEY =
+BODH_INVITE_HOST =
+// Without an invite domain the app is signed without Associated Domains (invites still work
+// through bodh://invite/ links). Secrets.xcconfig switches to Bodh-InviteLinks.entitlements.
+BODH_APP_ENTITLEMENTS = Config/Bodh.entitlements
+#include? "Secrets.xcconfig"

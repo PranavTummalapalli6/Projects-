@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<!-- GitHub Pages has no rewrites: /i/<token> falls through to this page, which forwards to /i/?t=<token>. -->
+<html><head><meta charset="utf-8"><script>
+  const p = location.pathname.split('/').filter(Boolean);
+  if (p[0] === 'i' && p[1]) location.replace('/i/?t=' + encodeURIComponent(p[1]));
+</script></head><body></body></html>
