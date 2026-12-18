@@ -17,11 +17,11 @@ Animate this painting as a living Pattachitra painting. It is the first frame: k
 
 Camera completely static: no zoom, pan, tilt or cuts.
 
-0-2 s: the fish starts to spin slowly under the canopy and its reflection ripples in the bowl. Smooth and continuous.
-2-4.5 s: the prince draws his bow in one smooth motion, the arrow flies up and strikes the spinning fish's eye; the fish stops with a gold flash, the canopy tassels swing and the flowers on the pillars open.
-4.5-6 s: everything settles: the prince lowers his bow and stands still; the ivory space between him and the fish is calm. The last second is an almost motionless painting.
+0-2 s: the fish begins to turn slowly under the parasol and its reflection turns with it in the bowl; Arjuna steadies his aim and the bowstring tightens. Smooth and continuous.
+2-4.5 s: Arjuna looses the arrow: it flies up in a thin gold streak and strikes the fish's eye, the fish stops with a small gold flash, the parasol's pearl fringe and tassels swing, the water in the bowl ripples and the flowers on the pillars and the shrub on the right open.
+4.5-6 s: everything settles: Arjuna lowers his bow and stands still, the fish hangs motionless; the plain parchment between Arjuna's bow and the right-hand pillar is calm. The last second is an almost motionless painting.
 
-At the end, the area from about 25% to 85% of the width and 36% to 55% of the height (measured from the top left) must be calm, plain and empty, because an app places text there. Keep the painting's layout, and any painted border or frame, exactly where they are.
+At the end, the area from about 55% to 90% of the width and 36% to 60% of the height (measured from the top left) must be calm, plain and empty, because an app places text there. Keep the painting's layout, and any painted border or frame, exactly where they are.
 
 Do not add text, letters, numerals, logos, new borders, lens flares, camera shake, or people or animals that are not in the painting.
 ```

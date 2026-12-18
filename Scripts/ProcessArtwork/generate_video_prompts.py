@@ -161,11 +161,17 @@ BEATS = {
             "the arrow looses and streaks across the parchment leaving a thin gold trail that curls into the floral vines, "
             "which blossom along its path; the cloth ripples",
             "the bow rests on the cloth; the vines settle and the parchment centre is plain", False),
-    "fishTarget": ("the young prince with his bow looking up at the gold fish hanging under the canopy, its reflection in the bowl",
-                   "the fish starts to spin slowly under the canopy and its reflection ripples in the bowl",
-                   "the prince draws his bow in one smooth motion, the arrow flies up and strikes the spinning fish's eye; the fish "
-                   "stops with a gold flash, the canopy tassels swing and the flowers on the pillars open",
-                   "the prince lowers his bow and stands still; the ivory space between him and the fish is calm", False),
+    # Rewritten 17 Dec 2026 for the owner's v2 painting: Arjuna stands at the lower left already drawing
+    # the bow, the fish hangs under a parasol at the top right, its reflection is in the bowl at the bottom.
+    "fishTarget": ("Arjuna standing at the lower left, already drawing his bow with the arrow aimed up at the golden fish "
+                   "that hangs under the parasol at the top right, the fish's reflection in the water of the lotus bowl below",
+                   "the fish begins to turn slowly under the parasol and its reflection turns with it in the bowl; Arjuna "
+                   "steadies his aim and the bowstring tightens",
+                   "Arjuna looses the arrow: it flies up in a thin gold streak and strikes the fish's eye, the fish stops with a "
+                   "small gold flash, the parasol's pearl fringe and tassels swing, the water in the bowl ripples and the "
+                   "flowers on the pillars and the shrub on the right open",
+                   "Arjuna lowers his bow and stands still, the fish hangs motionless; the plain parchment between Arjuna's "
+                   "bow and the right-hand pillar is calm", False),
     "madhubaniFish": ("the orange Madhubani fish among the blue waves and lotuses at the bottom of the frame",
                       "the waves start to roll and the fish flicks its tail",
                       "the fish leaps out of the water in a joyful arc and dives back with a splash of painted spray; the lotuses "
@@ -210,7 +216,7 @@ AREA = {
     "pottersWheel": (10, 90, 15, 52), "mangoGrove": (30, 70, 20, 60), "conchShell": (12, 88, 18, 55),
     "goldenMandala": (22, 78, 36, 64), "indianKite": (10, 90, 10, 55),
     "trishul": (18, 82, 18, 48), "shieldAndSword": (12, 88, 20, 52), "gada": (12, 88, 25, 55), "bowAndArrow": (15, 85, 15, 50),
-    "fishTarget": (25, 85, 36, 55), "madhubaniFish": (12, 88, 18, 55), "turtle": (15, 85, 28, 58),
+    "fishTarget": (55, 90, 36, 60), "madhubaniFish": (12, 88, 18, 55), "turtle": (15, 85, 28, 58),
     "veena": (10, 90, 20, 52), "warliVillage": (10, 90, 22, 58), "riverCrocodile": (10, 85, 30, 55), "spottedDeer": (15, 80, 15, 45),
 }
 
