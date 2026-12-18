@@ -23,7 +23,7 @@ BOXES = {
     "07_bengal_tiger": ("bengalTiger", .35, .47, .85, .66),
     "08_pichwai_cow": ("pichwaiCow", .10, .48, .40, .68, 1.25),
     "09_floating_diya": ("floatingDiya", .10, .64, .88, .80),
-    "10_rangoli": ("rangoli", .00, .17, 1.0, .72, 1.12),
+    "10_rangoli": ("rangoli", .00, .17, 1.0, .76, 1.04),
     "11_palm_leaf_manuscript": ("palmLeafManuscript", .02, .24, .98, .45),
     "12_monsoon": ("monsoon", .62, .48, 1.0, .72),
     "13_himalayan_sunrise": ("himalayanSunrise", .00, .55, 1.0, .80),
@@ -48,12 +48,17 @@ BOXES = {
     "32_veena": ("veena", .00, .50, .98, .95),
     "33_warli_village": ("warliVillage", .00, .60, .82, .92),
     "34_river_crocodile": ("riverCrocodile", .00, .56, .98, .85),
-    "35_spotted_deer": ("spottedDeer", .30, .46, .98, .97),
+    "35_spotted_deer": ("spottedDeer", .20, .45, .95, .80),  # 18 Dec: inside the painting, no border strip
     "36_full_moon": ("fullMoon", .28, .05, .90, .28),
     "37_rising_sun": ("risingSun", .22, .67, .80, .84),
 }
 
+# Badges cut from something other than the still (owner, 18 Dec 2026): the rangoli still is only the
+# chalk outline, so its badge uses the clip's last frame, where the pattern is filled with colour.
+SOURCES = {"10_rangoli": "Bodh/Resources/Assets.xcassets/Backdrop_rangoli.imageset/rangoli_backdrop.jpg"}
+
 def source(folder):
+    if folder in SOURCES: return os.path.join(ROOT, SOURCES[folder])
     stills = glob.glob(os.path.join(ROOT, "Artwork/Generated", folder, "*still*.png"))
     if stills: return stills[0]
     return glob.glob(os.path.join(ROOT, "Bodh/Resources/Assets.xcassets/Backdrop_royalElephant.imageset/*.jpg"))[0]
