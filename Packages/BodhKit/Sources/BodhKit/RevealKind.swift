@@ -122,15 +122,15 @@ public enum RevealKind: String, Codable, CaseIterable, Sendable, Identifiable {
     /// the pond, the crocodile glides across, the moon fills with light while held.
     public var interaction: RevealInteraction {
         switch self {
-        case .royalElephant, .himalayanSunrise, .indianKite, .dancingPeacock, .trishul, .madhubaniFish,
+        case .royalElephant, .himalayanSunrise, .indianKite, .trishul, .madhubaniFish,
              .shieldAndSword, .risingSun: return .dragUp
         case .stepwell, .palmLeafManuscript, .silkTextile, .bowAndArrow, .gada, .turtle: return .dragDown
         case .wisdomPack, .bengalTiger, .jaliWindow, .mangoGrove, .riverCrocodile: return .dragHorizontal
         case .templeDoors: return .dragOutward
-        case .bananaLeaf: return .pinchOut
+        case .bananaLeaf, .dancingPeacock: return .pinchOut   // the tail fans out like spreading fingers
         case .bloomingLotus, .floatingDiya, .fullMoon: return .hold
-        case .pichwaiCow, .fishTarget, .spottedDeer: return .taps
-        case .rangoli, .banyanTree, .flute, .veena, .warliVillage: return .trace
+        case .pichwaiCow, .fishTarget, .spottedDeer, .banyanTree: return .taps   // a tap startles the birds into flight
+        case .rangoli, .flute, .veena, .warliVillage: return .trace
         case .pottersWheel, .goldenMandala, .conchShell: return .rotate
         case .monsoon, .riverJourney: return .tilt
         }
@@ -140,7 +140,7 @@ public enum RevealKind: String, Codable, CaseIterable, Sendable, Identifiable {
         switch self {
         case .royalElephant: return "Swipe up along the trunk"
         case .bananaLeaf: return "Pinch outward to unfold the leaf"
-        case .dancingPeacock: return "Swipe up to open the tail"
+        case .dancingPeacock: return "Spread two fingers to fan the tail"
         case .wisdomPack: return "Swipe across to open the seal"
         case .bloomingLotus: return "Press and hold the bud"
         case .flute: return "Trace along the flute"
@@ -153,7 +153,7 @@ public enum RevealKind: String, Codable, CaseIterable, Sendable, Identifiable {
         case .himalayanSunrise: return "Swipe up to raise the sun"
         case .templeDoors: return "Swipe outward to open the doors"
         case .stepwell: return "Swipe down into the well"
-        case .banyanTree: return "Trace the branches"
+        case .banyanTree: return "Tap the tree to set the birds flying"
         case .riverJourney: return "Tilt, or drag along the river"
         case .jaliWindow: return "Slide the lattice"
         case .silkTextile: return "Swipe down to unfold the silk"
