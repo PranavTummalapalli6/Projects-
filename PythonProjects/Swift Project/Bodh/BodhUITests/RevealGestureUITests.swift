@@ -8,12 +8,12 @@ final class RevealGestureUITests: XCTestCase {
 
     /// RevealKind raw value -> its RevealInteraction (kept in step with RevealKind.interaction).
     static let reveals: [(String, String)] = [
-        ("royalElephant", "dragUp"), ("bananaLeaf", "pinchOut"), ("dancingPeacock", "dragUp"),
+        ("royalElephant", "dragUp"), ("bananaLeaf", "pinchOut"), ("dancingPeacock", "pinchOut"),
         ("wisdomPack", "dragHorizontal"), ("bloomingLotus", "hold"), ("flute", "trace"),
         ("bengalTiger", "dragHorizontal"), ("pichwaiCow", "taps"), ("floatingDiya", "hold"),
         ("rangoli", "trace"), ("palmLeafManuscript", "dragDown"), ("monsoon", "tilt"),
         ("himalayanSunrise", "dragUp"), ("templeDoors", "dragOutward"), ("stepwell", "dragDown"),
-        ("banyanTree", "trace"), ("riverJourney", "tilt"), ("jaliWindow", "dragHorizontal"),
+        ("banyanTree", "taps"), ("riverJourney", "tilt"), ("jaliWindow", "dragHorizontal"),
         ("silkTextile", "dragDown"), ("pottersWheel", "rotate"), ("mangoGrove", "dragHorizontal"),
         ("conchShell", "rotate"), ("goldenMandala", "rotate"), ("indianKite", "dragUp"),
         ("trishul", "dragUp"), ("shieldAndSword", "dragUp"), ("gada", "dragDown"),
