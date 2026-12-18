@@ -53,7 +53,7 @@ enum RevealArt {
         case .goldenMandala: mandala(gc, size, s)
         case .indianKite: kite(gc, size, s)
         case .trishul, .shieldAndSword, .gada, .bowAndArrow, .fishTarget, .madhubaniFish,
-             .turtle, .veena, .warliVillage, .riverCrocodile, .spottedDeer:
+             .turtle, .veena, .warliVillage, .riverCrocodile, .spottedDeer, .fullMoon, .risingSun:
             // Their paintings are bundled; this only runs if one is missing.
             background(gc, size, BodhColor.forest, BodhColor.ink)
             border(gc, size, color: BodhColor.gold)

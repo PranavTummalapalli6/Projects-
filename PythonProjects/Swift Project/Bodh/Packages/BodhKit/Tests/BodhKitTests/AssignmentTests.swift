@@ -151,10 +151,10 @@ final class AssignmentTests: XCTestCase {
         XCTAssertEqual(store.load().assignments.count, 2)
     }
 
-    func testRevealCatalogHas35DistinctKinds() {
-        XCTAssertEqual(RevealKind.allCases.count, 35)
-        XCTAssertEqual(Set(RevealKind.allCases.map(\.title)).count, 35)
-        XCTAssertEqual(Set(RevealKind.allCases.map(\.prompt)).count, 35)
+    func testRevealCatalogHas37DistinctKinds() {
+        XCTAssertEqual(RevealKind.allCases.count, 37)
+        XCTAssertEqual(Set(RevealKind.allCases.map(\.title)).count, 37)
+        XCTAssertEqual(Set(RevealKind.allCases.map(\.prompt)).count, 37)
         // The first 24 keep their order and raw values (they are persisted and sent to the server).
         XCTAssertEqual(RevealKind.allCases[23], .indianKite)
         // Every tilt reveal says how to do it by touch.

@@ -26,17 +26,13 @@ final class RevealVideoRegistryTests: XCTestCase {
         XCTAssertEqual(s.secondsUntilSettle(from: .nan), 0)
     }
 
-    func testOnlyRevealsWithClipsAreListed() {
-        XCTAssertNil(RevealVideoRegistry.spec(for: .conchShell))
-        XCTAssertNil(RevealVideoRegistry.spec(for: .trishul))
-    }
-
-    /// The 21 Google Vids clips (elephant + 02-21, 14 Dec 2026).
-    func testTwentyOneClipsAreListed() {
-        XCTAssertEqual(RevealVideoRegistry.specs.count, 21)
-        let withClips = RevealKind.allCases.prefix(21)
-        XCTAssertEqual(Set(RevealVideoRegistry.specs.keys), Set(withClips), "royalElephant ... mangoGrove")
-        XCTAssertEqual(Set(RevealVideoRegistry.specs.values.map(\.resource)).count, 21, "each clip is its own file")
+    /// Every reveal has its own clip (18 Dec 2026: 22-35 arrived, plus the new moon and sun).
+    func testEveryRevealHasItsOwnClip() {
+        XCTAssertEqual(Set(RevealVideoRegistry.specs.keys), Set(RevealKind.allCases))
+        XCTAssertEqual(Set(RevealVideoRegistry.specs.values.map(\.resource)).count, RevealKind.allCases.count, "each clip is its own file")
+        for (kind, s) in RevealVideoRegistry.specs {
+            XCTAssertEqual(s.resource, RevealAnimationRegistry.resourceName(for: kind), "\(kind)")
+        }
     }
 
     /// The gesture drives the build-up, then the clip plays on and calms before the quote:
@@ -106,7 +102,7 @@ final class RevealVideoRegistryTests: XCTestCase {
     }
 
     func testStillLayoutsKeepTheQuoteOnScreen() {
-        XCTAssertEqual(RevealStillRegistry.specs.count, 11)
+        XCTAssertEqual(RevealStillRegistry.specs.count, 13)  // 25-35 plus the moon and sun: fallbacks behind their clips
         for (kind, spec) in RevealStillRegistry.specs {
             XCTAssertTrue(RevealLayout.hasPainting(kind))
             for (w, h) in [(320.0, 568.0), (402.0, 874.0), (1024.0, 768.0)] {
@@ -124,6 +120,5 @@ final class RevealVideoRegistryTests: XCTestCase {
         let r = RevealLayout.quoteRect(for: .stepwell, width: 402, height: 874)!
         XCTAssertGreaterThan(r.y, 874 * 0.37)
         XCTAssertGreaterThan(r.midY, 874 * 0.55)
-        XCTAssertNil(RevealLayout.quoteRect(for: .conchShell, width: 402, height: 874), "drawn reveals keep the centred area")
     }
 }

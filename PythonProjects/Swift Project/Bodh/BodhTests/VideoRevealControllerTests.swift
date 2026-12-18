@@ -14,8 +14,9 @@ final class VideoRevealControllerTests: XCTestCase {
         XCTAssertEqual(c.spec?.resource, "royal_elephant")
     }
 
+    /// Every reveal has a clip since 18 Dec 2026, so a bundle without the clip stands in for a missing one.
     func testRevealWithoutAClipFallsBack() {
-        let c = VideoRevealController(bundle: .main)
+        let c = VideoRevealController(bundle: Bundle(for: VideoRevealControllerTests.self))
         XCTAssertFalse(c.load(.conchShell, reducedMotion: false))
         XCTAssertNil(c.player)
     }

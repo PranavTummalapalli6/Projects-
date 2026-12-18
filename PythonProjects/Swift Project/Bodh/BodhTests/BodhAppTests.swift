@@ -45,12 +45,19 @@ final class RevealStateMachineTests: XCTestCase {
 
 final class RevealRegistryTests: XCTestCase {
     func testThirtyFiveDistinctReveals() {
-        XCTAssertEqual(RevealKind.allCases.count, 35)
-        XCTAssertEqual(Set(RevealKind.allCases.map(\.title)).count, 35)
-        XCTAssertEqual(Set(RevealKind.allCases.map(\.rawValue)).count, 35)
+        XCTAssertEqual(RevealKind.allCases.count, 37)
+        XCTAssertEqual(Set(RevealKind.allCases.map(\.title)).count, 37)
+        XCTAssertEqual(Set(RevealKind.allCases.map(\.rawValue)).count, 37)
         for k in RevealKind.allCases {
             XCTAssertFalse(k.prompt.isEmpty, "\(k) has no prompt")
             XCTAssertNotNil(UIImage(systemName: k.emblemSymbol), "\(k) emblem symbol missing")
+        }
+    }
+
+    /// Every reveal's clip is bundled in the app (18 Dec 2026: all 37 have one).
+    func testEveryClipIsBundled() {
+        for (kind, spec) in RevealVideoRegistry.specs {
+            XCTAssertNotNil(Bundle.main.url(forResource: spec.resource, withExtension: "mp4"), "\(kind): \(spec.resource).mp4 missing")
         }
     }
 
@@ -94,7 +101,11 @@ final class NotificationRequestTests: XCTestCase {
     func testShowQuoteStaysUnderSystemLimitAndMatchesAssignments() {
         let (s, l) = make(.showQuote)
         let tz = TimeZone(identifier: "Asia/Kolkata")!
-        let now = Date()
+        // A fixed time before the 7:30 reminder, so the first request is today's (with Date() the
+        // test failed whenever it ran after 7:30 in India: the first request was tomorrow's,
+        // checked against an empty history).
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = tz
+        let now = cal.date(from: DateComponents(year: 2026, month: 12, day: 20, hour: 6))!
         let r = NotificationService.makeRequests(settings: s, ledger: l, library: .bundled, now: now, timeZone: tz)
         XCTAssertLessThanOrEqual(r.count, 64)
         XCTAssertGreaterThanOrEqual(r.count, 29)

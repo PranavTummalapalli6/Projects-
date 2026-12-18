@@ -284,6 +284,40 @@ public enum RevealVideoRegistry {
         .pottersWheel: .vids("potters_wheel", scrub: 1.4, settle: 4.2, quote: r(0.10, 0.10, 0.90, 0.48)),
         // The leaves part to a sunlit clearing (2.5-4.5 s); quote in the clearing.
         .mangoGrove: .vids("mango_grove", scrub: 2.2, settle: 4.8, quote: r(0.20, 0.20, 0.80, 0.66)),
+        // 18 Dec 2026: clips for 22-35 plus the new moon and sun, timings read from their frames.
+        // A golden spiral winds round the shell (0.5-2 s), then rings spread on the water; quote above it.
+        .conchShell: .vids("conch_shell", scrub: 1.6, settle: 4.4, quote: r(0.10, 0.10, 0.90, 0.52)),
+        // The centre opens into a gold lotus (1-2.5 s) and light runs round the ring; quote over the mandala.
+        .goldenMandala: .vids("golden_mandala", scrub: 2.0, settle: 4.4, quote: r(0.18, 0.34, 0.82, 0.66)),
+        // The kite climbs from the roof to the top right (0.5-3 s); quote in the sky left of it.
+        .indianKite: .vids("indian_kite", scrub: 2.0, settle: 3.6, quote: r(0.05, 0.12, 0.60, 0.60)),
+        // The trishul rises out of the water (1-2.5 s), a gold halo, then it glows; quote above it.
+        .trishul: .vids("trishul", scrub: 2.0, settle: 4.6, quote: r(0.18, 0.15, 0.82, 0.44)),
+        // The sword is drawn up out of its scabbard (1-2 s) and swirls back; quote in the green field.
+        .shieldAndSword: .vids("shield_and_sword", scrub: 1.6, settle: 4.8, quote: r(0.12, 0.18, 0.88, 0.52)),
+        // The gada lifts (1-2 s) and smashes a stone (2.5-3.5 s); quote in the dark field.
+        .gada: .vids("gada", scrub: 2.0, settle: 4.4, quote: r(0.12, 0.18, 0.88, 0.52)),
+        // The bow rises and shoots a flower burst (1-4 s), petals fall to 5 s; quote on the parchment.
+        .bowAndArrow: .vids("bow_and_arrow", scrub: 1.8, settle: 5.0, quote: r(0.15, 0.14, 0.85, 0.50)),
+        // The fish turns (0-2.2 s), Arjuna's arrow strikes it at 2.5 s; quote right of Arjuna, below the fish.
+        .fishTarget: .vids("fish_target", scrub: 2.2, settle: 4.4, quote: r(0.40, 0.34, 0.95, 0.56)),
+        // The fish leaps out of the waves and dives back (1.5-4 s); quote inside the arch.
+        .madhubaniFish: .vids("madhubani_fish", scrub: 2.0, settle: 4.4, quote: r(0.12, 0.12, 0.88, 0.56)),
+        // The turtle steps off the rock into the pond (1-3 s); quote on the parchment above.
+        .turtle: .vids("turtle", scrub: 2.4, settle: 3.8, quote: r(0.18, 0.26, 0.82, 0.62)),
+        // Gold sound rings spread from the strings (1-5 s); quote in the maroon arch.
+        .veena: .vids("veena", scrub: 1.6, settle: 5.0, quote: r(0.10, 0.16, 0.90, 0.48)),
+        // The women dance by the well and a gold tree blooms (1-4.5 s); quote in the open field.
+        .warliVillage: .vids("warli_village", scrub: 2.0, settle: 4.6, quote: r(0.10, 0.22, 0.90, 0.56)),
+        // The crocodile surges and turns in swirls (1-4 s); quote over the open water.
+        .riverCrocodile: .vids("river_crocodile", scrub: 1.8, settle: 4.4, quote: r(0.08, 0.27, 0.80, 0.52)),
+        // The deer lifts its head and leaps, petals fall (1-4.5 s). Vids made it landscape with white
+        // bars; it is cropped back to portrait (Scripts/ProcessVideo/crop_to_portrait.swift).
+        .spottedDeer: .vids("spotted_deer", scrub: 1.4, settle: 4.8, quote: r(0.22, 0.10, 0.78, 0.42)),
+        // Moonbeams fall (1-2.5 s), a paper-lace halo opens and fades (3-4.2 s); quote in the night sky.
+        .fullMoon: .vids("full_moon", scrub: 2.4, settle: 4.6, quote: r(0.10, 0.32, 0.90, 0.66)),
+        // The sun rises out of the clouds (0.5-3 s) and flares; quote in the dusk sky above it.
+        .risingSun: .vids("rising_sun", scrub: 2.6, settle: 4.4, quote: r(0.10, 0.14, 0.90, 0.52)),
     ]
 
     public static func spec(for kind: RevealKind) -> RevealVideoSpec? { specs[kind] }
@@ -313,18 +347,23 @@ public struct RevealStillSpec: Equatable, Sendable {
 public enum RevealStillRegistry {
     /// Empty space measured on each painting, as fractions of the 9:16 frame
     /// (kept in step with AREA in Scripts/ProcessArtwork/generate_video_prompts.py).
+    /// 18 Dec 2026: these reveals now have clips (which always come first); the still is only the
+    /// fallback if a clip cannot load. The painting is the clip's last frame (its backdrop), and the
+    /// quote area matches the clip's.
     public static let specs: [RevealKind: RevealStillSpec] = [
-        .trishul: RevealStillSpec(quoteArea: UnitRect(x0: 0.18, y0: 0.18, x1: 0.82, y1: 0.48)),
-        .shieldAndSword: RevealStillSpec(quoteArea: UnitRect(x0: 0.12, y0: 0.20, x1: 0.88, y1: 0.52)),
-        .gada: RevealStillSpec(quoteArea: UnitRect(x0: 0.12, y0: 0.25, x1: 0.88, y1: 0.55)),
-        .bowAndArrow: RevealStillSpec(quoteArea: UnitRect(x0: 0.15, y0: 0.15, x1: 0.85, y1: 0.50)),
-        .fishTarget: RevealStillSpec(quoteArea: UnitRect(x0: 0.20, y0: 0.40, x1: 0.92, y1: 0.72)),  // v2 painting (14 Dec): keeps the fish, umbrella and bowl clear
-        .madhubaniFish: RevealStillSpec(quoteArea: UnitRect(x0: 0.12, y0: 0.18, x1: 0.88, y1: 0.55)),
-        .turtle: RevealStillSpec(quoteArea: UnitRect(x0: 0.15, y0: 0.28, x1: 0.85, y1: 0.58)),
-        .veena: RevealStillSpec(quoteArea: UnitRect(x0: 0.10, y0: 0.20, x1: 0.90, y1: 0.52)),
-        .warliVillage: RevealStillSpec(quoteArea: UnitRect(x0: 0.10, y0: 0.22, x1: 0.90, y1: 0.58)),
-        .riverCrocodile: RevealStillSpec(quoteArea: UnitRect(x0: 0.10, y0: 0.30, x1: 0.85, y1: 0.55)),
-        .spottedDeer: RevealStillSpec(quoteArea: UnitRect(x0: 0.15, y0: 0.15, x1: 0.80, y1: 0.45)),
+        .trishul: RevealStillSpec(quoteArea: UnitRect(x0: 0.18, y0: 0.15, x1: 0.82, y1: 0.44)),
+        .shieldAndSword: RevealStillSpec(quoteArea: UnitRect(x0: 0.12, y0: 0.18, x1: 0.88, y1: 0.52)),
+        .gada: RevealStillSpec(quoteArea: UnitRect(x0: 0.12, y0: 0.18, x1: 0.88, y1: 0.52)),
+        .bowAndArrow: RevealStillSpec(quoteArea: UnitRect(x0: 0.15, y0: 0.14, x1: 0.85, y1: 0.50)),
+        .fishTarget: RevealStillSpec(quoteArea: UnitRect(x0: 0.40, y0: 0.34, x1: 0.95, y1: 0.56)),
+        .madhubaniFish: RevealStillSpec(quoteArea: UnitRect(x0: 0.12, y0: 0.12, x1: 0.88, y1: 0.56)),
+        .turtle: RevealStillSpec(quoteArea: UnitRect(x0: 0.18, y0: 0.26, x1: 0.82, y1: 0.62)),
+        .veena: RevealStillSpec(quoteArea: UnitRect(x0: 0.10, y0: 0.16, x1: 0.90, y1: 0.48)),
+        .warliVillage: RevealStillSpec(quoteArea: UnitRect(x0: 0.10, y0: 0.22, x1: 0.90, y1: 0.56)),
+        .riverCrocodile: RevealStillSpec(quoteArea: UnitRect(x0: 0.08, y0: 0.27, x1: 0.80, y1: 0.52)),
+        .spottedDeer: RevealStillSpec(quoteArea: UnitRect(x0: 0.22, y0: 0.10, x1: 0.78, y1: 0.42)),
+        .fullMoon: RevealStillSpec(quoteArea: UnitRect(x0: 0.10, y0: 0.32, x1: 0.90, y1: 0.66)),
+        .risingSun: RevealStillSpec(quoteArea: UnitRect(x0: 0.10, y0: 0.14, x1: 0.90, y1: 0.52)),
     ]
 
     public static func spec(for kind: RevealKind) -> RevealStillSpec? { specs[kind] }

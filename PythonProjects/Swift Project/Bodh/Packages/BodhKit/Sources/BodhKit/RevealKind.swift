@@ -33,6 +33,7 @@ public enum RevealKind: String, Codable, CaseIterable, Sendable, Identifiable {
     case silkTextile, pottersWheel, mangoGrove, conchShell, goldenMandala, indianKite
     case trishul, shieldAndSword, gada, bowAndArrow, fishTarget, madhubaniFish
     case turtle, veena, warliVillage, riverCrocodile, spottedDeer
+    case fullMoon, risingSun   // 18 Dec 2026: the owner's own paintings and clips
 
     public var id: String { rawValue }
 
@@ -73,6 +74,8 @@ public enum RevealKind: String, Codable, CaseIterable, Sendable, Identifiable {
         case .warliVillage: return "Warli Village"
         case .riverCrocodile: return "River Crocodile"
         case .spottedDeer: return "Spotted Deer"
+        case .fullMoon: return "Full Moon"
+        case .risingSun: return "Rising Sun"
         }
     }
 
@@ -109,21 +112,27 @@ public enum RevealKind: String, Codable, CaseIterable, Sendable, Identifiable {
         case .madhubaniFish: return "Madhubani"
         case .turtle, .riverCrocodile: return "Gond"
         case .warliVillage: return "Warli"
+        case .fullMoon: return "Sanjhi paper-cut"
+        case .risingSun: return "Indian miniature"
         }
     }
 
+    /// The gesture, fitted to what the reveal's clip does (owner, 18 Dec 2026): the sun and the
+    /// trishul rise, the sword is drawn upward, the gada strikes down, the turtle slides down into
+    /// the pond, the crocodile glides across, the moon fills with light while held.
     public var interaction: RevealInteraction {
         switch self {
-        case .royalElephant, .himalayanSunrise, .indianKite, .dancingPeacock, .trishul, .madhubaniFish: return .dragUp
-        case .stepwell, .palmLeafManuscript, .silkTextile, .bowAndArrow: return .dragDown
-        case .wisdomPack, .bengalTiger, .jaliWindow, .mangoGrove, .shieldAndSword, .turtle: return .dragHorizontal
+        case .royalElephant, .himalayanSunrise, .indianKite, .dancingPeacock, .trishul, .madhubaniFish,
+             .shieldAndSword, .risingSun: return .dragUp
+        case .stepwell, .palmLeafManuscript, .silkTextile, .bowAndArrow, .gada, .turtle: return .dragDown
+        case .wisdomPack, .bengalTiger, .jaliWindow, .mangoGrove, .riverCrocodile: return .dragHorizontal
         case .templeDoors: return .dragOutward
         case .bananaLeaf: return .pinchOut
-        case .bloomingLotus, .floatingDiya, .gada: return .hold
+        case .bloomingLotus, .floatingDiya, .fullMoon: return .hold
         case .pichwaiCow, .fishTarget, .spottedDeer: return .taps
         case .rangoli, .banyanTree, .flute, .veena, .warliVillage: return .trace
         case .pottersWheel, .goldenMandala, .conchShell: return .rotate
-        case .monsoon, .riverJourney, .riverCrocodile: return .tilt
+        case .monsoon, .riverJourney: return .tilt
         }
     }
 
@@ -150,20 +159,22 @@ public enum RevealKind: String, Codable, CaseIterable, Sendable, Identifiable {
         case .silkTextile: return "Swipe down to unfold the silk"
         case .pottersWheel: return "Turn the wheel in a circle"
         case .mangoGrove: return "Swipe through the leaves"
-        case .conchShell: return "Trace the spiral"
-        case .goldenMandala: return "Turn the outer ring"
+        case .conchShell: return "Circle the shell to wake its spiral"
+        case .goldenMandala: return "Turn the outer ring to open the lotus"
         case .indianKite: return "Swipe up to fly the kite"
-        case .trishul: return "Swipe up to light the trishul"
-        case .shieldAndSword: return "Swipe across to draw the sword"
-        case .gada: return "Press and hold to charge the gada"
+        case .trishul: return "Swipe up to raise the trishul"
+        case .shieldAndSword: return "Swipe up to draw the sword"
+        case .gada: return "Swipe down to strike with the gada"
         case .bowAndArrow: return "Swipe down to draw the bow"
-        case .fishTarget: return "Tap to aim at the fish"
+        case .fishTarget: return "Tap to loose the arrow"
         case .madhubaniFish: return "Swipe up to make the fish leap"
-        case .turtle: return "Swipe across to guide the turtle"
+        case .turtle: return "Swipe down to guide the turtle into the pond"
         case .veena: return "Trace across the strings"
         case .warliVillage: return "Trace the path to the well"
-        case .riverCrocodile: return "Tilt gently, or drag the water"
+        case .riverCrocodile: return "Swipe across to send the crocodile gliding"
         case .spottedDeer: return "Tap to wake the deer"
+        case .fullMoon: return "Press and hold to fill the moonlight"
+        case .risingSun: return "Swipe up to lift the sun from the clouds"
         }
     }
 
@@ -209,6 +220,8 @@ public enum RevealKind: String, Codable, CaseIterable, Sendable, Identifiable {
         case .warliVillage: return "figure.walk"
         case .riverCrocodile: return "lizard.fill"
         case .spottedDeer: return "hare.fill"
+        case .fullMoon: return "moon.stars.fill"
+        case .risingSun: return "sun.max.fill"
         }
     }
 
