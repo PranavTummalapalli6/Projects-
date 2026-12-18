@@ -4,9 +4,9 @@ import XCTest
 final class RevealAnimationRegistryTests: XCTestCase {
     func testEveryRevealHasAnEntryWithUniqueResourceAndOrder() {
         let all = RevealAnimationRegistry.all
-        XCTAssertEqual(all.count, 35)
-        XCTAssertEqual(Set(all.map(\.riveResource)).count, 35)
-        XCTAssertEqual(all.map(\.buildOrder), Array(1...35))
+        XCTAssertEqual(all.count, 37)
+        XCTAssertEqual(Set(all.map(\.riveResource)).count, 37)
+        XCTAssertEqual(all.map(\.buildOrder), Array(1...37))
     }
 
     func testFlagshipOrderMatchesBrief() {

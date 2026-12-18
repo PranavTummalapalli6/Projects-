@@ -16,17 +16,18 @@ final class RevealGestureUITests: XCTestCase {
         ("banyanTree", "trace"), ("riverJourney", "tilt"), ("jaliWindow", "dragHorizontal"),
         ("silkTextile", "dragDown"), ("pottersWheel", "rotate"), ("mangoGrove", "dragHorizontal"),
         ("conchShell", "rotate"), ("goldenMandala", "rotate"), ("indianKite", "dragUp"),
-        ("trishul", "dragUp"), ("shieldAndSword", "dragHorizontal"), ("gada", "hold"),
+        ("trishul", "dragUp"), ("shieldAndSword", "dragUp"), ("gada", "dragDown"),
         ("bowAndArrow", "dragDown"), ("fishTarget", "taps"), ("madhubaniFish", "dragUp"),
-        ("turtle", "dragHorizontal"), ("veena", "trace"), ("warliVillage", "trace"),
-        ("riverCrocodile", "tilt"), ("spottedDeer", "taps"),
+        ("turtle", "dragDown"), ("veena", "trace"), ("warliVillage", "trace"),
+        ("riverCrocodile", "dragHorizontal"), ("spottedDeer", "taps"),
+        ("fullMoon", "hold"), ("risingSun", "dragUp"),
     ]
 
     func testEveryRevealAndReplayStartsFromOneGesture() {
         var failures: [String] = []
-        // `TEST_RUNNER_REVEAL_ONLY=<kind>` on the xcodebuild line checks just one reveal.
-        let only = ProcessInfo.processInfo.environment["REVEAL_ONLY"]
-        for (kind, interaction) in Self.reveals where only == nil || only == kind {
+        // `TEST_RUNNER_REVEAL_ONLY=<kind>[,<kind>...]` on the xcodebuild line checks just those reveals.
+        let only = ProcessInfo.processInfo.environment["REVEAL_ONLY"].map { Set($0.split(separator: ",").map(String.init)) }
+        for (kind, interaction) in Self.reveals where only == nil || only!.contains(kind) {
             let app = XCUIApplication()
             app.launchArguments = ["-UITestMode", "-ResetState"]
             app.launchEnvironment["BODH_FORCE_REVEAL"] = kind

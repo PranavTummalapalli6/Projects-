@@ -49,6 +49,8 @@ BOXES = {
     "33_warli_village": ("warliVillage", .00, .60, .82, .92),
     "34_river_crocodile": ("riverCrocodile", .00, .56, .98, .85),
     "35_spotted_deer": ("spottedDeer", .30, .46, .98, .97),
+    "36_full_moon": ("fullMoon", .28, .05, .90, .28),
+    "37_rising_sun": ("risingSun", .22, .67, .80, .84),
 }
 
 def source(folder):
