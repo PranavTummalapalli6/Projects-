@@ -1,0 +1,8 @@
+{"_note":"Hand labels. Each list is one physical garment: photo/slot-family. Same event only, so this does not test different days. 'ambiguous' photos wear identical uniform copies and are left out of pairs with each other.",
+"garments":{
+"bastille-jacket":["bastille_00/upper","bastille_01/upper"],"bastille-jeans":["bastille_00/lower","bastille_01/lower"],
+"beton-jacket":["beton_00/outer","beton_01/upper","beton_01/outer","beton_02/outer"],"beton-jeans":["beton_00/lower","beton_01/lower","beton_02/lower"],"beton-tee":["beton_00/inner","beton_02/inner"],
+"burns-tank":["burns_00/upper","burns_01/upper"],
+"marx-jacket":["marx_00/upper","marx_01/upper","marx_02/upper"],"marx-dress":["marx_00/lower","marx_01/lower","marx_02/lower"],
+"tribal-tee":["tribal_01/upper","tribal_02/upper","tribal_00/lower"]},
+"skip":["tribal_03/upper","tribal_00/lower","single_17/lower","piper_00/lower","piper_01/lower","kenelis_01/upper","kenelis_02/upper","single_20/lower","gyubin_00/upper"]}

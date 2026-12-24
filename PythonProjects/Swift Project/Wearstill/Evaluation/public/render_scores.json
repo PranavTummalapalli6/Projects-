@@ -1,0 +1,5 @@
+{"scored":"2026-12-24, by eye, by the developer (Claude), run 'final'",
+"pass_requires":["every clearly visible top, outer layer and bottom is on The Form","nothing that is not clothing is on it","no large hole or missing part that was visible in the photo","colour and pattern true","each piece sits on the right body part"],
+"pass":["montgomery_01","single_00","single_02","single_08","single_16","single_22","yoyogi_02"],
+"borderline":["single_07","single_23","tribal_02","yoyogi_01"],
+"fail":["bastille_00","bastille_01","beton_00","beton_01","beton_02","burns_00","burns_01","burns_02","kenelis_00","kenelis_01","marx_00","marx_01","marx_02","montgomery_02","piper_00","piper_01","single_01","single_03","single_12","single_17","single_20","single_21","tribal_03","volbeat_00","volbeat_01","yoyogi_00"]}
