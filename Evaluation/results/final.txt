@@ -1,0 +1,139 @@
+Building for production...
+Build complete! (22.87s)
+E5RT encountered an STL exception. msg = Failed to PropagateInputTensorShapes: Could not infer a new output shape for conv_transpose when "output_shape" is given as an input. If you would like the op output shape to change according to the new input, try removing "output_shape" with caution..baekhyun_00 FAILED No person was found in this photo. Try one where your whole outfit is visible.
+baekhyun_01 upper (partial) Blue Jacket 91%, Blazer 2%, Coat 2%
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+bastille_00 upper  Blue Jacket 82%, T-shirt 3%, Tank top 3%
+bastille_00 lower  Black Jeans 91%, Trousers 4%, Leggings 2%
+   form FALLBACK 0.54s []
+bastille_01 upper  Blue Jacket 87%, Blazer 3%, Cardigan 2%
+bastille_01 lower  Black Jeans 30%, Trousers 28%, Cargo pants 24%
+   form ok 0.54s []
+beton_00 upper  Grey Jacket 91%, Blazer 2%, Coat 1%
+beton_00 lower (partial) Grey Jeans 60%, Shorts 29%, Trousers 6%
+   form ok 0.54s ["Bottom was cut off by the edge of the photo."]
+beton_01 upper  Beige Jacket 88%, Blazer 2%, T-shirt 2%
+beton_01 lower  White Jeans 90%, Trousers 7%, Leggings 0%
+   form ok 0.50s []
+beton_02 outer  Charcoal Jacket 82%, Coat 2%, Blazer 2%
+beton_02 upper  Black Tank top 57%, Sweater 16%, T-shirt 15%
+beton_02 lower  Grey Jeans 97%, Trousers 1%, Cargo pants 0%
+   form ok 0.52s []
+burns_00 upper  White Tank top 60%, T-shirt 31%, Polo 3%
+burns_00 lower  Charcoal Jeans 98%, Shorts 0%, Leggings 0%
+   form ok 0.53s []
+burns_01 upper  White Tank top 98%, T-shirt 0%, Polo 0%
+   form ok 0.43s []
+burns_02 upper  Charcoal Jacket 86%, Tank top 4%, Shirt 3%
+burns_02 lower  Blue Jeans 48%, Leggings 19%, Shorts 19%
+   form FALLBACK 0.51s []
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+gyubin_01 upper  White T-shirt 93%, Blouse 2%, Tank top 2%
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+kenelis_00 upper  Grey T-shirt 88%, Tank top 6%, Polo 2%
+   form ok 0.44s []
+kenelis_01 upper  Black Tank top 31%, Sweater 24%, T-shirt 16%
+kenelis_01 lower  Grey Jeans 63%, Shorts 31%, Trousers 4%
+   form FALLBACK 0.49s []
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+marx_00 upper  Light blue Jacket 91%, Coat 3%, Blazer 1%
+marx_00 lower  Navy Jeans 81%, Shorts 5%, Leggings 5%
+   form ok 0.53s []
+marx_01 upper  Light blue Jacket 84%, Coat 8%, Cardigan 2%
+marx_01 lower  Navy Skirt 38%, Jeans 28%, Shorts 18%
+   form ok 0.53s []
+marx_02 upper  Light blue Jacket 85%, Shirt 4%, Coat 2%
+marx_02 lower  Navy Leggings 55%, Jeans 19%, Trousers 11%
+   form ok 0.51s []
+   form FALLBACK 0.41s []
+montgomery_01 upper  Black Sweater 55%, Hoodie 25%, Sweatshirt 10%
+montgomery_01 lower  Beige Jeans 82%, Trousers 10%, Leggings 4%
+   form ok 0.54s []
+montgomery_02 upper  Beige Jacket 17%, T-shirt 16%, Shirt 14%
+montgomery_02 lower  Black Skirt 88%, Shorts 5%, Leggings 4%
+   form ok 0.57s []
+piper_00 upper  Orange Blazer 44%, Coat 38%, Jacket 8%
+   form FALLBACK 0.48s []
+piper_01 lower  Beige Skirt 43%, Jeans 29%, Shorts 16%
+   form ok 0.45s []
+priess_00 FAILED No person was found in this photo. Try one where your whole outfit is visible.
+priess_01 FAILED No person was found in this photo. Try one where your whole outfit is visible.
+single_00 outer (partial) Navy Jacket 96%, Blazer 1%, Coat 1%
+single_00 upper (partial) Black Hoodie 30%, T-shirt 15%, Tank top 12%
+   form ok 0.50s ["Outer layer was cut off by the edge of the photo.", "Top was cut off by the edge of the photo."]
+single_01 upper  Grey Cardigan 44%, Blouse 29%, Sweater 10%
+single_01 lower  Charcoal Leggings 92%, Shorts 2%, Jeans 1%
+   form ok 0.53s []
+single_02 upper  Olive Jacket 45%, Sweater 19%, Sweatshirt 13%
+single_02 lower  Charcoal Jeans 98%, Trousers 1%, Leggings 0%
+   form ok 0.51s []
+single_03 outer  Brown Shirt 35%, Jacket 17%, Blazer 13%
+single_03 upper  Black Hoodie 33%, Tank top 11%, T-shirt 10%
+single_03 lower (partial) Olive Jeans 94%, Leggings 3%, Trousers 0%
+   form ok 0.49s ["Part of a sleeve was hidden in the photo, so it is left bare here.", "Bottom was cut off by the edge of the photo."]
+single_04 outer  Grey Shirt 51%, Jacket 19%, Coat 10%
+single_04 upper  Grey Hoodie 88%, Tank top 5%, Sweater 3%
+single_04 lower  Black Leggings 58%, Jeans 19%, Shorts 14%
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+single_05 FAILED No person was found in this photo. Try one where your whole outfit is visible.
+single_07 upper  Charcoal Hoodie 92%, Jacket 3%, Sweater 1%
+single_07 lower  Navy Jeans 99%, Trousers 0%, Leggings 0%
+   form ok 0.49s ["Part of a sleeve was hidden in the photo, so it is left bare here."]
+single_08 upper  Yellow Hoodie 96%, Sweatshirt 2%, Sweater 0%
+single_08 lower  Black Leggings 46%, Shorts 30%, Jeans 15%
+   form ok 0.52s []
+single_09 upper (partial) Blue Jacket 78%, T-shirt 7%, Shirt 4%
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+single_10 upper (partial) Black Jacket 84%, T-shirt 6%, Shirt 3%
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+single_12 outer  Charcoal Jacket 82%, Coat 4%, Blazer 2%
+single_12 upper  Light blue Tank top 62%, T-shirt 11%, Sweater 8%
+   form ok 0.48s []
+single_15 upper  Grey Jacket 86%, Blazer 5%, Coat 2%
+single_15 lower  Grey Leggings 45%, Shorts 15%, Trousers 14%
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+single_16 upper  Black Tank top 87%, Sweater 8%, Blouse 1%
+single_16 lower  Black Leggings 94%, Joggers 2%, Trousers 0%
+   form ok 0.54s []
+single_17 upper  Yellow Tank top 42%, T-shirt 18%, Polo 8%
+single_17 lower (partial) Black Leggings 55%, Shorts 20%, Skirt 11%
+   form ok 0.50s ["Bottom was cut off by the edge of the photo."]
+single_20 outer  Brown Jacket 81%, Coat 9%, Blazer 2%
+single_20 upper  White T-shirt 31%, Tank top 28%, Sweater 14%
+   form ok 0.53s []
+single_21 upper  Yellow T-shirt 78%, Hoodie 6%, Tank top 6%
+single_21 lower  Black Leggings 92%, Shorts 4%, Jeans 1%
+   form ok 0.54s []
+single_22 upper  Light blue T-shirt 94%, Tank top 2%, Polo 1%
+single_22 lower  Olive Joggers 32%, Trousers 28%, Leggings 21%
+   form ok 0.53s []
+single_23 upper  Brown T-shirt 76%, Polo 12%, Shirt 5%
+single_23 lower  White Trousers 36%, Leggings 34%, Joggers 12%
+   form ok 0.51s []
+tribal_00 lower  Green Skirt 47%, Shorts 30%, Jeans 15%
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+tribal_01 upper  Green T-shirt 93%, Tank top 4%, Polo 0%
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+tribal_02 upper  Green T-shirt 96%, Tank top 1%, Polo 0%
+   form ok 0.44s ["Part of a sleeve was hidden in the photo, so it is left bare here."]
+tribal_03 upper  Green T-shirt 91%, Tank top 3%, Blouse 2%
+tribal_03 lower  White Jeans 74%, Cargo pants 13%, Trousers 7%
+   form ok 0.50s ["Part of a sleeve was hidden in the photo, so it is left bare here."]
+volbeat_00 outer  Red Hoodie 37%, T-shirt 17%, Tank top 11%
+volbeat_00 lower  Black Jeans 92%, Leggings 7%, Shorts 0%
+   form FALLBACK 0.50s []
+volbeat_01 upper  Charcoal Jacket 93%, Blazer 1%, Coat 1%
+volbeat_01 lower  Charcoal Jeans 98%, Leggings 0%, Shorts 0%
+   form FALLBACK 0.53s []
+woohyun_00 upper (partial) White Shirt 61%, Jacket 11%, T-shirt 7%
+   form FALLBACK 0.00s ["Your shoulders and hips need to be visible to dress The Form."]
+woohyun_01 FAILED No person was found in this photo. Try one where your whole outfit is visible.
+yoyogi_00 upper  Black Jacket 88%, Cardigan 3%, Hoodie 2%
+yoyogi_00 lower  Navy Jeans 98%, Leggings 1%, Shorts 0%
+   form ok 0.51s []
+yoyogi_01 upper  Blue Jacket 97%, Blazer 0%, Coat 0%
+yoyogi_01 lower  Black Jeans 99%, Trousers 0%, Shorts 0%
+   form ok 0.53s ["Part of a sleeve was hidden in the photo, so it is left bare here."]
+yoyogi_02 upper  Black Jacket 95%, Hoodie 1%, Blazer 1%
+yoyogi_02 lower  Navy Jeans 99%, Leggings 0%, Trousers 0%
+   form ok 0.51s ["Part of a sleeve was hidden in the photo, so it is left bare here."]

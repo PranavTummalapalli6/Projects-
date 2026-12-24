@@ -1,0 +1,21 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcresult
+.venv/
+__pycache__/
+# Model weights: fetched and converted by Tools/setup_models.sh
+.model-cache/
+Models/*.mlpackage
+Models/*.mlmodelc
+# Photographs of people never go to GitHub
+Evaluation/private/
+Evaluation/public/images/
+Evaluation/results/renders/
+Config/Secrets.xcconfig
+# Full product plan: kept on this Mac because the GitHub repository is public
+docs/PRODUCT_REQUIREMENTS.md
